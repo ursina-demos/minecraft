@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e7">
+  <meta name="description" content="Voxel Clone ist ein Minecraft-inspiriertes Survival-Spiel mit Ursina. Erkunde die Oberwelt und suche den Weg zum Enderdrachen.">
+  <title>Voxel Clone · ursina-demos</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: light; --paper:#f4f1e7; --ink:#173b30; --muted:#4d635a; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:"DM Sans","Avenir Next",system-ui,sans-serif; }
+    .page { width:min(100% - clamp(36px,8vw,128px),1440px); margin:auto; }
+    header { padding:clamp(20px,3.2vw,45px) 0; }
+    .brand { display:inline-flex; align-items:center; gap:10px; font:600 0.9rem/1 "IBM Plex Mono",ui-monospace,monospace; letter-spacing:-.03em; }
+    .mark { width:24px; height:24px; position:relative; background:#375f4c; clip-path:polygon(50% 0,100% 25%,100% 76%,50% 100%,0 76%,0 25%); }
+    .mark::before,.mark::after { content:""; position:absolute; inset:0; }
+    .mark::before { background:#93ae69; clip-path:polygon(50% 0,100% 25%,50% 50%,0 25%); }
+    .mark::after { background:#173b30; clip-path:polygon(100% 25%,100% 76%,50% 100%,50% 50%); }
+    main { display:grid; grid-template-columns:minmax(0, .87fr) minmax(0,1.2fr); align-items:stretch; gap:clamp(24px,4.7vw,78px); padding:0 0 clamp(24px,5vw,72px); }
+    article { align-self:center; padding:clamp(16px,3.6vw,56px) 0; }
+    h1 { margin:0; font-size:clamp(68px,8.4vw,144px); font-weight:750; line-height:.91; letter-spacing:-.049em; }
+    h1 span { display:block; }
+    .lead { margin:clamp(22px,3.15vw,47px) 0 0; max-width:34ch; font-size:clamp(17px,1.55vw,24px); font-weight:500; line-height:1.48; letter-spacing:-.025em; }
+    .actions { display:flex; flex-wrap:wrap; gap:11px; margin-top:clamp(22px,2.6vw,38px); }
+    .button { min-height:48px; display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:12px 18px; border:1.5px solid var(--ink); color:inherit; text-decoration:none; font-size:.96rem; font-weight:700; line-height:1.4; }
+    .primary { background:var(--ink); color:var(--paper); }
+    .button:hover { background:#dce2d1; }
+    .primary:hover { background:#305c46; }
+    .button:focus-visible { outline:3px solid #a64e19; outline-offset:4px; }
+    h2 { margin:28px 0 10px; font-size:1rem; }
+    dl { display:grid; grid-template-columns:max-content auto; gap:5px 16px; margin:0; font-size:.91rem; line-height:1.55; }
+    dt { font-weight:650; }
+    dd { margin:0; color:var(--muted); }
+    figure { overflow:hidden; margin:0; position:relative; min-height:clamp(460px,44vw,675px); background:#688c80; }
+    img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 50%; image-rendering:pixelated; }
+    @media (max-width:799px) {
+      main { grid-template-columns:1fr; gap:0; }
+      article { padding:6px 0 25px; }
+      h1 { font-size:clamp(48px,11.5vw,90px); line-height:.98; }
+      h1 span { display:inline; }
+      .lead { max-width:37ch; margin-top:14px; }
+      .actions { margin-top:18px; }
+      figure { min-height:0; aspect-ratio:1.7; }
+      img { object-position:50% 42%; }
+    }
+    @media (max-width:360px) {
+      .button { padding:10px 12px; font-size:.88rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header><span class="brand"><span class="mark" aria-hidden="true"></span>ursina-demos</span></header>
+    <main>
+      <article>
+        <h1>Voxel <span>Clone</span></h1>
+        <p class="lead">Ein Minecraft-inspiriertes Survival-Spiel mit Ursina. Baue dir ein Boot, erkunde den Nether und stell dich dem Enderdrachen.</p>
+        <p class="actions"><a class="button primary" href="https://github.com/ursina-demos/minecraft">Projekt auf GitHub <span aria-hidden="true">↗</span></a></p>
+        <h2>Steuerung mit Tastatur</h2>
+        <dl>
+          <dt>WASD</dt><dd>Bewegen</dd>
+          <dt>Pfeiltasten</dt><dd>Umsehen</dd>
+          <dt>Leertaste</dt><dd>Springen</dd>
+          <dt>Entf / Rückschritt</dt><dd>Abbauen oder angreifen</dd>
+          <dt>Eingabe</dt><dd>Platzieren oder benutzen</dd>
+        </dl>
+      </article>
+      <figure><img src="./voxel-valley.png" width="610" height="480" alt="Illustration eines Flusses zwischen bewaldeten Hügeln aus Voxelblöcken."></figure>
+    </main>
+  </div>
+</body>
+</html>
