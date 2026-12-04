@@ -124,6 +124,7 @@ class VoxelPlayer(Entity):
         sprint_fov_bonus: float = SPRINT_FOV_BONUS,
         sprint_fov_response: float = SPRINT_FOV_RESPONSE,
         zoom_allowed: Callable[[], bool] | None = None,
+        preserve_glide_while_streaming: bool = False,
     ) -> None:
         super().__init__(
             name="voxel_player",
@@ -132,6 +133,7 @@ class VoxelPlayer(Entity):
             collider=None,
         )
         self.world = world
+        self._preserve_glide_while_streaming = preserve_glide_while_streaming
         self.width = float(width)
         self.height = float(height)
         self.eye_height = float(eye_height)
@@ -598,6 +600,8 @@ class VoxelPlayer(Entity):
         self._update_zoom()
         if not self.movement_ready:
             # Do not fall into an unloaded chunk while streaming catches up.
+            if self.is_gliding and self._preserve_glide_while_streaming:
+                return
             self.vertical_velocity = 0.0
             self.stop_gliding()
             self.is_sprinting = False

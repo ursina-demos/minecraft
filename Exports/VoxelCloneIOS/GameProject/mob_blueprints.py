@@ -94,12 +94,12 @@ ZOMBIE = MobBlueprint(
 )
 
 SKELETON = MobBlueprint(
-    'skeleton', 'Skeleton', pieces(shapes.walker(1.85, .79, 0x98A6AB, 0x697489, 0xE2D7BE)), 1.05, 1.56,
+    'skeleton', 'Skeleton', pieces(shapes.bone_archer()), 1.05, 1.56,
     hostile=True, spawn_weight=0.42, leg_cutoff=0.88, eye_height=1.82, max_health=16, cave_spawn=True, burns_in_daylight=True,
 )
 
 CREEPER = MobBlueprint(
-    'creeper', 'Creeper', pieces(shapes.walker(1.68, .86, 0x4D8571, 0xC8A266, 0x87A16E, crest=True)), 1.04, 1.38,
+    'creeper', 'Creeper', pieces(shapes.moss_striker()), 1.04, 1.38,
     hostile=True, spawn_weight=0.48, leg_cutoff=0.5, eye_height=1.72, max_health=20, cave_spawn=True,
 )
 

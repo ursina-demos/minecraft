@@ -193,8 +193,12 @@ class _WaterDrainState:
 class VoxelWorld(Entity):
     """Own compact chunk data, stream it, and manage chunk-level render meshes."""
 
-    def __init__(self, save_path: Path = SAVE_PATH) -> None:
+    def __init__(
+        self, save_path: Path = SAVE_PATH, *,
+        overworld_spawn: tuple[float, float, float] | None = None,
+    ) -> None:
         super().__init__(name="voxel_world_manager", model=None, collider=None)
+        self._overworld_spawn = overworld_spawn
         overworld_path = Path(save_path)
         nether_path = overworld_path.with_name("nether_edits.vxe")
         end_path = overworld_path.with_name("end_edits.vxe")
@@ -922,6 +926,8 @@ class VoxelWorld(Entity):
         target_name = str(target).strip().lower()
         if target_name not in self._dimension_states:
             raise ValueError(f"Unknown dimension: {target!r}")
+        if target_name == "overworld" and self._overworld_spawn is not None:
+            return self._overworld_spawn
         generator = self._dimension_states[target_name]["generator"]
         spawn = getattr(generator, "spawn_position", None)
         if target_name in {"nether", "end"} and callable(spawn):

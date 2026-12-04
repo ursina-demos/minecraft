@@ -34,7 +34,7 @@ def seat_lower(species: str) -> float:
     from minecraft_mob_models import bake_mob_model
     model = bake_mob_model(str(species))
     pivots = [cube.animation_pivot[1] for cube in model.cubes
-              if abs(cube.animation_role-4.) < .25 or abs(cube.animation_role-5.) < .25]
+              if round(cube.animation_role) in (4, 5, 34, 35)]
     return sum(pivots) / len(pivots) if pivots else 0.0
 
 
@@ -42,6 +42,17 @@ def seated_pose_point(point, pivot, role, lower, *, carrying_block=False):
     """Rotate around the hip or shoulder and lower the passenger onto the seat."""
     role = int(round(role))
     x_angle = y_angle = z_angle = 0.0
+    if 34 <= role <= 37:
+        # This rig has a dedicated lower leg. Fold it back across the rear bench.
+        side = -1.0 if role % 2 == 0 else 1.0
+        pitch = -1.62 + side * .06
+        yaw = -side * .23
+        point = _rotate_y(_rotate_x(point, pivot, pitch), pivot, yaw)
+        if role >= 36:
+            knee = (pivot[0], pivot[1] - .70, pivot[2])
+            knee = _rotate_y(_rotate_x(knee, pivot, pitch), pivot, yaw)
+            point = _rotate_y(point, knee, side * 2.71)
+        return point[0], point[1] - float(lower), point[2]
     if role in (4, 5):
         side = -1.0 if role == 4 else 1.0
         x_angle, y_angle = -1.08, side * 0.16

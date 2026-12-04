@@ -28,6 +28,7 @@ def equipment_item(species: str, *, hunter: bool = False) -> str | None:
     """Return the visible weapon for a stable mob role."""
 
     return {
+        "skeleton": "bow",
         "piglin": "crossbow" if hunter else "golden_sword",
         "zombified_piglin": "golden_sword",
         "piglin_brute": "golden_axe",
@@ -85,10 +86,23 @@ def _sprite_geometry(path: Path, *, item: str, species: str = ""):
         low, high = _bounds(hand)
         pivot = hand.animation_pivot
         grip = ((low[0] + high[0]) / 2, low[1] + .1, high[2] + .02)
+        if item == "bow":
+            palm = next(cube for cube in rig.cubes if cube.name == "hand_r")
+            lo, hi = _bounds(palm)
+            grip = tuple((a + b) / 2 for a, b in zip(lo, hi))
 
     def transform(u, v, depth):
         if not species:
             return (depth, (u - v) * 0.46, (u + v - 1.0) * 0.46)
+        if item == "bow":
+            # The hand grasps the curved stave near pixel (12, 7).
+            # Carry its tip forward; raising the forearm brings it upright.
+            du, dv = u - 12.5 / 16, v - 8.5 / 16
+            tip = (-.50 * du + .866 * dv) * 1.17
+            front = (.866 * du + .50 * dv) * 1.17
+            return (grip[0] + depth + .12 * tip,
+                    grip[1] + .31 * tip - .94 * front,
+                    grip[2] + .94 * tip + .31 * front)
         if item == "crossbow":
             return (grip[0] + (u - .5) * .81,
                     grip[1] + (v - .32) * .81, grip[2] + depth)

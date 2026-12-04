@@ -9,6 +9,7 @@ import heapq
 import math
 from pathlib import Path
 
+from panda3d.core import TransparencyAttrib
 from ursina import Entity, Mesh, Shader, Texture, camera, destroy, scene
 
 from render_shaders import _FOG_FRAGMENT_LIBRARY, _install_root_shader_defaults
@@ -68,11 +69,11 @@ uniform mat4 p3d_ModelViewMatrix;
 attribute vec4 p3d_Vertex;
 attribute vec2 p3d_MultiTexCoord0;
 varying vec2 fire_uv;
-varying float v_cylindrical_distance;
+varying float v_view_distance;
 void main() {
     gl_Position = p3d_ModelViewProjectionMatrix * p3d_Vertex;
     vec3 view_position = (p3d_ModelViewMatrix * p3d_Vertex).xyz;
-    v_cylindrical_distance = max(length(view_position.xz), abs(view_position.y));
+    v_view_distance = length(view_position);
     fire_uv = p3d_MultiTexCoord0;
 }
 """
@@ -83,7 +84,7 @@ varying vec2 fire_uv;
 """ + _FOG_FRAGMENT_LIBRARY + r"""
 void main() {
     vec4 texel = texture2D(p3d_Texture0, fire_uv);
-    if (texel.a < 0.50) discard;
+    if (texel.a == 0.0) discard;
     // Fire is emissive; world fog still obscures its distant geometry.
     gl_FragColor = apply_atmosphere_fog(texel);
 }
@@ -93,7 +94,8 @@ void main() {
 @lru_cache(maxsize=1)
 def _fire_shader() -> Shader:
     _install_root_shader_defaults()
-    return Shader(language=Shader.GLSL, vertex=_VERTEX_SHADER, fragment=_FRAGMENT_SHADER)
+    return Shader(name="voxel_world_fire_glsl120", language=Shader.GLSL,
+                  vertex=_VERTEX_SHADER, fragment=_FRAGMENT_SHADER)
 
 
 @lru_cache(maxsize=1)
@@ -189,15 +191,11 @@ class FireVisualController:
             for index, mesh in enumerate(self.meshes)
         )
         for entity, mesh in zip(self.batches, self.meshes):
-            # Flame sprites use binary alpha. Cutout with depth writes
-            # avoids both flame sorting artifacts and costly blended layers.
-            for node in (entity, mesh):
-                clear = getattr(node, "clear_transparency", None)
-                if callable(clear):
-                    clear()
-                depth = getattr(node, "set_depth_write", None)
-                if callable(depth):
-                    depth(True)
+            # Ursina can set a more specific transparency mode on the mesh.
+            # Let the whole batch blend the wisps over the scene behind them.
+            mesh.clear_transparency()
+            entity.set_transparency(TransparencyAttrib.M_alpha)
+            entity.set_depth_write(False)
 
     @property
     def active_count(self) -> int:

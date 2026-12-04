@@ -31,6 +31,10 @@ def is_mobile() -> bool:
     return sys.platform == "emscripten" or os.environ.get("VOXEL_IOS") == "1"
 
 
+def elytra_test_enabled() -> bool:
+    return os.environ.get("VOXEL_ELYTRA_TEST") == "1"
+
+
 def uses_external_frame_pump() -> bool:
     """The bundled C++ WebAssembly host owns stepping and browser yielding."""
     return sys.platform == "emscripten"
@@ -49,6 +53,8 @@ def _mark_save(function):
 def publish_saves(*, force: bool = False) -> None:
     """Expose the complete coherent save set for native atomic persistence."""
     global _save_dirty, _save_revision, _last_save_publish
+    if elytra_test_enabled():
+        return
     now = monotonic()
     if not force and (not _save_dirty or now - _last_save_publish < 1.0):
         return
@@ -79,7 +85,7 @@ def publish_saves(*, force: bool = False) -> None:
 def _restore_native_saves() -> None:
     # A fresh WKWebView receives the latest persisted save array before loading
     # the runtime. Project archives remain immutable; restored saves win.
-    if sys.platform != "emscripten":
+    if sys.platform != "emscripten" or elytra_test_enabled():
         return
     import emscripten
 
@@ -276,7 +282,8 @@ def initialize_app(app) -> None:
             elapsed = monotonic() - self._diagnostic_started
             if elapsed < self._diagnostic_next:
                 return
-            self._diagnostic_next = elapsed + (1.0 if elapsed < 10.0 else 10.0)
+            interval = 0.5 if elytra_test_enabled() else (1.0 if elapsed < 10.0 else 10.0)
+            self._diagnostic_next = elapsed + interval
             world = self.world
             if world is None:
                 print("[Voxel iOS stream] no world binding", flush=True)
@@ -316,6 +323,16 @@ def initialize_app(app) -> None:
                 "generation_budget_ms": settings.GENERATION_TIME_BUDGET * 1000,
                 "mesh_budget_ms": settings.MESH_TIME_BUDGET * 1000,
             }
+            if elytra_test_enabled() and player is not None and self.interaction is not None:
+                chest = self.interaction.inventory.equipment_slot("chest")
+                payload.update(
+                    gliding=player.is_gliding,
+                    chest=chest.item if chest is not None else None,
+                    yaw=round(float(player.rotation_y), 2),
+                    pitch=round(float(player.pitch), 2),
+                    vertical_velocity=round(float(player.vertical_velocity), 3),
+                    grounded=bool(player.grounded),
+                )
             print("[Voxel iOS stream] " + json.dumps(payload, separators=(",", ":")), flush=True)
 
         def _read_input(self, state):

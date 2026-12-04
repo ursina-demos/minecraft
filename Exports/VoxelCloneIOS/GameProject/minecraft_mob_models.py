@@ -57,10 +57,25 @@ def box_faces(center, size, index):
 
 def _joint(species, part, by_name):
     name = part.name
-    parent = name.replace("boot_", "leg_").replace("hand_", "arm_")
+    prefix, _, suffix = name.partition("_")
+    parent = {"boot": "leg_", "hand": "arm_", "root": "leg_"}.get(prefix, prefix + "_") + suffix
+    if name.startswith(("arm_band_", "leg_band_")):
+        parent = prefix + "_" + name[-1]
     limb_roles = {"arm_r":2, "arm_l":3, "leg_r":4, "leg_l":5,
                   "leg_br":6, "leg_bl":7, "leg_fr":8, "leg_fl":9,
                   "wing_r":14, "wing_l":15}
+    if species == "enderman" and name.startswith(("leg_", "shin_", "boot_")):
+        # Distinguish the shins for the folded seat pose. Standing uses ordinary leg roles.
+        side = name[-1]
+        hip = by_name["leg_" + side]
+        x, y, z = hip.center
+        role = 34 if name in ("leg_r", "leg_l") else 36
+        return role + int(side == "l"), (x, y + hip.size[1] / 2, z)
+    if species == "creeper" and parent.startswith("leg_"):
+        limb = by_name[parent]
+        x, y, z = limb.center
+        role = 4 if parent in ("leg_fr", "leg_bl") else 5
+        return role, (x, y + limb.size[1] / 2, z)
     if species == "shulker":
         return (24 if name in ("lid", "crest") else 25 if name == "head" else 0), part.center
     if species == "silverfish":
@@ -75,8 +90,8 @@ def _joint(species, part, by_name):
             role += 8
         x, y, z = rest.center
         return role, (x, y + rest.size[1] * .5, z)
-    if "head" in by_name and (name in {"head", "visor", "brow", "bill", "peak", "nose"} or
-                              name.startswith(("eye_", "fin_", "ear_", "horn_"))):
+    if "head" in by_name and (name in {"head", "visor", "brow", "bill", "peak", "nose", "jaw"} or
+                              name.startswith(("eye_", "fin_", "ear_", "horn_", "vent_"))):
         return 1, by_name["head"].center
     return 0, part.center
 

@@ -107,32 +107,55 @@ def effect(key):
 
 
 def flames(root):
-    for chemical, colors in (
-        ("fire", ("#d53e4e", "#f47742", "#ffc65e", "#fff3ba")),
-        ("soul_fire", ("#4063a9", "#48a9c5", "#80e4c4", "#e0f6c3")),
-    ):
+    """Render a loop of pixel flames with open space around each moving tongue."""
+    palettes = {
+        "fire": ((195, 59, 50), (239, 98, 49), (255, 174, 60), (255, 227, 148)),
+        "soul_fire": ((48, 114, 174), (48, 159, 192), (85, 217, 200), (197, 249, 216)),
+    }
+    # Root positions are separated even where two fire planes cross. Each
+    # centreline bends with height so the animated tips lead the wider belly.
+    for family, colors in palettes.items():
+        cool = family == "soul_fire"
         for layer in range(2):
-            out = root / "effects" / f"{chemical}_{layer}"
+            out = root / "effects" / f"{family}_{layer}"
             out.mkdir(parents=True, exist_ok=True)
             for frame in range(32):
+                angle = TAU * frame / 32
                 image = Image.new("RGBA", (16, 16))
                 draw = ImageDraw.Draw(image)
-                angle = TAU * frame / 32
-                for j, anchor in enumerate((3, 8, 13)):
-                    sway = round(1.7 * math.sin(angle + j * 2 + layer))
-                    height = round(8 + 4 * math.sin(angle + j * 2.1 + layer))
-                    for band, tone in enumerate(colors):
-                        top = 14 - height + band * 2
-                        width = max(1, 4 - band)
-                        tip = anchor + sway
-                        draw.polygon(((anchor-width,15), (anchor-width,top+5),
-                                      (tip,top), (tip+1,top+3),
-                                      (anchor+width,top+5),(anchor+width,15)), fill=tone)
-                for k in range(2):
-                    y = (frame // 2 + 5*k + 2*layer) % 16
-                    x = (7*k + 6*layer + frame // 7) % 16
-                    if y < 8:
-                        draw.point((x, 7-y), fill=colors[2])
+                for tongue, root_x in enumerate((2.3, 7.7, 13.1)):
+                    beat = angle + (0.8 if cool else 0) + layer * 1.65 + tongue * 2.3
+                    baseline = (8.6, 12.8, 9.4)[(tongue + layer) % 3]
+                    height = baseline + 1.6 * math.sin(beat) + 0.6 * math.sin(2 * beat)
+                    for y in range(16):
+                        u = (15.5 - y) / height
+                        if u >= 1:
+                            continue
+                        curl = math.sin(beat - 5.7 * u) + 0.4 * math.sin(2 * beat - 8 * u)
+                        centre = root_x + 0.3 * math.cos(beat) + u * 1.5 * curl
+                        radius = 0.35 + (1 - u) * (1.0 + 1.6 * math.sin(math.pi * u))
+                        for x in range(max(0, math.ceil(centre - radius)),
+                                       min(16, math.floor(centre + radius) + 1)):
+                            side = (x - centre) / radius
+                            # Fork the crown. The small clear slit curls with
+                            # the flame and leaves the hot core visible below.
+                            slit = 0.32 * math.sin(beat - 4.5 * u)
+                            if 0.48 < u < 0.78 and abs(side - slit) < 0.21:
+                                continue
+                            heat = (1 - abs(side + 0.12)) * (1 - u)
+                            tone = 3 if heat > 0.62 else 2 if heat > 0.34 else 1 if heat > 0.12 else 0
+                            opacity = round(86 + 169 * min(1, max(0, heat) / 0.39))
+                            draw.point((x, y), fill=(*colors[tone], opacity))
+                # Embers rise, appearing and fading between cycles. At the
+                # phase wrap each ember is hidden, keeping the loop continuous.
+                for k, root_x in enumerate((3, 12)):
+                    age = (frame / 32 + 0.44 * k + 0.23 * layer + 0.12 * cool) % 1
+                    if 0.12 < age < 0.85:
+                        x = round(root_x + 1.35 * math.sin(TAU * age + k + layer))
+                        y = round(8 - 7 * age)
+                        intensity = math.sin(math.pi * (age - 0.12) / 0.73)
+                        opacity = round(62 + 135 * intensity)
+                        draw.point((x, y), fill=(*colors[2 if age < 0.6 else 0], opacity))
                 image.save(out / f"frame_{frame:02d}.png")
 
 

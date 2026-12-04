@@ -641,11 +641,15 @@ vec3 seated_angles(float role, float side) {
 void main() {
     float role = floor(p3d_Color.a + 0.5);
     float side = mod(role, 2.0) * 2.0 - 1.0;
+    bool long_leg = role >= 34.0 && role <= 37.0;
+    bool lower_leg = long_leg && role >= 36.0;
+    if (long_leg) role = 4.0 + mod(role, 2.0);
     vec3 joint = p3d_Color.rgb;
     vec3 angles = vec3(0.0);
     vec3 travel = vec3(0.0);
     if (mob_seated > 0.5) {
-        angles = seated_angles(role, side);
+        angles = long_leg ? vec3(-1.62 + side * 0.06, -side * 0.23, 0.0)
+                          : seated_angles(role, side);
         travel.y = -mob_seat_lower;
     } else {
         float effort = clamp(mob_walk_amount, 0.0, 1.4);
@@ -701,6 +705,10 @@ void main() {
     }
 
     vec3 shaped = joint + joint_rotation(p3d_Vertex.xyz - joint, angles) + travel;
+    if (mob_seated > 0.5 && lower_leg) {
+        vec3 knee = joint + joint_rotation(vec3(0.0, -0.70, 0.0), angles) + travel;
+        shaped = knee + joint_rotation(shaped - knee, vec3(0.0, side * 2.71, 0.0));
+    }
     vec4 animated_vertex = vec4(shaped, p3d_Vertex.w);
     gl_Position = p3d_ModelViewProjectionMatrix * animated_vertex;
     v_local_pos = (p3d_ModelMatrix * animated_vertex).xyz - mob_light_origin;
@@ -762,10 +770,11 @@ void main() {
         clamp(mob_on_fire, 0.0, 1.0) * fire_flicker
     );
     vec4 shaded = apply_atmosphere_fog(vec4(heated, texel.a));
-    // Teal eyes identify nocturnal walkers; the dragon has amber eyes.
+    // Eye swatches stay bright when their species moves into shade.
     vec3 eye_key = mob_emissive_eyes > 2.5
                  ? vec3(1.0, 0.808, 0.396)
-                 : vec3(0.455, 0.906, 0.808);
+                 : (mob_emissive_eyes < 1.5 ? vec3(0.820, 0.647, 0.961)
+                                           : vec3(0.455, 0.906, 0.808));
     float emissive_eye = step(0.5, mob_emissive_eyes)
                        * (1.0 - smoothstep(0.025, 0.15, distance(texel.rgb, eye_key)));
     gl_FragColor = mix(shaded, vec4(texel.rgb, texel.a), emissive_eye);

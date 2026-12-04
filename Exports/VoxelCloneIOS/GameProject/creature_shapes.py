@@ -32,19 +32,105 @@ def walker(height, width, coat, trim, mask, crest=False):
     return boxes
 
 
+def _fit_creature(parts, width, height, back, front):
+    """Fit the sculpt to its established collision envelope, with feet at zero."""
+    lo = [min(center[i] - size[i] / 2 for _, center, size, _ in parts) for i in range(3)]
+    hi = [max(center[i] + size[i] / 2 for _, center, size, _ in parts) for i in range(3)]
+    origin = (-width / 2, 0, back)
+    factors = tuple(s / (b - a) for s, a, b in zip((width, height, front - back), lo, hi))
+    fitted = []
+    for name, center, size, ink in parts:
+        pos = tuple(origin[i] + (center[i] - lo[i]) * factors[i] for i in range(3))
+        fitted.append((name, pos, tuple(s * f for s, f in zip(size, factors)), ink))
+    return fitted
+
+
 def sentinel():
-    """A long-legged observatory keeper whose knees clear a boat's gunwale."""
-    shape = walker(2.85, .70, 0x343B56, 0x806895, 0x4D526F, crest=True)
-    split = 2.85 * .372
+    """A long-limbed night wanderer with an obsidian crest and lilac eye slits."""
+    night, slate, joint = 0x171424, 0x2F293D, 0x493851
+    eye = 0xD1A5F5
+    parts = [
+        ("body", (0, 1.86, 0), (.315, .76, .218), night),
+        ("shoulders", (0, 2.21, 0), (.55, .108, .238), slate),
+        ("hips", (0, 1.448, -.008), (.31, .128, .205), slate),
+        ("neck", (0, 2.34, .001), (.136, .214, .146), joint),
+        ("head", (0, 2.692, 0), (.49, .441, .337), night),
+        ("brow", (0, 2.906, -.012), (.45, .113, .289), slate),
+        ("visor", (0, 2.637, .174), (.447, .087, .016), 0x211B32),
+        ("mark", (.094, 2.07, .117), (.067, .163, .012), 0x534057),
+    ]
+    for side, sign in (("l", -1), ("r", 1)):
+        parts.extend([
+            ("eye_" + side, (sign * .145, 2.644, .186), (.127, .037, .016), eye),
+            ("eye_tip_" + side, (sign * .077, 2.627, .187), (.024, .027, .015), eye),
+            ("arm_" + side, (sign * .279, 1.516, 0), (.078, 1.484, .101), night),
+            ("arm_band_" + side, (sign * .279, 1.441, .001), (.086, .048, .11), joint),
+            ("hand_" + side, (sign * .279, .734, .012), (.101, .152, .124), slate),
+            ("leg_" + side, (sign * .107, 1.059, -.004), (.103, .702, .124), night),
+            ("shin_" + side, (sign * .107, .399, -.004), (.098, .626, .12), night),
+            ("leg_band_" + side, (sign * .107, .716, -.004), (.109, .053, .131), joint),
+            ("boot_" + side, (sign * .107, .075, .011), (.122, .15, .175), slate),
+        ])
+    return _fit_creature(parts, .6601, 2.96484075, -.1666, .18865)
 
-    def raise_hips(y):
-        return y * 1.33 if y < split else split * 1.33 + (y - split) * .81
 
-    parts = []
-    for name, (x, y, z), (w, h, d), ink in shape:
-        base, top = raise_hips(y - h / 2), raise_hips(y + h / 2)
-        parts.append((name, (x, (base + top) / 2, z), (w, top - base, d), ink))
-    return parts
+def moss_striker():
+    """A four-footed seedpod with two vents in its moss-covered face."""
+    leaf, moss, root, shade = 0x648B49, 0x91AB5C, 0x475C36, 0x283C37
+    parts = [
+        ("body", (0, .878, 0), (.356, .733, .257), leaf),
+        ("pod", (0, .598, -.001), (.461, .159, .305), root),
+        ("vine", (-.079, .956, .135), (.054, .56, .023), 0xA8B268),
+        ("collar", (0, 1.258, 0), (.392, .079, .278), root),
+        ("head", (0, 1.49, .004), (.535, .402, .396), leaf),
+        ("brow", (-.041, 1.7, -.005), (.446, .108, .346), moss),
+        ("peak", (-.159, 1.771, -.041), (.107, .069, .118), 0x9DB963),
+        ("nose", (0, 1.389, .21), (.287, .088, .048), root),
+    ]
+    for side, sign in (("l", -1), ("r", 1)):
+        parts.extend([
+            ("eye_" + side, (sign * .165, 1.508, .208), (.099, .069, .022), shade),
+            ("eye_rim_" + side, (sign * .173, 1.554, .21), (.132, .028, .023), moss),
+            ("vent_" + side, (sign * .066, 1.387, .24), (.033, .058, .012), shade),
+        ])
+        for end, depth in (("f", .117), ("b", -.119)):
+            # Flared roots meet below the narrow stem, in diagonally paired strides.
+            part = end + side
+            parts.extend([
+                ("leg_" + part, (sign * .203, .392, depth), (.181, .466, .136), leaf),
+                ("root_" + part, (sign * .255, .112, depth), (.27, .224, .157), root),
+            ])
+    return _fit_creature(parts, .81098, 1.75644, -.20468, .23177)
+
+
+def bone_archer():
+    """Weathered chalk bones, a hollow ribcage and a notched stone brow."""
+    bone, pale, shadow, socket = 0xD3CDB7, 0xEAE3CD, 0xA69F90, 0x363840
+    parts = [
+        ("body", (0, 1.041, -.042), (.109, .61, .113), shadow),
+        ("shoulders", (0, 1.315, -.006), (.482, .098, .171), bone),
+        ("hips", (0, .717, 0), (.359, .134, .198), bone),
+        ("neck", (0, 1.397, .006), (.128, .121, .132), shadow),
+        ("head", (0, 1.628, -.004), (.442, .293, .301), bone),
+        ("brow", (-.008, 1.78, -.012), (.412, .111, .279), pale),
+        ("jaw", (0, 1.474, .031), (.277, .073, .223), shadow),
+        ("nose", (.007, 1.568, .155), (.043, .063, .018), socket),
+    ]
+    for side, sign in (("l", -1), ("r", 1)):
+        parts.extend([
+            ("eye_" + side, (sign * .121, 1.65, .158), (.109, .081, .025), socket),
+            ("eye_rim_" + side, (sign * .113, 1.703, .163), (.153, .031, .028), pale),
+            ("arm_" + side, (sign * .295, .997, 0), (.089, .734, .103), bone),
+            ("arm_band_" + side, (sign * .295, .99, -.001), (.123, .091, .124), shadow),
+            ("hand_" + side, (sign * .3, .611, .021), (.133, .116, .142), pale),
+            ("leg_" + side, (sign * .112, .379, -.009), (.098, .618, .114), bone),
+            ("leg_band_" + side, (sign * .112, .37, .001), (.131, .088, .134), pale),
+            ("boot_" + side, (sign * .112, .063, .03), (.14, .126, .187), shadow),
+        ])
+        for i, width in enumerate((.184, .158, .129)):
+            parts.append((f"rib_{side}{i}", (sign * (width / 2 + .038), 1.225 - i * .122, .014),
+                          (width, .046, .148), pale if i == 0 else bone))
+    return _fit_creature(parts, .74497, 1.849075, -.18802, .212905)
 
 
 def grazer(h, w, length, hide, patch, muzzle, kind):

@@ -158,12 +158,24 @@ def main() -> None:
     end_object_visuals = None
     end_object_visual_ticker = None
     end_victory = None
+    test_directory = None
     _run_returned = False
     try:
-        world = VoxelWorld()
+        if ios_runtime.elytra_test_enabled():
+            from pathlib import Path
+            from tempfile import TemporaryDirectory
+
+            from elytra_flight_test import LAUNCH_POSITION, prepare_launch_world
+
+            test_directory = TemporaryDirectory(prefix="voxel-flight-")
+            world = VoxelWorld(prepare_launch_world(Path(test_directory.name)),
+                               overworld_spawn=LAUNCH_POSITION)
+        else:
+            world = VoxelWorld()
         player = VoxelPlayer(
             world,
             world.spawn_position(),
+            preserve_glide_while_streaming=test_directory is not None,
             zoom_allowed=lambda: ui is None or not (ui.inventory_open or ui.trade_open),
         )
         world.set_player(player)
@@ -250,7 +262,12 @@ def main() -> None:
             world, player, ui, interaction, mobs, viewmodel=viewmodel,
             audio=game_audio,
         )
-        interaction.restore_player_session()
+        if test_directory is None:
+            interaction.restore_player_session()
+        else:
+            from elytra_flight_test import start_flight_test
+
+            start_flight_test(player, interaction.inventory, world, mobs)
 
         # Keep explicit references for readability and to avoid accidental GC
         # in Ursina versions with different scene-ownership details.
@@ -353,6 +370,8 @@ def main() -> None:
                 _cleanup(lambda: destroy_entity(viewmodel))
             if game_audio is not None:
                 _cleanup(game_audio.stop_all)
+            if test_directory is not None:
+                _cleanup(test_directory.cleanup)
             for cleanup_error in cleanup_errors:
                 print(f"Voxel runtime cleanup failed: {cleanup_error}")
 

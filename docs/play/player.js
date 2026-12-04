@@ -3,6 +3,9 @@ const panel = document.querySelector("#panel");
 const message = document.querySelector("#message");
 const actions = document.querySelector("#actions");
 const notice = document.querySelector("#notice");
+const flightTest = document.documentElement.dataset.mode === "elytra-test";
+const flightTools = document.querySelector("#flight-tools");
+const gameResources = new URL(".", import.meta.url);
 const timeout = AbortSignal.timeout(180_000);
 // The full game is installed into MEMFS. Panda's optional HTTP mount also
 // probes missing model variants at the origin root, outside this Pages site.
@@ -13,11 +16,17 @@ for mount in tuple(vfs.get_mounts()):
     if mount.get_type().get_name() == "VirtualFileMountHTTP":
         vfs.unmount(mount)
 vfs.mount(VirtualFileMountSystem(Filename("/")), Filename("/"), 0)
-import ios_bootstrap
+${flightTest ? 'import os\nos.environ["VOXEL_ELYTRA_TEST"] = "1"\n' : ""}import ios_bootstrap
 ios_bootstrap.start()
 `;
 
 document.querySelector("#retry").addEventListener("click", () => location.reload());
+if (flightTest) {
+  document.querySelector("#restart-flight").addEventListener("click", () => location.reload());
+  document.querySelector("#flight-help").addEventListener("toggle", event => {
+    if (!event.currentTarget.open) frame.contentDocument?.getElementById("canvas")?.focus();
+  });
+}
 
 function warnStorage() {
   notice.textContent = "Your browser cannot save this world right now.";
@@ -35,6 +44,12 @@ function openDatabase() {
 }
 
 async function setupSaves(runtime) {
+  if (flightTest) {
+    // The flight deck always starts fresh inside this frame's own MEMFS.
+    runtime.__voxelNativeSavedFiles = [];
+    runtime.voxelIOSSaveFiles = () => {};
+    return;
+  }
   try {
     const db = await openDatabase();
     const records = await new Promise((resolve, reject) => {
@@ -63,7 +78,7 @@ async function setupSaves(runtime) {
 }
 
 async function resource(name) {
-  const response = await fetch("./payload/" + name, { signal: timeout });
+  const response = await fetch(new URL("payload/" + name, gameResources), { signal: timeout });
   if (!response.ok) throw new Error("Failed to load game file " + name);
   return response.blob();
 }
@@ -106,14 +121,15 @@ function loadRuntime() {
       const style = runtime.document.createElement("style");
       style.setAttribute("nonce", "ursina-runtime");
       style.textContent = "#status,#runtime-console-panel,#stop-button{display:none!important}";
+      if (flightTest) style.textContent += '[data-voxel-action="__voxel_save__"]{display:none!important}';
       runtime.document.head.append(style);
       const controls = runtime.document.createElement("script");
-      controls.src = new URL("controls.js", document.baseURI).href;
+      controls.src = new URL("controls.js", gameResources).href;
       controls.onload = () => resolve(runtime);
       controls.onerror = () => reject(new Error("The game controls failed to load."));
       runtime.document.head.append(controls);
     }, { once: true });
-    frame.src = "runtime/scene_viewer.html";
+    frame.src = new URL("runtime/scene_viewer.html", gameResources).href;
   });
 }
 
@@ -142,6 +158,7 @@ async function start() {
       const world = JSON.parse(latest.slice(latest.indexOf("{")));
       if (world.ready && world.triangles > 0) {
         panel.hidden = true;
+        if (flightTools) flightTools.hidden = false;
         runtime.document.getElementById("canvas").focus();
         return;
       }

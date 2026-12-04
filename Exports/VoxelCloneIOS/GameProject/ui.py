@@ -21,6 +21,7 @@ from ursina import (
 )
 
 from block_types import BLOCK_TYPES
+from burning_visuals import bind_fire_texture, load_fire_texture, make_fire_panel
 from loot import (
     ARMOR_SLOTS,
     ITEM_DEFINITIONS,
@@ -413,7 +414,6 @@ class GameUI(Entity):
         self._fire_remaining = 0.0
         self._fire_elapsed = 0.0
         self._fire_frame = 0
-        self._fire_texture_cache: dict[Path, Texture] = {}
         self._entity_slot_targets: dict[int, SlotTarget] = {}
 
         for required in (CURSOR_PATH, HEART_FULL_PATH, HEART_HALF_PATH, HEART_EMPTY_PATH):
@@ -1044,16 +1044,13 @@ class GameUI(Entity):
         self.fire_overlays: list[Entity] = []
         for index, layer in enumerate(("fire_0", "fire_1")):
             self.fire_overlays.append(
-                Entity(
+                make_fire_panel(
                     parent=self,
                     name=f"player_fire_overlay_{layer}",
-                    model="quad",
-                    texture=None,
-                    position=((-.29 if index == 0 else .29), -0.36 + index * 0.025),
+                    screen=True, opacity=205,
+                    position=((-.29 if index == 0 else .29), -0.39 + index * 0.025),
                     scale=(0.68, 0.34),
                     rotation=(0, 0, -4 if index == 0 else 4),
-                    collider=None,
-                    color=color.rgba32(255, 122, 34, 185),
                     enabled=False,
                 )
             )
@@ -3333,22 +3330,11 @@ class GameUI(Entity):
         for overlay in self.fire_overlays:
             overlay.enabled = self._fire_active
 
-    def _fire_texture(self, path: Path) -> Texture:
-        texture = self._fire_texture_cache.get(path)
-        if texture is None:
-            texture = Texture(str(path), filtering="nearest")
-            self._fire_texture_cache[path] = texture
-        return texture
-
     def _apply_fire_frame(self, frame: int) -> None:
         for overlay, layer in zip(self.fire_overlays, ("fire_0", "fire_1")):
             paths = self._fire_texture_paths.get(layer, ())
-            overlay.texture = self._fire_texture(paths[frame % len(paths)]) if paths else None
-            overlay.color = (
-                color.rgba32(255, 255, 255, 205)
-                if paths
-                else color.rgba32(255, 122, 34, 185)
-            )
+            sprite = load_fire_texture(paths[frame % len(paths)]) if paths else None
+            bind_fire_texture(overlay, sprite)
 
     def set_mining_progress(
         self,

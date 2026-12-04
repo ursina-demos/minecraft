@@ -7,14 +7,14 @@
   "part_records": [
     {
       "path": "game-000.part",
-      "size": 3678057,
-      "sha256": "d08c67eb82d32ae693870c8483ed2d76e47b5f486754ba8a09cd1ea0084aeed2"
+      "size": 3700296,
+      "sha256": "8baeaa8994d15fa9d8b01c79e2fadd708a6ffd49278fa88b81e31d6a6c31dd93"
     }
   ],
-  "archive_sha256": "d08c67eb82d32ae693870c8483ed2d76e47b5f486754ba8a09cd1ea0084aeed2",
-  "archive_bytes": 3678057,
-  "expanded_bytes": 5526889,
-  "file_count": 866,
+  "archive_sha256": "8baeaa8994d15fa9d8b01c79e2fadd708a6ffd49278fa88b81e31d6a6c31dd93",
+  "archive_bytes": 3700296,
+  "expanded_bytes": 5557022,
+  "file_count": 868,
   "files": {
     "THIRD_PARTY_ASSETS.md": {
       "size": 774,
@@ -817,516 +817,516 @@
       "sha256": "a8659c73c1248b429186906b4df904a7a82cf4504e182673f5a5e70074833f5a"
     },
     "assets/textures/effects/fire_0/frame_00.png": {
-      "size": 237,
-      "sha256": "cca8f04e3eccfaa4732359e696ece7854348de32b1ca57a8046f8254f5f67d6f"
+      "size": 347,
+      "sha256": "32c84810ad3125749fa7e475ed04cfa8fd617be59defb9455306f132ef8cba2a"
     },
     "assets/textures/effects/fire_0/frame_01.png": {
-      "size": 234,
-      "sha256": "d99effc303e50516e025e7193524aa66d8de141601b9e3bedd35df7aed1cd893"
+      "size": 336,
+      "sha256": "1c11ac6024e2fa2208e5275caf9f62ae5c451770f9508f88ddecbe899c7b2636"
     },
     "assets/textures/effects/fire_0/frame_02.png": {
-      "size": 226,
-      "sha256": "eb5e291d74d21278288f3ee0122afedc7445da30c87e449f4b502f9f099c5a13"
+      "size": 327,
+      "sha256": "1c1a18bc3d44a682a3ad4b89d314507440f922b271904fc6291b759db431f94a"
     },
     "assets/textures/effects/fire_0/frame_03.png": {
-      "size": 226,
-      "sha256": "eb5e291d74d21278288f3ee0122afedc7445da30c87e449f4b502f9f099c5a13"
+      "size": 358,
+      "sha256": "2ead95c2b8469648d0417c3ecdf95ae612a8703d6f3e214c7980f3037cf6bd99"
     },
     "assets/textures/effects/fire_0/frame_04.png": {
-      "size": 249,
-      "sha256": "caadc46f05672fea140dfce491c0f8c44bf055842f2ab214c77e66a18c037623"
+      "size": 345,
+      "sha256": "4a5e6f4361e124fa8a8ff6d221f9b80a1c96e9ea436bacdebd9a35e8bbdba19c"
     },
     "assets/textures/effects/fire_0/frame_05.png": {
-      "size": 225,
-      "sha256": "25bddcb82d4016071a90793c1d7a2263935f3f1621ac1b1f088dd1047423f964"
+      "size": 393,
+      "sha256": "92bb046a9f6358e82d61cefb2b287c0f5057a086420ff2cf946a9df02002bc0a"
     },
     "assets/textures/effects/fire_0/frame_06.png": {
-      "size": 228,
-      "sha256": "014dad9432ec18fd4937c0c3147dd0790cba8ae05b2d1b0560e85bed5634fce2"
+      "size": 343,
+      "sha256": "448c547f7139602ca2f01a2c59afa036efbab600380d9c95790df3452ac58fed"
     },
     "assets/textures/effects/fire_0/frame_07.png": {
-      "size": 237,
-      "sha256": "87aef08bab343d1c34fb85ca0a870760f270c18ae71dfb30ed08c719d5546233"
+      "size": 359,
+      "sha256": "0a3bdc01a68eb949b5a36012ebd3774cd71aea33d597f187233958fdd2faba3f"
     },
     "assets/textures/effects/fire_0/frame_08.png": {
-      "size": 228,
-      "sha256": "857a44dad7ed74486cdb5b022c28a69a2dd56cf6cdf3fcd1415f6dc5683a84f1"
+      "size": 373,
+      "sha256": "aaef4170cab6fdf8af157c08ec7677d084cb2b48b33c94d5a16a34842c66ae49"
     },
     "assets/textures/effects/fire_0/frame_09.png": {
-      "size": 238,
-      "sha256": "c52834db3c0be2b73a4fd99afdf5a69e46a40b1b5a3a3c890651bb2dfe6c795b"
+      "size": 370,
+      "sha256": "5675771ac0ef1fd4d963477099ce9823c72882118cadcfa37d8ef1cec86e4f7e"
     },
     "assets/textures/effects/fire_0/frame_10.png": {
-      "size": 234,
-      "sha256": "38514a7a9eebb6410f2a90e767ed5b270f17750da1a910a9a3c064af9c15b8bb"
+      "size": 364,
+      "sha256": "608e6690ec41e55b35b2e01f66bc2e56c50ca1fc4755443cca2c63ec786e1a7b"
     },
     "assets/textures/effects/fire_0/frame_11.png": {
-      "size": 232,
-      "sha256": "c9162fce5eeaa39737b236537a89511e563a1831630321feb302b91ca08371d5"
+      "size": 372,
+      "sha256": "610fe18c3bc548055b6dc4c1dcc84266fb04438fc3b21d710bf0490099e0ad1c"
     },
     "assets/textures/effects/fire_0/frame_12.png": {
-      "size": 226,
-      "sha256": "d04fe845a0be8906ec9625ea163781327d6dca5b70d67f27c8d7dd40b2355180"
+      "size": 373,
+      "sha256": "3ece56075c4634e3e08e8da2fef152e04ca8f66eae3d6f3841947b3d3cdfbe20"
     },
     "assets/textures/effects/fire_0/frame_13.png": {
-      "size": 213,
-      "sha256": "6eae93aa3e50d832e7efd96f4c98c801008a4b1219f5c0b78ea7611c4c972850"
+      "size": 357,
+      "sha256": "5c6e901693fd649866973e06250197bf5c7e04087036da7b03eba6096f7b43e3"
     },
     "assets/textures/effects/fire_0/frame_14.png": {
-      "size": 209,
-      "sha256": "ea2575e999afa67e52c89db93ebac7a135a77dc3188cc4381cf674ed57abc9dd"
+      "size": 392,
+      "sha256": "c02267f95346de2cce35c735544cded6e2a64245043195dc8685bc77a607f5e9"
     },
     "assets/textures/effects/fire_0/frame_15.png": {
-      "size": 220,
-      "sha256": "4ff0b1f1ca3a8d712f51b9f3466607bd13776208a98f86bdf1d6125c46e9d838"
+      "size": 369,
+      "sha256": "86ce23a7d994615a6ac6d832c732fc1227257b4a79f670afe106387d80e4d2b7"
     },
     "assets/textures/effects/fire_0/frame_16.png": {
-      "size": 210,
-      "sha256": "af85fa478a0a1e285ca5fc5ba26c8762d0ddf1c5f9a8ac61f3f03862aed12a99"
+      "size": 357,
+      "sha256": "3d667518af8e3e982742c7e7706596e8f7d485cf420b0e4bc8819fd4f6797fb6"
     },
     "assets/textures/effects/fire_0/frame_17.png": {
-      "size": 225,
-      "sha256": "63d8b2d784ea0418334cc14d87857440587dbf80f05e3b9b4c9b654ceea00ff7"
+      "size": 384,
+      "sha256": "1a9935e2f342fc40c97930ac1a0c598fc33d1e76d23bfc9d4d6e7d206c968c66"
     },
     "assets/textures/effects/fire_0/frame_18.png": {
-      "size": 199,
-      "sha256": "0210d4aa3100ac308a773bc8db2e100c901fad0a15d775e428d288b7b881ce99"
+      "size": 374,
+      "sha256": "b2b3624a858001a36d1599977e5b7478cd852c6f44373ddf85e64cbf3bb04486"
     },
     "assets/textures/effects/fire_0/frame_19.png": {
-      "size": 199,
-      "sha256": "0210d4aa3100ac308a773bc8db2e100c901fad0a15d775e428d288b7b881ce99"
+      "size": 365,
+      "sha256": "e85d521180d0898fa245fae39ce450bb06c83b7468226a290e48390adffd9b84"
     },
     "assets/textures/effects/fire_0/frame_20.png": {
-      "size": 197,
-      "sha256": "83fda4774210bf0b08f8a24251cd7db404de50efc8f80cfff8b3ce7bba61a22a"
+      "size": 367,
+      "sha256": "c3b6783fdc0d254896f295d694d303cc9990eb2a7bc655fc60554c882e4ed99a"
     },
     "assets/textures/effects/fire_0/frame_21.png": {
-      "size": 204,
-      "sha256": "f92361558f973f455a956156d574de21764768fc3ed11a6ad45476c736eedb9e"
+      "size": 348,
+      "sha256": "40934df0b88dcc54dcb7eec99035462d3f2bb749ca090738a17ef421706b7596"
     },
     "assets/textures/effects/fire_0/frame_22.png": {
-      "size": 214,
-      "sha256": "ab9c1e81a545bbbbb60e1d95a201aa96beadaeadb9fc8a2b9ea8e9f6053ce295"
+      "size": 386,
+      "sha256": "290be0b04bb79136d98d91e69d366d2ca490f939240374734b6784c2f383bdfa"
     },
     "assets/textures/effects/fire_0/frame_23.png": {
-      "size": 215,
-      "sha256": "dcc38f1050bfe4ca073fb9538c8b79edc7a09cf0d4cdde4a2a769c7754a4dba6"
+      "size": 373,
+      "sha256": "e35784f242cc5d43cf64aab80e50a5ab1e57423c3f0447e7dc7cb24bb2cdc85b"
     },
     "assets/textures/effects/fire_0/frame_24.png": {
-      "size": 208,
-      "sha256": "917a013797abdaf96a1d7fbb23d68cbae2e493da5399db1976a85c0bf0dab4a6"
+      "size": 355,
+      "sha256": "0cb526552fc19c61dee49c00f65efb707500508258d030097793e967a44bf824"
     },
     "assets/textures/effects/fire_0/frame_25.png": {
-      "size": 225,
-      "sha256": "6a442d60eb17342e6533ed11f2b36365003c0ad05572db9eee3bc3a35612744b"
+      "size": 333,
+      "sha256": "72c20193ba6f59c937303831ac0bfd8272b8b9b792729236b0e69671babed18f"
     },
     "assets/textures/effects/fire_0/frame_26.png": {
-      "size": 223,
-      "sha256": "6bf2deb81929938bcde76611b4092bc19c7ebf96cf1b9786814e129052976f82"
+      "size": 359,
+      "sha256": "ee1d43da9d550ffe531fe6895d3091fb947e42e3c2522ce51cbd48167af046ea"
     },
     "assets/textures/effects/fire_0/frame_27.png": {
-      "size": 241,
-      "sha256": "53b5b0adbee61dfa28d34c4216d2f59cc46995bda9b5fc099365bca9f11d2917"
+      "size": 375,
+      "sha256": "f6215e6ad6250cf3f9bd4cee8b803444c8cbcdb4c602e4e3056dd94b68747b46"
     },
     "assets/textures/effects/fire_0/frame_28.png": {
-      "size": 231,
-      "sha256": "615736cea3fae74f1d8fae5c80bfd08b82709e6917765bec88c96e59e05bb321"
+      "size": 332,
+      "sha256": "c287049b7da9859fd206f8942b8f7708b2f0152520599bfbe67525d802343aa5"
     },
     "assets/textures/effects/fire_0/frame_29.png": {
-      "size": 229,
-      "sha256": "442c620f8a82ff1da0436e5cae0a29c31d092796a57d4f376414c12c42904785"
+      "size": 346,
+      "sha256": "684503a32e811c411e4d9bc3ae3897b12450e584e7e7b0e429b26f44bf856ed8"
     },
     "assets/textures/effects/fire_0/frame_30.png": {
-      "size": 226,
-      "sha256": "d3bca4fcb8d9948abed7cee33d0ba8c7e744553f089d295892b846e0dc30e405"
+      "size": 343,
+      "sha256": "eb62e58e476a19625be65a79aebaa501798af0795bdd6e1d3ca7b14b69a54594"
     },
     "assets/textures/effects/fire_0/frame_31.png": {
-      "size": 225,
-      "sha256": "dd1aa2d4a9b56e1887364b4b2daf82689b33578d6e352b0799f2e0391e6839b0"
+      "size": 337,
+      "sha256": "c46662370ea1a314a7989229f555b9add062b1a5ebea5c8fddf4bf51ef5a38cd"
     },
     "assets/textures/effects/fire_1/frame_00.png": {
-      "size": 227,
-      "sha256": "ba3db56c795bf07e18bfb9d9a2c01e1223c3461a0a5a15e9e38f4125ca1b252c"
+      "size": 381,
+      "sha256": "7d9f1bc5b35d92399da7f77c0e5a9d5ba6f8027dd231b749ff203c98976dc669"
     },
     "assets/textures/effects/fire_1/frame_01.png": {
-      "size": 242,
-      "sha256": "e634d76f90a366c45b7fee418e83743c5490544526c61185bc83fda442b82b4f"
+      "size": 407,
+      "sha256": "662bbd5a135815490d3e93b8e011219eca01b04801f2eeef6b568b6daab7c735"
     },
     "assets/textures/effects/fire_1/frame_02.png": {
-      "size": 241,
-      "sha256": "c82ef8126058669b117a8a0a2cff8731f7d8d73333f0b584d187d6ba6edd9056"
+      "size": 377,
+      "sha256": "a8b30fb3e14d3bf128f16d9a082834f868488353e83015ca31d35b197f80fe78"
     },
     "assets/textures/effects/fire_1/frame_03.png": {
-      "size": 223,
-      "sha256": "1bec9e9798c6cbb5b409f6fef9865fdcea1074a1b5b509110c9c8bb1050603a5"
+      "size": 377,
+      "sha256": "1b96e0a5ae7eaf0f38fc799e6242c20b18cee3178b56019d79fed805bcb1184e"
     },
     "assets/textures/effects/fire_1/frame_04.png": {
-      "size": 230,
-      "sha256": "117042d6b835fcb2a1dc3cf51da6c42fb8f44ca805ee0d811ef4156c1eeba713"
+      "size": 341,
+      "sha256": "0ae8eadea1d40836dfd4140119fe29270edf0528295a468dfae9e6d66593d148"
     },
     "assets/textures/effects/fire_1/frame_05.png": {
-      "size": 227,
-      "sha256": "58d8babdc2a46b405d7f750a6d47ad96d422ab5b2f7fe5b274f3654d0c9dac90"
+      "size": 370,
+      "sha256": "71e1006cf7c7d7c40336c896cba811162f24f1e3fdcc5a8f699d2946f46b54ca"
     },
     "assets/textures/effects/fire_1/frame_06.png": {
-      "size": 232,
-      "sha256": "f922c52d8c31f44b03a3589721c8e3135dccd1074381d9e8cd1f82116e689904"
+      "size": 356,
+      "sha256": "3131e725f933fdd1d733f6e147dc17c04a2f1808961d4732b115b0e5c6b8bf0d"
     },
     "assets/textures/effects/fire_1/frame_07.png": {
-      "size": 225,
-      "sha256": "5d54dc551b1d1e683fda5a696ba7d33ddca4b7a83c5a8fb3002d98f9846ccad2"
+      "size": 354,
+      "sha256": "36df7fea7adc97dd7c5de220c7c5e26a2a2f86f50d12c7bc08b8192cb2e797d5"
     },
     "assets/textures/effects/fire_1/frame_08.png": {
-      "size": 213,
-      "sha256": "d0db3e9ce5056b7fcc2936bfe8614cdf6eec5885830babf327d61e7de41bafc6"
+      "size": 353,
+      "sha256": "9c5678a70c58fc1daf5e49c227b8903777f87a063fcf39896c96b1a6d6fc5f39"
     },
     "assets/textures/effects/fire_1/frame_09.png": {
-      "size": 210,
-      "sha256": "d21d4ab81aa48fe0efad1e2cd33ea17d36caadd6f282b048bae3710ff2179330"
+      "size": 373,
+      "sha256": "6a72f71097f5ef1e24b04179b5dac111aadac76f116c7b44fc617ea8b8e752b4"
     },
     "assets/textures/effects/fire_1/frame_10.png": {
-      "size": 220,
-      "sha256": "0769e6e4bfa0e859b0e5c0de3fce21f6d53cee93c71c5b712f8237dca539f4b6"
+      "size": 369,
+      "sha256": "f1f6a6d7d61bfb466875369ae77c67631ed9ef0cc9f04866ed97326165165635"
     },
     "assets/textures/effects/fire_1/frame_11.png": {
-      "size": 220,
-      "sha256": "b437ca7073373d6c79a068e2a98637d34126e1de1a4f161e57c40ca007edbdbe"
+      "size": 360,
+      "sha256": "527ea4cb2278b173bf5b3c0c709a285e172935eaa596a71cd5d5f9140660983c"
     },
     "assets/textures/effects/fire_1/frame_12.png": {
-      "size": 225,
-      "sha256": "63d8b2d784ea0418334cc14d87857440587dbf80f05e3b9b4c9b654ceea00ff7"
+      "size": 368,
+      "sha256": "6c9db53ca26c7cf45ec09605e227700ff999d9b5c71207905f01e73d14b202fa"
     },
     "assets/textures/effects/fire_1/frame_13.png": {
-      "size": 199,
-      "sha256": "0210d4aa3100ac308a773bc8db2e100c901fad0a15d775e428d288b7b881ce99"
+      "size": 384,
+      "sha256": "1d342ad21e53663a3de71367ac2a147e354adb56ca638f344abe784d41189289"
     },
     "assets/textures/effects/fire_1/frame_14.png": {
-      "size": 199,
-      "sha256": "0210d4aa3100ac308a773bc8db2e100c901fad0a15d775e428d288b7b881ce99"
+      "size": 320,
+      "sha256": "eda38daa0707ff2397157b87df9d46b42c5ac9efc1e28dcb5e543cae9c71fe5a"
     },
     "assets/textures/effects/fire_1/frame_15.png": {
-      "size": 197,
-      "sha256": "83fda4774210bf0b08f8a24251cd7db404de50efc8f80cfff8b3ce7bba61a22a"
+      "size": 326,
+      "sha256": "0cd8afe2085bdf67f79318fce2e9ed9e2e22cde57164992cd6d54d043be599d6"
     },
     "assets/textures/effects/fire_1/frame_16.png": {
-      "size": 204,
-      "sha256": "f92361558f973f455a956156d574de21764768fc3ed11a6ad45476c736eedb9e"
+      "size": 336,
+      "sha256": "3826be92edf45098bc39d69769114bd376c3f4626d94d292f45706ca57d68bc1"
     },
     "assets/textures/effects/fire_1/frame_17.png": {
-      "size": 209,
-      "sha256": "b9484f71ea4e45f1fe74d838249de2dc9a52c51f7c29be1c33b7e771d719e734"
+      "size": 318,
+      "sha256": "8777e4fb05d91df5cbff2a78dd68fb8186a673ac920744fedd9d33e4b8f1349f"
     },
     "assets/textures/effects/fire_1/frame_18.png": {
-      "size": 213,
-      "sha256": "c29242ca145582446eaa013f6f9efbe6ee5f4ffb94b132549938ac5758eefe8c"
+      "size": 349,
+      "sha256": "1128b019f33b2c62712f3cab7e394927fe2a2e976022b575ec4d9c6d63c49c92"
     },
     "assets/textures/effects/fire_1/frame_19.png": {
-      "size": 204,
-      "sha256": "97594ab99eea0d8f36fca329791891c9db1bc2e3568c97a5b3e0b40ff72ab040"
+      "size": 366,
+      "sha256": "8bb3519b6651334d02c4e0699c13ab6e4207f6ae66a269ff59aa2594af0290af"
     },
     "assets/textures/effects/fire_1/frame_20.png": {
-      "size": 224,
-      "sha256": "4aa5838aeb157bc01f202985580596d9c52af1cc42c2fa69afd70d55c441a05c"
+      "size": 359,
+      "sha256": "e6e83bc2b73e448c8104cc16cb159b6dd071747cebc22e05855be0a5aea2c321"
     },
     "assets/textures/effects/fire_1/frame_21.png": {
-      "size": 220,
-      "sha256": "2414d8d03ea3c9cc2dda123043772c617e5cc51994cccc4a67c6ff8727f80dce"
+      "size": 328,
+      "sha256": "acde6ffcca15fbfb9858a951d3105dadc5001feba28619a2b73bd41d1f56847b"
     },
     "assets/textures/effects/fire_1/frame_22.png": {
-      "size": 236,
-      "sha256": "120e22c60bc3cd890c0a0e38dbffe5fa2011bd25b72623882be5c7eca8b65c53"
+      "size": 357,
+      "sha256": "b10788d2c13c32626e94df11e3873c6e29f017ed85b83ff5761d837417954844"
     },
     "assets/textures/effects/fire_1/frame_23.png": {
-      "size": 230,
-      "sha256": "7324a2fdfd5183bc1c18538a7aacbaeeb48a3d28e6e6cdaef776ef9c7870b715"
+      "size": 357,
+      "sha256": "eec3879f186546bb584d5a7d3dd6569e683e60d64b4af93f47a280aff41ff1c8"
     },
     "assets/textures/effects/fire_1/frame_24.png": {
-      "size": 226,
-      "sha256": "5b0d8c6668dd0f2194fe64b2a42a943099294c1f35051eec38085b008f7d8685"
+      "size": 340,
+      "sha256": "33d523558dc3ac06786ac3070ff4cc2b49fe1c8379ccfa7abdd4e628ccb34e00"
     },
     "assets/textures/effects/fire_1/frame_25.png": {
-      "size": 237,
-      "sha256": "a6995a3980c50dd2dd50f65f147558f872f7a346f51e9ab132144f6a0b79f91f"
+      "size": 350,
+      "sha256": "945a47c6031ac54cc96a28f2ceb3cf67987c824aee5a1d15baca4651850e51d6"
     },
     "assets/textures/effects/fire_1/frame_26.png": {
-      "size": 231,
-      "sha256": "21d8ba372827db4c74a033b15ba8bf3450135cf6c437fc66c27fdce426dc0a31"
+      "size": 353,
+      "sha256": "3c3ef3d658fb783f4def3102c479e0700c5f7a81280cfdcf6cc0aa9c5493ad11"
     },
     "assets/textures/effects/fire_1/frame_27.png": {
-      "size": 229,
-      "sha256": "29efa30a5a02344df66a0058b8a7bbbec9f8347842fc1ffc785d13b7bf8e16e5"
+      "size": 370,
+      "sha256": "71a500064e3168a0df3d76c62de714d9c4c50a4861b1c47f41e79d512262a6d3"
     },
     "assets/textures/effects/fire_1/frame_28.png": {
-      "size": 235,
-      "sha256": "3043a40d43d52c42cd56a781bf7af077f7b84c71491569df38fdca8f931b2410"
+      "size": 386,
+      "sha256": "b850ca113bb732756fc364f265ea6d0ce521c71e432c27e80610b97c7881957f"
     },
     "assets/textures/effects/fire_1/frame_29.png": {
-      "size": 229,
-      "sha256": "1949bfeed482032070a33bf06e6ffe957bab8b9562c02076a1a1af579db3e5d8"
+      "size": 392,
+      "sha256": "d51387142c3adcfea8bf9dff8df6b011f1466de8b905d5f2bc86bdc5c07eb031"
     },
     "assets/textures/effects/fire_1/frame_30.png": {
-      "size": 223,
-      "sha256": "48f2db3c90fdd588b92db11c390cf93eb8ecec3fe844bdf6e0827827461c1150"
+      "size": 407,
+      "sha256": "8599cfdb49d6e1f1f8c11a6a67c7009c87a5fc8ca2e33906bcf3e0a8b5a16be6"
     },
     "assets/textures/effects/fire_1/frame_31.png": {
-      "size": 239,
-      "sha256": "3d10bf89143f0777ab3ba4bfcf4146dc8eb4dfdb2d11c5bef1af29d5ad165351"
+      "size": 382,
+      "sha256": "89d8db01808110284f6ac48b457c92e15afa0b2dd250fc88bfaf121c71386dd5"
     },
     "assets/textures/effects/soul_fire_0/frame_00.png": {
-      "size": 240,
-      "sha256": "0c6397e11e9e1b0c253044563b3700d244d47265d0c2f9d753be10b8e475281f"
+      "size": 350,
+      "sha256": "ac524f011b9df8630cd0c97e9d743c84b59c0ddd82df7194610251f4a6afca25"
     },
     "assets/textures/effects/soul_fire_0/frame_01.png": {
-      "size": 243,
-      "sha256": "4cccce90d44d57174298c163e59791fb7e66b2c37250cfd14a90c42b6dfb7f3a"
+      "size": 379,
+      "sha256": "6fd75f99556b0c296f697207b941208e23951bc5f7ff9808cdb5e5e8072be6ab"
     },
     "assets/textures/effects/soul_fire_0/frame_02.png": {
-      "size": 232,
-      "sha256": "e0e491a2f680082dae681a2e46b3ab7b2638334b2af74c2a1b774fb9c41a9154"
+      "size": 337,
+      "sha256": "f706ae2dd07217e00b696c274f108f6d05b7f82d7560607cada5d2b21bdcef33"
     },
     "assets/textures/effects/soul_fire_0/frame_03.png": {
-      "size": 232,
-      "sha256": "e0e491a2f680082dae681a2e46b3ab7b2638334b2af74c2a1b774fb9c41a9154"
+      "size": 363,
+      "sha256": "c2ffe05fafd4350dc11bc4aea17d8dddb3a14810bbc90c2950b1a4abd1137611"
     },
     "assets/textures/effects/soul_fire_0/frame_04.png": {
-      "size": 256,
-      "sha256": "1ce0d78d7d84e0223ab6dac2c0e03af8acd4ec640468b8a30fb6c81f60a8309d"
+      "size": 381,
+      "sha256": "0260808eaef57b49e74748137f66c6eab47bc8481184799a92d4007bae960154"
     },
     "assets/textures/effects/soul_fire_0/frame_05.png": {
-      "size": 227,
-      "sha256": "e298dc06435d74d063239e08cf832f9c079be1f43111979fd777094b5336c63f"
+      "size": 364,
+      "sha256": "9093318bf8eb6ef85d9e0a6fe333a90c08334d886f1097732391617beeec59e5"
     },
     "assets/textures/effects/soul_fire_0/frame_06.png": {
-      "size": 243,
-      "sha256": "8e91d38e7832f7166aab53fd15cec88dd328ed88d6239ed6af605dfff3b6f06d"
+      "size": 369,
+      "sha256": "cfac485f1834677cc4a8270d33466029f0f3ca9ba4e8ac312836a9574d4c5027"
     },
     "assets/textures/effects/soul_fire_0/frame_07.png": {
-      "size": 238,
-      "sha256": "f1c569520b70ebdd06f342516fee799f7e73678942d06edc9404752d5e9369cf"
+      "size": 376,
+      "sha256": "560780fb32b919187a7e7b4dcdb66dc848896b8fdf274a1071bca74f4d4acc72"
     },
     "assets/textures/effects/soul_fire_0/frame_08.png": {
-      "size": 229,
-      "sha256": "658e53abb5af47fdc055fb5c9a655f4c02c1ff54c7094f7792e3863c8a619c7d"
+      "size": 365,
+      "sha256": "035ad29f71b08fae73249b5101093d68c1b10eb6a409385c39d4741e49cf0c91"
     },
     "assets/textures/effects/soul_fire_0/frame_09.png": {
-      "size": 234,
-      "sha256": "6884abdae314d6710821ff5696855a7d90bc984eb5da0634641c1828cbcdf6f6"
+      "size": 350,
+      "sha256": "8cec670a7fa5bb6fe9a32556fe1336c4bcc69de65dee501708c01c771f75e755"
     },
     "assets/textures/effects/soul_fire_0/frame_10.png": {
-      "size": 230,
-      "sha256": "455e1dcf10e92d1757c442d59f85a12557a60afb4873c0751b7a20e4a174a920"
+      "size": 377,
+      "sha256": "113b913df32d99fce8b1f7fa412af4262882f73ae1c177a1b2086b59fa5ef907"
     },
     "assets/textures/effects/soul_fire_0/frame_11.png": {
-      "size": 229,
-      "sha256": "c3f12d1db223338e827d654357bca9073db9d84c016450b478e444f29dc101f4"
+      "size": 348,
+      "sha256": "afcd39c9d24a9bd68642e93d17764486b10de7523d712301bd7ec5baca75195b"
     },
     "assets/textures/effects/soul_fire_0/frame_12.png": {
-      "size": 228,
-      "sha256": "a4219a35a8e2b418cc41f4eb5567bdd8195f18030a50f2d76a46f489b2ddd2d5"
+      "size": 356,
+      "sha256": "b5d8bac8eb398fff688e8f8d6849808287c69b961c0a1ee66a70d174f6a5acc1"
     },
     "assets/textures/effects/soul_fire_0/frame_13.png": {
-      "size": 220,
-      "sha256": "391a73220d710dce03997fe22985564e16a65c7bc981e464773bb6dfb6515c4a"
+      "size": 391,
+      "sha256": "92677b49218ffc071d5c99b0ed1b55fc01761d82ecf552495f7c153a86da8f2d"
     },
     "assets/textures/effects/soul_fire_0/frame_14.png": {
-      "size": 223,
-      "sha256": "8f2dbab1bef15eacb1aece769b6f61a2dcc9e186490e8f52ae633d263de30707"
+      "size": 362,
+      "sha256": "7be79c8dfce0973b9058d8b33111e17b49d0f80d2a3f896c6e900d71f72272d9"
     },
     "assets/textures/effects/soul_fire_0/frame_15.png": {
-      "size": 222,
-      "sha256": "8ce32f300546ba0e98558060e78105f11c4013379bf50d49d8958821c4fb31a2"
+      "size": 361,
+      "sha256": "23d18f622703b723735cd7e7db6b521b83f3cc278158a717c8c5c16ac0f47f27"
     },
     "assets/textures/effects/soul_fire_0/frame_16.png": {
-      "size": 210,
-      "sha256": "6f4018bf4894785b7620303b0595e1f00b5c48bc48fcff1fe674d9ab859d001c"
+      "size": 365,
+      "sha256": "bc30fc7c9ed4fabbab3ae900c300c4925882477c53875aeea7800e9195632e94"
     },
     "assets/textures/effects/soul_fire_0/frame_17.png": {
-      "size": 222,
-      "sha256": "1d4723786d9a8a2ed75ead8ec18a2b2ca1395ef8bd4f70a9720d7848f219012f"
+      "size": 357,
+      "sha256": "bee4bd1c1e48b6e0c766988fb6695ac6562bfa895a7d07a5be0c773b9d4d83b1"
     },
     "assets/textures/effects/soul_fire_0/frame_18.png": {
-      "size": 197,
-      "sha256": "1592bc4ba1687710ee21c51805bcfc002eb0d6e0ab88eca2cff9bf11b17c86fb"
+      "size": 368,
+      "sha256": "68bb08d856c947c5300554af2de7c32df5f07a74c16a7c2bbc080df41e2a3747"
     },
     "assets/textures/effects/soul_fire_0/frame_19.png": {
-      "size": 197,
-      "sha256": "1592bc4ba1687710ee21c51805bcfc002eb0d6e0ab88eca2cff9bf11b17c86fb"
+      "size": 360,
+      "sha256": "33ada45e6daf281b7e7897772fdda26cacaadd73bde3428ce57529585000eb46"
     },
     "assets/textures/effects/soul_fire_0/frame_20.png": {
-      "size": 196,
-      "sha256": "1e2a4b7ca501670f7fa68118e9448a4198838115b939f9e61714b8e014340164"
+      "size": 343,
+      "sha256": "a272357478013ae9e0ee3a74b637b1e3d9dec185727b69c19a57e841d11cbcac"
     },
     "assets/textures/effects/soul_fire_0/frame_21.png": {
-      "size": 201,
-      "sha256": "497d1b30d243ba19693947dd4403314b07ae9f539d8b2d7981f5658970b40b30"
+      "size": 342,
+      "sha256": "680af11d480b3cd2a1e1db264f541f079d648e9851b653a074b4949947bc5d46"
     },
     "assets/textures/effects/soul_fire_0/frame_22.png": {
-      "size": 214,
-      "sha256": "8f4789fb57e2733329f81d74e13eb5a32bb4b2c66162fae30d1cc70b27843811"
+      "size": 354,
+      "sha256": "b9cf88b9c23a5823da97c507a0199e838fa75f3e676052564e4e892250dda3a4"
     },
     "assets/textures/effects/soul_fire_0/frame_23.png": {
-      "size": 215,
-      "sha256": "d0f5352ecd4435ea2ab5307f4945b30bb873d3a8199fd9f6e3f1d4dc44817de1"
+      "size": 367,
+      "sha256": "e5bd09a5d89eb780a0f8049a0c93e8e8a45c16554e226d4bf7feca470021acca"
     },
     "assets/textures/effects/soul_fire_0/frame_24.png": {
-      "size": 214,
-      "sha256": "8bb9598ec752bbd509fb9dd2b10a905ec7c4ebf56fd3f1f73514d85268a1e78b"
+      "size": 315,
+      "sha256": "cd44c587aa1d85268bf0dfb65ea6459cfd36e1dbcddeed537ca4508b1dd8141d"
     },
     "assets/textures/effects/soul_fire_0/frame_25.png": {
-      "size": 224,
-      "sha256": "49afd286c68a5fcb8e52e1440fe39f589ab42480f1057d07913280d884b575f4"
+      "size": 338,
+      "sha256": "f3cbc8bd2424bdd0a21fd4f1af7e8d97fcd9170047f9d5d5968b43c48a63074a"
     },
     "assets/textures/effects/soul_fire_0/frame_26.png": {
-      "size": 223,
-      "sha256": "9dd9a78367902b1d1b868f7e725ae185d1cc8e75de2458f8c6211d2d0d3a08bd"
+      "size": 331,
+      "sha256": "6b4cfcc4890d5b41c19a68be39d62964d2a4c21de7d8503030f113e80459c44b"
     },
     "assets/textures/effects/soul_fire_0/frame_27.png": {
-      "size": 235,
-      "sha256": "3d2ffcb06e00b7fdf808abd4763af7b9f9905fe09c66a188c592a7caa57c062f"
+      "size": 341,
+      "sha256": "8a44ad676d0db1e680bdfbf951f1ccd4f57073c17a6d8964a509e873d0610b81"
     },
     "assets/textures/effects/soul_fire_0/frame_28.png": {
-      "size": 240,
-      "sha256": "6f8fc576fbbbe6be51c094d04a51aa5c38ccf7aa1460d2f26087dcb017ce26c3"
+      "size": 340,
+      "sha256": "2f5c80bca250b3dbf2070d69021a275ecf1f421be47749204ff1c1b0275b25ce"
     },
     "assets/textures/effects/soul_fire_0/frame_29.png": {
-      "size": 234,
-      "sha256": "2abe9709143f4c808e18064d8462dd8443d7c4a068f68db4624705ebada0934e"
+      "size": 326,
+      "sha256": "8e8e105534ec592a8d1e7cb572e34fd7b2427a67a52a0c0284c45b0db0da1b67"
     },
     "assets/textures/effects/soul_fire_0/frame_30.png": {
-      "size": 226,
-      "sha256": "7d2b10403905c8df3728033e9a62ce57ad32760462caac86921da38e807ae941"
+      "size": 336,
+      "sha256": "e25127c398a1c18022c91eca1a029897050488e155bada369c3815faa274a814"
     },
     "assets/textures/effects/soul_fire_0/frame_31.png": {
-      "size": 237,
-      "sha256": "663b77426c4b854408cfe448070ef622132db121318184122005088ef0071f2b"
+      "size": 334,
+      "sha256": "947946ed1a17ef219fbbfd550220acdb8c10b2b2cf17f4d9963796f593973590"
     },
     "assets/textures/effects/soul_fire_1/frame_00.png": {
-      "size": 229,
-      "sha256": "3f43f2c87e74654646bafc73b66e03e2c5d745d8f0b29ce25a2b95bea9325a0e"
+      "size": 376,
+      "sha256": "0d374b40acd80e43dd2f6d9dc9cf03babf87cae2db08abc841c122573f8d14e6"
     },
     "assets/textures/effects/soul_fire_1/frame_01.png": {
-      "size": 254,
-      "sha256": "4f6e3ee3d98d7807c5f565e32528904526e90515fbfd187512c09feb023638b6"
+      "size": 363,
+      "sha256": "bffe0bee193c83f92c68acb25ee2003bd2215be951e9a6ea0190e0ab52307a66"
     },
     "assets/textures/effects/soul_fire_1/frame_02.png": {
-      "size": 243,
-      "sha256": "e03083b0c76c9d7cbb46054971b6854f2446f0a9c3de0c48ab278a89df743194"
+      "size": 351,
+      "sha256": "d4b77ab9051b0b7e016966f7055a63c4ad4056c95803b2cf686023bdc7861e71"
     },
     "assets/textures/effects/soul_fire_1/frame_03.png": {
-      "size": 223,
-      "sha256": "9dd5a9ce2ea37928b461a1a143559eb22dea53331e23b89e0c28ac4c4bcb263e"
+      "size": 367,
+      "sha256": "4d6fc36219902cc9ce2494eb5784f53e6fc070e5214d74273580c7959ec78cbe"
     },
     "assets/textures/effects/soul_fire_1/frame_04.png": {
-      "size": 226,
-      "sha256": "4f677927e3d8cb141076037950025e5c3eaaf9ebb42dde18e62514c7fe00e4da"
+      "size": 347,
+      "sha256": "515e02ee97d7682ea12cabea0bd1cb4b63f72dbc257dab2a725bb97845b24a0d"
     },
     "assets/textures/effects/soul_fire_1/frame_05.png": {
-      "size": 226,
-      "sha256": "ef643166ea68543fe8236d72af8217fbbc39b8d6cdae031e872cf797f3686197"
+      "size": 362,
+      "sha256": "4d912090bba8938a57b382b0ba791d9552ce8ac61594f8f93c02c9dfd3c0ec0f"
     },
     "assets/textures/effects/soul_fire_1/frame_06.png": {
-      "size": 228,
-      "sha256": "e2ae48451ddca63623602332e16bfe7d773047fa9f3bb1e589e9ff1784cfd002"
+      "size": 353,
+      "sha256": "d5e8f51e7dd88425a8ac6ecc356211bb21c63c12bfa099dd290ad7bc4a099e6f"
     },
     "assets/textures/effects/soul_fire_1/frame_07.png": {
-      "size": 227,
-      "sha256": "c19d48784119917fa39ed66cd3ce4e02e4bda7197dc48c11cce5aba0b6d2277b"
+      "size": 364,
+      "sha256": "2c9b961d03be6fcebbb79e9da017f91ed8b02c6baa1764f71e05a3520ff533e1"
     },
     "assets/textures/effects/soul_fire_1/frame_08.png": {
-      "size": 220,
-      "sha256": "2fde22de079e099403e15b94a880041c48d0c7fca519e0bd0013ab03d1175e48"
+      "size": 351,
+      "sha256": "4d0768947b5d9e5c0d2eae25741a60a6dde5204020e98c8382d258f98e534254"
     },
     "assets/textures/effects/soul_fire_1/frame_09.png": {
-      "size": 214,
-      "sha256": "6f4969da184a310e7a31610a085d49ab55f220674c4e397a7c671b08c94b5180"
+      "size": 376,
+      "sha256": "fae6e2f6dccaa1bde49df2f9a51bcbf22a2d68723f1fcc62e78adf3f4d212de5"
     },
     "assets/textures/effects/soul_fire_1/frame_10.png": {
-      "size": 222,
-      "sha256": "e41e5954877a87fac013559a50b5c8fa37a4acc9c124b5072021105c76ff01d2"
+      "size": 322,
+      "sha256": "e0f50d8f8a0e2958e97930176e6000d4c7f3ca296d44d184eab700080b8e6d45"
     },
     "assets/textures/effects/soul_fire_1/frame_11.png": {
-      "size": 219,
-      "sha256": "3454f322e485da5493668a2af0b1fc69b2003803b139b4c4b7a196bf5d2eb7b9"
+      "size": 316,
+      "sha256": "4be355bdaaa8e3d2c58e592eddac1e828b3f8188e2c3bb7e9c70c3b9f39a35f6"
     },
     "assets/textures/effects/soul_fire_1/frame_12.png": {
-      "size": 222,
-      "sha256": "1d4723786d9a8a2ed75ead8ec18a2b2ca1395ef8bd4f70a9720d7848f219012f"
+      "size": 326,
+      "sha256": "1533b03c17bce3c5a0b0ce219f64acf20b7bca0d7c3c17e9081e854a2bf38dc7"
     },
     "assets/textures/effects/soul_fire_1/frame_13.png": {
-      "size": 197,
-      "sha256": "1592bc4ba1687710ee21c51805bcfc002eb0d6e0ab88eca2cff9bf11b17c86fb"
+      "size": 327,
+      "sha256": "4aae204e7dab3e8795b0380e0e7e6e4b24d4d8e8b30edc9955f43256ed84661f"
     },
     "assets/textures/effects/soul_fire_1/frame_14.png": {
-      "size": 197,
-      "sha256": "1592bc4ba1687710ee21c51805bcfc002eb0d6e0ab88eca2cff9bf11b17c86fb"
+      "size": 344,
+      "sha256": "c10e2c47de542cb7df5094742d178b79ec888bce7b1ca9aa726d263414d78339"
     },
     "assets/textures/effects/soul_fire_1/frame_15.png": {
-      "size": 196,
-      "sha256": "1e2a4b7ca501670f7fa68118e9448a4198838115b939f9e61714b8e014340164"
+      "size": 360,
+      "sha256": "1ee51fbce539a2c277b5d886cf3c2e0c11c9a142174f7e717596027e1342eb43"
     },
     "assets/textures/effects/soul_fire_1/frame_16.png": {
-      "size": 201,
-      "sha256": "497d1b30d243ba19693947dd4403314b07ae9f539d8b2d7981f5658970b40b30"
+      "size": 360,
+      "sha256": "1b8a21ebaed152cee2f7f93de60088ff2a74e43ea9397288bde7721f87e9bfa6"
     },
     "assets/textures/effects/soul_fire_1/frame_17.png": {
-      "size": 210,
-      "sha256": "5e588173426031fca84325098fd91651f711a5d18f445518a83370c5fb3679ea"
+      "size": 330,
+      "sha256": "400190348a7703009f7880ea242fd252bd71697f8e2b2479229e1fce13e9549d"
     },
     "assets/textures/effects/soul_fire_1/frame_18.png": {
-      "size": 216,
-      "sha256": "d78828142dcaa90307ee85a57c680b51c0d080e0f7d46f393cdd3beadb1ce631"
+      "size": 334,
+      "sha256": "a93c16ffb23555751649fcce809bf4d0557b1d445231e5600a15e97702c921e2"
     },
     "assets/textures/effects/soul_fire_1/frame_19.png": {
-      "size": 213,
-      "sha256": "fa457e8bc78294b20414f13d2e4849d19ab093894579a2c1cb918a0fb3f97903"
+      "size": 349,
+      "sha256": "f00da50ba8dc9fc1aedfc608687365106b7f6ba61da49cc2e3e8f28fbf8280fe"
     },
     "assets/textures/effects/soul_fire_1/frame_20.png": {
-      "size": 224,
-      "sha256": "00ed1cf0036b101f2c0ee41080cf2b9f1deacf03c7455c6fb327e56e39a6836a"
+      "size": 332,
+      "sha256": "af18df36023e3eae2bb77526638d3427ce95a3d6ccdbca8aeb0a5e2d72fbe7c9"
     },
     "assets/textures/effects/soul_fire_1/frame_21.png": {
-      "size": 220,
-      "sha256": "f84e47241ffb77e8316c66e40c4e860c8c1411a1a4bfcca2438f11d14bed8d44"
+      "size": 350,
+      "sha256": "c32f6bdea3c1e6f79e4bc7a2789a3047ba5a5e8d00026279699119824818ba2f"
     },
     "assets/textures/effects/soul_fire_1/frame_22.png": {
-      "size": 232,
-      "sha256": "1ae226ff85f2c72845e7efd9c00045f66d8321202c8a02f81efb04d75e6056f1"
+      "size": 370,
+      "sha256": "38ea93e193f5d8fac8b233d3224b298056fdb0bac3a69059652ceaa27e122b23"
     },
     "assets/textures/effects/soul_fire_1/frame_23.png": {
-      "size": 240,
-      "sha256": "10b40c1b0ebaa5b9c721c79423bc102bff99cb55d5179bb553d4ac3dc5a65601"
+      "size": 371,
+      "sha256": "b89dd94e71a30bdb796ed4f79a4e49636c29bcfe3bb40be08bf8f00214f7df21"
     },
     "assets/textures/effects/soul_fire_1/frame_24.png": {
-      "size": 233,
-      "sha256": "f3d6459d3828f65715bd73ce36c57185fa39132599a2022ed8ac8542d5889934"
+      "size": 371,
+      "sha256": "ea661b0c7757366d703465f4a3b800bf244fcd4fae472615d20a1fc3e0fea392"
     },
     "assets/textures/effects/soul_fire_1/frame_25.png": {
-      "size": 240,
-      "sha256": "7c3c4c74a1317d6a4bfe81dc07ced2357725c5a0b43d092f87c574ff67f7790a"
+      "size": 385,
+      "sha256": "7182bbce11c86dfb1f61a74c7f343d229258887f931145884142b4ec5aeb7fad"
     },
     "assets/textures/effects/soul_fire_1/frame_26.png": {
-      "size": 235,
-      "sha256": "c21a4b11bf3b260a909d4c162b7f076a61e7b05e5e0a0fb2529a8b766620b013"
+      "size": 396,
+      "sha256": "3409a6bc6738a29ccbca0165e9694be393bccbcbdeaadfe97942ec6a60429842"
     },
     "assets/textures/effects/soul_fire_1/frame_27.png": {
-      "size": 232,
-      "sha256": "97894fb09833493216734845f6f27b2502e882d431c1db0b650b3a178a663930"
+      "size": 376,
+      "sha256": "f2ad37caedeab1ccc42a51c5ac8f5a39bfd4e662d098a5022a43cf5d46a335b9"
     },
     "assets/textures/effects/soul_fire_1/frame_28.png": {
-      "size": 237,
-      "sha256": "a659b01d953d5d6fffa97bfb37f3f331b1f77d0f47363e44bc379b42de7b9de9"
+      "size": 378,
+      "sha256": "082901f7a34c9d39b5a98558dae086fac6cbfc7701ddf6715dad9cd7b3134f82"
     },
     "assets/textures/effects/soul_fire_1/frame_29.png": {
-      "size": 237,
-      "sha256": "aa20550423dd043cca8f92cea0b719b111b746e78643575d8014eb083ca8430f"
+      "size": 391,
+      "sha256": "b5f57d4400b9668460272ff14a3b9b20b6a5ceea4b896954bae625ac7d7dce67"
     },
     "assets/textures/effects/soul_fire_1/frame_30.png": {
-      "size": 232,
-      "sha256": "7dd0ec9ef4502bc76c82643b13416141dc144e074bbc9660baf4b02a2fb3e673"
+      "size": 360,
+      "sha256": "62b5585c0042daa91987be58b671203561006b59b48e942e7eba653edfcda768"
     },
     "assets/textures/effects/soul_fire_1/frame_31.png": {
-      "size": 243,
-      "sha256": "a86004876682e4a37cc1f3986a8d4da597ccd4c6191d8844529468e685855be1"
+      "size": 370,
+      "sha256": "3456a061c0abcf0abcda41c1e600e2bf5bc06a96e4eda9fd0fa44c85f93cd304"
     },
     "assets/textures/entity/boat/oak.png": {
       "size": 711,
@@ -1901,16 +1901,16 @@
       "sha256": "15a6e589bb9ac09e6977b28cbeb305b0ea9ab236ad808cfe1ba03604bb6bd018"
     },
     "assets/textures/mobs/creeper.png": {
-      "size": 656,
-      "sha256": "e6e8fecc04cc33255216fc26440f054f25b44f2062289ff94a85f4a529cd5901"
+      "size": 487,
+      "sha256": "67e7f909bda2f9bbb025f4e06214ada02fe6a8bc0a36cc1224ef3df6d907ba62"
     },
     "assets/textures/mobs/ender_dragon.png": {
       "size": 697,
       "sha256": "25c40e733aa57ac16e01b3b8a671942018a07a918311a8d6d2bc4397244a074a"
     },
     "assets/textures/mobs/enderman.png": {
-      "size": 592,
-      "sha256": "12dd6f374cf4765e0ca465be789a0b95e416ada44d3220e6243c9a55d5e0ef38"
+      "size": 494,
+      "sha256": "da365f4c178749db6d4799e5019e06209aabfd237df26ead7a9a0a305f453eba"
     },
     "assets/textures/mobs/hoglin.png": {
       "size": 554,
@@ -1953,8 +1953,8 @@
       "sha256": "1f3596886858283424573db26e0c7494b94e25c461d0b987da8828854018ad2a"
     },
     "assets/textures/mobs/skeleton.png": {
-      "size": 560,
-      "sha256": "9e3f28bacbec70d1cedb297440a3e8897daf155132708f264aa124824e046b24"
+      "size": 467,
+      "sha256": "4a11a26304a0b26f76bd7423136ea5d999850f552246752ea3dc6eb13b25f0f6"
     },
     "assets/textures/mobs/spider.png": {
       "size": 530,
@@ -3161,8 +3161,8 @@
       "sha256": "6bfcc67ed38ae3022b67c0cc54d597c45eb7cf88985c703fe3ef5bf6424245fe"
     },
     "burning_visuals.py": {
-      "size": 14454,
-      "sha256": "b5dd3357dcdd165cd10d8571f34ed09aa2ba017caa3f72451d51d19e10229d3a"
+      "size": 15532,
+      "sha256": "b8760f3512e7b7c31632d0fde7a252a209fa913b28ec4f73ee39bfeece2dfdec"
     },
     "chorus_support.py": {
       "size": 9278,
@@ -3181,8 +3181,8 @@
       "sha256": "f908ad346906a7a16a345fb00897cb2c325ef4672c15adbf9892394bdeee75e2"
     },
     "creature_shapes.py": {
-      "size": 6924,
-      "sha256": "05a2f0ab999f79089090732e8147a7b7d34892d9dda242f0404302a8729a0701"
+      "size": 11923,
+      "sha256": "215fe22c5c3469587b47439caaddd65f66f58026fc3a94f6c416a2566b0ad5aa"
     },
     "door_visuals.py": {
       "size": 18625,
@@ -3191,6 +3191,14 @@
     "dragon_death_visuals.py": {
       "size": 4137,
       "sha256": "f1692abaa679d1ec6f3a1d47dcd936fe39fe686aab5524fed67455456dee1c67"
+    },
+    "elytra_flight_test.py": {
+      "size": 1646,
+      "sha256": "c01e3461bc045efa2f55448d396d3755a04a582fd1efeb406a8041a3d6e50932"
+    },
+    "elytra_test_overlook.py": {
+      "size": 1557,
+      "sha256": "ee10f65bc8da6060b44f2af68ebca77654dcfd06667ed224408d1d73914ac4b8"
     },
     "end.py": {
       "size": 20315,
@@ -3313,8 +3321,8 @@
       "sha256": "6af4a7dfab16575b70b407e04857ff2c8c467ffc8cc375d827b1f3df07245933"
     },
     "ios_runtime.py": {
-      "size": 24055,
-      "sha256": "1c51cd0986384ab275e992d9dcf491f40b0b0de06cbab4ee865dc3d3f49708f5"
+      "size": 24867,
+      "sha256": "cf541f74817b98fec5ebef1ca3ff2e93bd0a6fc56140a747a3b165d3517f71d0"
     },
     "ios_shaders.py": {
       "size": 4231,
@@ -3341,28 +3349,28 @@
       "sha256": "9b3c43d5f7b5a6f6e98024501e67f310ebd786d02f33f93ba5d7a07cadff7484"
     },
     "main.py": {
-      "size": 14104,
-      "sha256": "3cc5168517849b72aca8cb85f83653d74703e605f9ed81cf40830521f1ce22a1"
+      "size": 14934,
+      "sha256": "98bc90de378fc421b3974cf3ef742c0fc104b31f756d0d733f8aa823756ed3e0"
     },
     "minecraft_mob_models.py": {
-      "size": 5627,
-      "sha256": "bb09f6438ab67c0a85097819d26b8a051536adc269794c4828d8609d5b2d90c7"
+      "size": 6421,
+      "sha256": "822341cc644e8c91b11bca7cc120a8a41ba274b1fb6e5619524e267596af781c"
     },
     "mineshafts.py": {
       "size": 4787,
       "sha256": "d488826bc0511428686f9f5429ad33dde9ac9e2b5e42d158ea6f32b11d7977bf"
     },
     "mob_blueprints.py": {
-      "size": 7385,
-      "sha256": "31dc4fe6fc38eff7081eec7307612bb30373f4ada32d6327bc046fcd3166cb51"
+      "size": 7306,
+      "sha256": "99d7ac1e3fae3f7242ba85546589e7f6903615c939eb2825dc5fe280f12a8134"
     },
     "mob_equipment.py": {
-      "size": 12907,
-      "sha256": "761b091db39a2344e4a528515f7150dbb94c38dfbb3d20485e26a33c66ddc65d"
+      "size": 13610,
+      "sha256": "99f31505bcca4732c87863c2e1d38093a1888f08a006cb2b09dd021594a80d89"
     },
     "mob_seat_pose.py": {
-      "size": 2736,
-      "sha256": "e3eca44c7229c797f2c292ec30bcbefcdda340f3dd695f3827378e2f0211259c"
+      "size": 3260,
+      "sha256": "f9066aef50468ab12988cbe426bc0b4312ba344c9c509c639b4334b743352360"
     },
     "mob_visuals.py": {
       "size": 10736,
@@ -3393,8 +3401,8 @@
       "sha256": "4a7f4d42db84ae051f7549c9c10a718d91f37efb68ad2e884129f3f6640ebe62"
     },
     "player_controller.py": {
-      "size": 65309,
-      "sha256": "75638a356b0f4603eff5af86804a4dc33cd0f736cae9152d1eff9e6cc441b2b7"
+      "size": 65537,
+      "sha256": "8a410f3284dba13e90e1e455c8763ce53a2953c408660bced7da610c02415120"
     },
     "player_projectiles.py": {
       "size": 6704,
@@ -3405,8 +3413,8 @@
       "sha256": "90b41bf3282930fdf41b7f73a05f19d81a5b60aa046417b76f29e8cead17b5ef"
     },
     "render_shaders.py": {
-      "size": 33759,
-      "sha256": "bb82749c6b3fe633921a94da5cd231b0c5442beadd503fe86295b89e7d1c8017"
+      "size": 34298,
+      "sha256": "16f64cdfb57cb1bb5a13f7c47b0e116654acc84b0258a46cd1e9fbaa2b87441b"
     },
     "requirements.txt": {
       "size": 27,
@@ -3437,8 +3445,8 @@
       "sha256": "cfd8c8e57a86c7540d2698a6442d63fb186d8808cdb2e365d5d477ffa6dd1e54"
     },
     "ui.py": {
-      "size": 158692,
-      "sha256": "082ee81dec38feb491c4da368d56b7f27c7894778b298d071907562bd584f204"
+      "size": 158202,
+      "sha256": "91a507f9f89eeab4c3bc0107883224e8969ba9a5eaa38385744d27d30f66061c"
     },
     "village_templates.py": {
       "size": 2892,
@@ -3465,16 +3473,16 @@
       "sha256": "5b3d6e29fa9157ba04702366a733034138524f65512cf5a836d13f608e9b9872"
     },
     "world.py": {
-      "size": 171654,
-      "sha256": "f155dd4b6691c928148a00c4f861e61ed8adce9a2e49adc7f75b8f3221382eaa"
+      "size": 171905,
+      "sha256": "69cfd23ae66da50fcf1a031d6e7f87906ccc8e25507bd63d39cec0aea8df5b09"
     },
     "world_fire.py": {
       "size": 26300,
       "sha256": "faa269c860b8cbabd9c6fca6c44e5bf20cedc08b38221c281bc37df136289bf7"
     },
     "world_fire_visuals.py": {
-      "size": 11146,
-      "sha256": "3c349b0139ff1a0ee58cdad6e9809d55adfb5fb1475c13d37bd2795e065b533d"
+      "size": 11046,
+      "sha256": "2a3631d72fa07bb680aee718f1ec7831e0470b61bca28f610ea4ac31b101dd03"
     },
     "world_objects.py": {
       "size": 16650,

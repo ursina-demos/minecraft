@@ -10,11 +10,12 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
+from functools import lru_cache
 import math
 from pathlib import Path
 from typing import Final
 
-from ursina import Entity, Texture, camera, color, destroy as destroy_entity
+from ursina import Entity, Shader, Texture, camera, color, destroy as destroy_entity
 
 
 DEFAULT_FIRE_FRAMES_PER_SECOND: Final[float] = 20.0
@@ -84,9 +85,18 @@ def resolve_fire_texture_paths(
     return {"fire_0": frames} if frames else {}
 
 
-def _load_texture(source: object) -> object | None:
+def _has_fire_alpha(texture: object) -> bool:
+    # The WebGL loader substitutes an opaque 1x1 texture on a decoding error.
+    native = getattr(texture, "_texture", None)
+    if native is None or not hasattr(native, "get_num_components"):
+        return True
+    return (native.get_x_size() > 1 and native.get_y_size() > 1
+            and native.get_num_components() in (2, 4))
+
+
+def load_fire_texture(source: object) -> object | None:
     if isinstance(source, Texture):
-        return source
+        return source if _has_fire_alpha(source) else None
     try:
         path = Path(source)  # type: ignore[arg-type]
     except (TypeError, ValueError):
@@ -102,6 +112,8 @@ def _load_texture(source: object) -> object | None:
         loaded = Texture(str(path), filtering="nearest")
     except Exception:
         return None
+    if not _has_fire_alpha(loaded):
+        return None
     _TEXTURE_CACHE[cache_key] = loaded
     return loaded
 
@@ -115,11 +127,79 @@ def _loaded_fire_layers(
         frames = tuple(
             loaded
             for source in sources
-            if (loaded := _load_texture(source)) is not None
+            if (loaded := load_fire_texture(source)) is not None
         )
         if frames:
             layers.append(frames)
     return tuple(layers)
+
+
+@lru_cache(maxsize=1)
+def _fire_panel_shader() -> Shader:
+    return Shader(
+        name="actor_and_hud_fire",
+        language=Shader.GLSL,
+        vertex="""#version 120
+uniform mat4 p3d_ModelViewProjectionMatrix;
+attribute vec4 p3d_Vertex;
+attribute vec2 p3d_MultiTexCoord0;
+varying vec2 fire_uv;
+void main() {
+    gl_Position = p3d_ModelViewProjectionMatrix * p3d_Vertex;
+    fire_uv = p3d_MultiTexCoord0;
+}
+""",
+        fragment="""#version 120
+uniform sampler2D p3d_Texture0;
+uniform vec4 p3d_ColorScale;
+uniform float fire_has_sprite;
+varying vec2 fire_uv;
+void main() {
+    vec4 flame;
+    if (fire_has_sprite > 0.5) {
+        flame = texture2D(p3d_Texture0, fire_uv);
+    } else {
+        vec2 p = (floor(fire_uv * 16.0) + 0.5) / 16.0;
+        float x = p.x - p.y * 0.12;
+        float height = max(0.66 - abs(x - 0.22) * 2.8,
+                        max(0.94 - abs(x - 0.53) * 3.2,
+                            0.53 - abs(x - 0.78) * 2.9));
+        if (p.y >= height) discard;
+        vec3 amber = vec3(1.0, 0.42, 0.07);
+        vec3 gold = vec3(1.0, 0.82, 0.22);
+        flame = vec4(mix(amber, gold, step(p.y, height * 0.58)), 1.0);
+    }
+    if (flame.a <= 0.0039) discard;
+    gl_FragColor = flame * p3d_ColorScale;
+}
+""",
+        default_input={"fire_has_sprite": 0.0},
+    )
+
+
+def make_fire_panel(*, opacity: int, screen: bool = False, **kwargs) -> Entity:
+    """Create an emissive cutout without letting clear pixels hide later draws."""
+    panel = Entity(
+        model="quad", collider=None, double_sided=True, unlit=True,
+        shader=_fire_panel_shader(), color=color.rgba32(255, 255, 255, opacity),
+        **kwargs,
+    )
+    panel.set_transparency(True)
+    if screen:
+        panel.always_on_top = True
+        # The UI camera renders after the world, then draws its HUD over the flames.
+        panel.set_bin("background", 0)
+    else:
+        panel.set_bin("transparent", 0)
+    panel.set_depth_write(False)
+    panel.set_shader_input("fire_has_sprite", 0.0)
+    return panel
+
+
+def bind_fire_texture(panel: Entity, frame: object | None) -> None:
+    if frame is not None:
+        panel.texture = frame
+    panel.set_shader_input("fire_has_sprite", float(frame is not None))
 
 
 @dataclass(slots=True)
@@ -187,46 +267,13 @@ class _AnimatedFireVisual:
         position: tuple[float, float, float],
         rotation: tuple[float, float, float],
         scale: tuple[float, float, float],
-        fallback_model: str = "quad",
         always_on_top: bool = False,
     ) -> Entity:
-        textured = bool(self._layers)
-        requested_model = "quad" if textured else fallback_model
-        kwargs = dict(
-            parent=self.root,
-            name=name,
-            model=requested_model,
-            texture=None,
-            collider=None,
-            position=position,
-            rotation=rotation,
-            scale=scale,
-            color=(
-                color.rgba32(255, 255, 255, 224)
-                if textured
-                else color.rgba32(255, 96, 18, 126)
-            ),
-            double_sided=True,
-            unlit=True,
-            always_on_top=always_on_top,
+        entity = make_fire_panel(
+            parent=self.root, name=name, position=position, rotation=rotation,
+            scale=scale, opacity=205 if always_on_top else 224,
+            screen=always_on_top,
         )
-        try:
-            entity = Entity(**kwargs)
-        except Exception:
-            # Minimal/headless Entity implementations may not provide a quad.
-            kwargs["model"] = "cube"
-            kwargs["texture"] = None
-            entity = Entity(**kwargs)
-        try:
-            entity.set_transparency(True)
-        except Exception:
-            pass
-        try:
-            entity.double_sided = True
-            entity.unlit = True
-            entity.always_on_top = always_on_top
-        except Exception:
-            pass
         panel = _Panel(
             entity=entity,
             layer_index=int(layer_index),
@@ -277,7 +324,7 @@ class _AnimatedFireVisual:
                 layer = self._layers[panel.layer_index % len(self._layers)]
                 frame_index = min(len(layer) - 1, int(local_phase * len(layer)))
                 if force_texture or frame_index != panel.last_frame:
-                    panel.entity.texture = layer[frame_index]
+                    bind_fire_texture(panel.entity, layer[frame_index])
                     panel.last_frame = frame_index
 
             # A subtle independent pulse keeps fallback primitives visibly
@@ -339,35 +386,22 @@ class MobBurningVisual(_AnimatedFireVisual):
             enabled=enabled,
         )
 
-        if self.using_textures:
-            visible_layers = min(2, len(self._layers))
-            for layer_index in range(visible_layers):
-                layer_scale = 1.0 - 0.13 * layer_index
-                for cross_index, yaw in enumerate((45.0, -45.0)):
-                    self._make_panel(
-                        name=f"mob_fire_{layer_index}_{cross_index}",
-                        layer_index=layer_index,
-                        phase_offset=layer_index * 0.17 + cross_index * 0.035,
-                        position=(0.0, visual_height * (0.50 + layer_index * 0.045), 0.0),
-                        rotation=(0.0, yaw, 0.0),
-                        scale=(
-                            visual_width * layer_scale,
-                            visual_height * layer_scale,
-                            1.0,
-                        ),
-                    )
-        else:
-            # One translucent primitive is the robust fallback when fire atlas
-            # frames have not yet been built or a minimal renderer lacks quads.
-            self._make_panel(
-                name="mob_fire_fallback",
-                layer_index=0,
-                phase_offset=0.0,
-                position=(0.0, visual_height * 0.48, 0.0),
-                rotation=(0.0, 0.0, 0.0),
-                scale=(visual_width * 0.72, visual_height * 0.82, visual_width * 0.72),
-                fallback_model="cube",
-            )
+        visible_layers = max(1, min(2, len(self._layers)))
+        for layer_index in range(visible_layers):
+            layer_scale = 1.0 - 0.13 * layer_index
+            for cross_index, yaw in enumerate((45.0, -45.0)):
+                self._make_panel(
+                    name=f"mob_fire_{layer_index}_{cross_index}",
+                    layer_index=layer_index,
+                    phase_offset=layer_index * 0.17 + cross_index * 0.035,
+                    position=(0.0, visual_height * (0.50 + layer_index * 0.045), 0.0),
+                    rotation=(0.0, yaw, 0.0),
+                    scale=(
+                        visual_width * layer_scale,
+                        visual_height * layer_scale,
+                        1.0,
+                    ),
+                )
         self._apply_phase(force_texture=True)
 
 
@@ -399,8 +433,7 @@ class ScreenFireOverlay(_AnimatedFireVisual):
                 phase_offset=index * 0.21,
                 position=(x, -0.39, 0.02 + index * 0.001),
                 rotation=(0.0, 0.0, -7.0 if index == 0 else 7.0),
-                scale=(0.64, 0.72, 1.0),
-                fallback_model="quad",
+                scale=(0.64, 0.34, 1.0),
                 always_on_top=True,
             )
         self._apply_phase(force_texture=True)

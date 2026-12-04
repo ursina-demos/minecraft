@@ -11,3 +11,9 @@ button, a { color: #e7f7da; font: inherit; }
 button { padding: .6rem 1rem; border: 1px solid #afc69e; background: #364a36; cursor: pointer; }
 a { margin-left: .8rem; }
 #notice { position: fixed; z-index: 3; top: 0; left: 50%; transform: translateX(-50%); border-radius: .4rem; background: #201c16; color: #ffdfb3; padding: .5rem .9rem; text-align: center; pointer-events: none; }
+#flight-tools { position: fixed; top: max(.6rem, env(safe-area-inset-top)); left: max(.6rem, env(safe-area-inset-left)); z-index: 1; }
+#flight-help { width: fit-content; max-width: min(22rem, calc(100vw - 1.2rem)); border-radius: .65rem; background: #16271ef0; color: #f5f7ef; }
+#flight-help summary { width: fit-content; padding: .7rem .85rem; cursor: pointer; font-weight: 650; }
+#flight-help div { padding: 0 .85rem .85rem; }
+#flight-help p { margin: 0 0 .75rem; line-height: 1.4; }
+#flight-help summary:focus-visible, #flight-help button:focus-visible, #flight-help a:focus-visible { outline: 2px solid #d9ffc4; outline-offset: 2px; }

@@ -6,6 +6,8 @@ The Xcode project builds Voxel Clone for iPhone and iPad on iOS 17 and later. Th
 
 Use WASD to move, the arrow keys to look around, Space to jump, Shift to sneak or leave a boat, and Control to sprint. Hold Delete or Backspace to mine or attack. Press Enter to place a block or use an item. Touch controls are available on the game screen.
 
+Equip Elytra in the chest slot, then press Space or tap Jump while falling to open the wings. Look down to gain speed and up to trade speed for height.
+
 ## Build the app
 
 Run the following command from the project root on a Mac with Xcode and the iOS SDK. The Xcode project references the shared Swift files under `UrsinaEditorIOS/` and the runtime notices under `third-party/`.

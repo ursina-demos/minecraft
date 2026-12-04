@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,9 +31,18 @@ def build(destination):
     if digest.hexdigest() != manifest["archive_sha256"]:
         raise ValueError("Game archive failed verification")
 
-    for required in ("index.html", "play/index.html", f"downloads/{IPA}"):
+    for required in ("index.html", "play/index.html", "test.html", f"downloads/{IPA}"):
         if not (docs / required).is_file():
             raise FileNotFoundError(docs / required)
+    with zipfile.ZipFile(docs / "downloads" / IPA) as app:
+        for folder, source, names in (
+            ("GamePayload", payload, ["payload_manifest.json", "ios_bootstrap.py", *parts]),
+            ("WebRuntime", EXPORT / "Runtime" / "WebRuntime", RUNTIME_FILES),
+        ):
+            for name in names:
+                member = f"Payload/VoxelCloneIOS.app/{folder}/{name}"
+                if app.read(member) != (source / name).read_bytes():
+                    raise ValueError(f"The iOS release and the website differ in {member}")
     if destination.exists() and any(destination.iterdir()):
         raise ValueError("Choose a new or empty output directory")
     destination.mkdir(parents=True, exist_ok=True)

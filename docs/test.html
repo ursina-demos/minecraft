@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-mode="elytra-test">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#18271f">
+  <title>Elytra flight test · Voxel Clone</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./play/player.css">
+  <script src="./play/player.js" type="module"></script>
+</head>
+<body>
+  <main aria-labelledby="title" id="panel">
+    <h1 id="title">Elytra flight test</h1>
+    <p>Walk past the striped edge. Press Space or tap Jump as you fall to open your wings.</p>
+    <p id="message" role="status">Loading the flight world…</p>
+    <div id="actions" hidden><button type="button" id="retry">Try again</button> <a href="./">Project page</a></div>
+  </main>
+  <iframe title="Voxel Clone Elytra flight test" id="game" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  <aside id="flight-tools" aria-label="Flight controls" hidden>
+    <details id="flight-help">
+      <summary>Flight guide</summary>
+      <div>
+        <p>Walk past the striped edge with W or the joystick. While falling, press Space or tap Jump to open your wings.</p>
+        <p>Use the arrow keys or drag to steer. Look down to build speed and up to trade speed for height.</p>
+        <button id="restart-flight" type="button">Restart flight</button>
+        <a href="./play/">Play survival</a>
+      </div>
+    </details>
+  </aside>
+  <p id="notice" role="status" hidden></p>
+  <noscript>Enable JavaScript to try the Elytra flight test.</noscript>
+</body>
+</html>
