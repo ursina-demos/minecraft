@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "source": "../../UrsinaEditorIOS/Resources/WebRuntime",
+  "change": "Export project assets total limit 24 MiB -> 64 MiB; 8 MiB per-file and 300 files retained",
+  "files": {
+    "scene_viewer.html": {
+      "originalSHA256": "e189ebb032cdc0fa3fc963d343c5deecc27917010ef3c6018a0d739c78845d7a",
+      "exportSHA256": "338506c8aa6fce6a86f6468045e7de3c062503c806f5b5ede899459b4489b3a0"
+    },
+    "editor.js": {
+      "originalSHA256": "b1fd6d7d2db683a738ae1de63098d9868214cd2055be66903c43e4d9b980a10f",
+      "exportSHA256": "b1fd6d7d2db683a738ae1de63098d9868214cd2055be66903c43e4d9b980a10f"
+    },
+    "editor.wasm": {
+      "originalSHA256": "c1e55ffe5161fa04741ce63f8b4395bcc7dd42daedce741064aed316fc940c61",
+      "exportSHA256": "c1e55ffe5161fa04741ce63f8b4395bcc7dd42daedce741064aed316fc940c61"
+    },
+    "editor.data": {
+      "originalSHA256": "bcd1d6e8a9854ccb45cf06b8e804bda3db0066ae9c52d0e66394883ffe7b2a0e",
+      "exportSHA256": "bcd1d6e8a9854ccb45cf06b8e804bda3db0066ae9c52d0e66394883ffe7b2a0e"
+    },
+    "ursina_runtime_overlay.zip": {
+      "originalSHA256": "b0fff90adf8e62c8a9ac6efee29457e619e573ff716c08d2d1693c357681e11a",
+      "exportSHA256": "b0fff90adf8e62c8a9ac6efee29457e619e573ff716c08d2d1693c357681e11a"
+    }
+  },
+  "derivedNativeServerSHA256": "843b21f37164dd12115c3802a6093b0efa0a9332dc57f111ab55b8079a491366",
+  "derivedNativeCoordinatorSHA256": "84c9c15afc2aa92564bbcccc78821f7dbc07642938e0cc37970f5e114f0de676",
+  "nativeLifecycleChange": "Observe didBecomeActive for cold launches; allow up to 700 ms for a durable background checkpoint before disposal with cancellation and generation checks"
+}

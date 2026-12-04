@@ -28,6 +28,9 @@
     .button:hover { background:#dce2d1; }
     .primary:hover { background:#305c46; }
     .button:focus-visible { outline:3px solid #a64e19; outline-offset:4px; }
+    .signing { margin:11px 0 0; max-width:42ch; color:var(--muted); font-size:.84rem; line-height:1.55; }
+    footer { display:flex; flex-wrap:wrap; gap:12px 24px; padding:0 0 24px; font-size:.85rem; }
+    footer a { color:var(--ink); text-underline-offset:.2em; }
     h2 { margin:28px 0 10px; font-size:1rem; }
     dl { display:grid; grid-template-columns:max-content auto; gap:5px 16px; margin:0; font-size:.91rem; line-height:1.55; }
     dt { font-weight:650; }
@@ -56,7 +59,11 @@
       <article>
         <h1>Voxel <span>Clone</span></h1>
         <p class="lead">A Minecraft-inspired survival game built with Ursina. Craft a boat, explore the Nether, and face the Ender Dragon.</p>
-        <p class="actions"><a class="button primary" href="https://github.com/ursina-demos/minecraft">View project on GitHub <span aria-hidden="true">↗</span></a></p>
+        <div class="actions">
+          <a class="button primary" href="./play/">Play in browser</a>
+          <a class="button" href="./downloads/VoxelCloneIOS-UNSIGNED-arm64.ipa" download>Download for iOS</a>
+        </div>
+        <p class="signing">iOS 17 or later on iPhone or iPad. The IPA is unsigned. Sign it with your own Apple development certificate and provisioning profile before installing.</p>
         <h2>Keyboard controls</h2>
         <dl>
           <dt>WASD</dt><dd>Move</dd>
@@ -68,6 +75,10 @@
       </article>
       <figure><img src="./voxel-valley.png" width="610" height="480" alt="A river winds between wooded hills made of voxel blocks."></figure>
     </main>
+    <footer>
+      <a href="https://github.com/ursina-demos/minecraft">GitHub repository</a>
+      <a href="./notices/game-assets.txt">Artwork and audio credits</a>
+    </footer>
   </div>
 </body>
 </html>

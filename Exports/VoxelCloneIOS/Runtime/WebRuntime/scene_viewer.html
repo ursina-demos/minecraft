@@ -1,0 +1,2912 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; connect-src 'self'; script-src 'self' 'nonce-ursina-runtime' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'nonce-ursina-runtime' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; worker-src 'self' blob:; child-src 'self' blob:">
+  <title>Ursina Scene Runtime</title>
+  <style nonce="ursina-runtime">
+    :root {
+      --ursina-editor-preview-bg: #0c0e12;
+      --ursina-editor-status-bg: rgba(10, 13, 18, 0.78);
+      --ursina-editor-status-text: #d6deec;
+      --ursina-editor-status-border: rgba(120, 132, 152, 0.28);
+      --ursina-editor-status-glow: rgba(120, 132, 152, 0.08);
+      --ursina-editor-console-bg: rgba(5, 7, 12, 0.82);
+      --ursina-editor-console-text: #f2f6ff;
+      --ursina-editor-scroll-track: rgba(55, 66, 84, 0.35);
+      --ursina-editor-scroll-thumb: rgba(150, 166, 190, 0.72);
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--ursina-editor-preview-bg);
+    }
+
+    #canvasHost {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background: var(--ursina-editor-preview-bg);
+    }
+
+    #canvas {
+      position: absolute;
+      display: block;
+      background: var(--ursina-editor-preview-bg);
+      outline: none;
+    }
+
+    #status {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--ursina-editor-status-border);
+      background: var(--ursina-editor-status-bg);
+      color: var(--ursina-editor-status-text);
+      box-shadow: 0 0 24px var(--ursina-editor-status-glow);
+      font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      pointer-events: none;
+    }
+
+    #runtime-console-panel {
+      position: fixed;
+      right: max(18px, env(safe-area-inset-right));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      z-index: 20;
+      max-width: calc(100vw - 36px);
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--ursina-editor-status-border);
+      background: var(--ursina-editor-console-bg);
+      color: var(--ursina-editor-console-text);
+      box-shadow: 0 0 24px var(--ursina-editor-status-glow);
+      touch-action: pan-y;
+    }
+
+    #runtime-console-panel[hidden] {
+      display: none;
+    }
+
+    #runtime-console-panel[data-expanded="true"] {
+      left: max(18px, env(safe-area-inset-left));
+    }
+
+    #runtime-console-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-width: 176px;
+      min-height: 44px;
+      margin: 0;
+      padding: 8px 11px;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      text-align: left;
+      box-sizing: border-box;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    #runtime-console-toggle:focus-visible {
+      outline: 2px solid var(--ursina-editor-status-text);
+      outline-offset: -3px;
+      border-radius: 7px;
+    }
+
+    #runtime-console-count {
+      margin-left: auto;
+      color: var(--ursina-editor-status-text);
+      font-weight: 400;
+      white-space: nowrap;
+    }
+
+    #runtime-console-chevron {
+      width: 7px;
+      height: 7px;
+      margin: 0 2px 3px 1px;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg);
+      transition: transform 120ms ease;
+    }
+
+    #runtime-console-panel[data-expanded="true"] #runtime-console-chevron {
+      margin-bottom: -3px;
+      transform: rotate(225deg);
+    }
+
+    #console {
+      display: block;
+      max-height: calc(45vh - 45px);
+      overflow: auto;
+      margin: 0;
+      padding: 10px 12px;
+      border-top: 1px solid var(--ursina-editor-status-border);
+      background: transparent;
+      color: inherit;
+      font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: pre-wrap;
+      -webkit-overflow-scrolling: touch;
+      -webkit-user-select: text;
+      user-select: text;
+      touch-action: pan-y;
+      scrollbar-color: var(--ursina-editor-scroll-thumb) var(--ursina-editor-scroll-track);
+    }
+
+    #console[hidden] {
+      display: none;
+    }
+
+    #console::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    #console::-webkit-scrollbar-track {
+      background: var(--ursina-editor-scroll-track);
+      border-radius: 999px;
+    }
+
+    #console::-webkit-scrollbar-thumb {
+      background: var(--ursina-editor-scroll-thumb);
+      border: 2px solid transparent;
+      border-radius: 999px;
+      background-clip: padding-box;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvasHost">
+    <canvas id="canvas" tabindex="0"></canvas>
+  </div>
+  <button id="stop-button" type="button" disabled hidden></button>
+  <div id="status">Loading Ursina scene runtime...</div>
+  <section
+    id="runtime-console-panel"
+    data-ursina-runtime-control
+    data-expanded="false"
+    hidden
+  >
+    <button
+      id="runtime-console-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="console"
+    >
+      <span id="runtime-console-title">Runtime output</span>
+      <span id="runtime-console-count">0 lines</span>
+      <span id="runtime-console-chevron" aria-hidden="true"></span>
+    </button>
+    <pre
+      id="console"
+      role="region"
+      aria-label="Runtime output details"
+      tabindex="0"
+      hidden
+    ></pre>
+  </section>
+
+  <script nonce="ursina-runtime">
+    var statusElement = document.getElementById("status");
+    var consolePanelElement = document.getElementById("runtime-console-panel");
+    var consoleToggleElement = document.getElementById("runtime-console-toggle");
+    var consoleCountElement = document.getElementById("runtime-console-count");
+    var consoleElement = document.getElementById("console");
+    var canvasHostElement = document.getElementById("canvasHost");
+    var canvasElement = document.getElementById("canvas");
+    var runtimeTimeoutIds = [];
+    var editorThemePropertyNames = new Set([
+      "--ursina-editor-preview-bg",
+      "--ursina-editor-status-bg",
+      "--ursina-editor-status-text",
+      "--ursina-editor-status-border",
+      "--ursina-editor-status-glow",
+      "--ursina-editor-console-bg",
+      "--ursina-editor-console-text",
+      "--ursina-editor-scroll-track",
+      "--ursina-editor-scroll-thumb"
+    ]);
+
+    window.__ursinaApplyEditorTheme = function(theme) {
+      if (!theme || typeof theme !== "object" || Array.isArray(theme)) return false;
+      editorThemePropertyNames.forEach(function(propertyName) {
+        var value = theme[propertyName];
+        if (typeof value === "string" && /^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(value)) {
+          document.documentElement.style.setProperty(propertyName, value);
+        }
+      });
+      return true;
+    };
+    if (window.__ursinaEditorThemePending) {
+      window.__ursinaApplyEditorTheme(window.__ursinaEditorThemePending);
+    }
+
+    function setRuntimeTimeout(callback, delay) {
+      var timeoutId = window.setTimeout(function() {
+        var index = runtimeTimeoutIds.indexOf(timeoutId);
+        if (index !== -1) runtimeTimeoutIds.splice(index, 1);
+        callback();
+      }, delay);
+      runtimeTimeoutIds.push(timeoutId);
+      return timeoutId;
+    }
+
+    function clearRuntimeTimeouts() {
+      runtimeTimeoutIds.forEach(function(timeoutId) {
+        window.clearTimeout(timeoutId);
+      });
+      runtimeTimeoutIds.length = 0;
+    }
+
+    var ursinaWebRuntimePatch = [
+      'def __ursina_web_runtime_patch():',
+      '    try:',
+      '        from pathlib import Path',
+      '        from panda3d.core import Filename, PNMImage',
+      '        from panda3d.core import Texture as PandaTexture',
+      '        from panda3d.core import TexturePool, getModelPath',
+      '        import builtins',
+      '        import sys, types',
+      '        import ursina.application as _ua',
+      '        import ursina.texture as _ut',
+      '        def _install_ursina_asset_roots():',
+      '            def _first_existing(candidates):',
+      '                for candidate in candidates:',
+      '                    try:',
+      '                        if candidate.exists():',
+      '                            return candidate',
+      '                    except Exception:',
+      '                        pass',
+      '                return None',
+      '            package_root = _first_existing((Path("/src/assets/ursina_assets"), Path("/assets/ursina_assets"), Path("assets/ursina_assets")))',
+      '            game_root = Path("/src/assets/game_assets")',
+      '            try:',
+      '                game_root.mkdir(parents=True, exist_ok=True)',
+      '            except Exception:',
+      '                pass',
+      '            if package_root is not None:',
+      '                _ua.package_folder = package_root',
+      '                _ua.internal_models_folder = package_root / "models"',
+      '                _ua.internal_models_compressed_folder = package_root / "models_compressed"',
+      '                _ua.internal_scripts_folder = package_root / "scripts"',
+      '                _ua.internal_textures_folder = package_root / "textures"',
+      '                _ua.internal_fonts_folder = package_root / "fonts"',
+      '                _ua.internal_audio_folder = package_root / "audio"',
+      '            _ua.asset_folder = game_root',
+      '            _ua.scenes_folder = game_root / "scenes"',
+      '            _ua.scripts_folder = game_root / "scripts"',
+      '            _ua.fonts_folder = game_root / "fonts"',
+      '            _ua.textures_compressed_folder = game_root / "textures_compressed"',
+      '            _ua.models_compressed_folder = game_root / "models_compressed"',
+      '            try:',
+      '                model_path = getModelPath()',
+      '                for folder in (_ua.internal_fonts_folder, _ua.asset_folder, _ua.package_folder):',
+      '                    try:',
+      '                        model_path.append_path(str(folder.resolve()))',
+      '                    except Exception:',
+      '                        pass',
+      '            except Exception:',
+      '                pass',
+      '        _install_ursina_asset_roots()',
+      '        try:',
+      '            from ursina import window as _window',
+      '            _window.fps_counter.update = lambda: None',
+      '        except Exception:',
+      '            pass',
+      '        def _install_file_browser_prefabs():',
+      '            existing_browser = sys.modules.get("ursina.prefabs.file_browser")',
+      '            existing_save = sys.modules.get("ursina.prefabs.file_browser_save")',
+      '            if (',
+      '                getattr(existing_browser, "__ursina_web_compat_shim__", False)',
+      '                and getattr(existing_save, "__ursina_web_compat_shim__", False)',
+      '            ):',
+      '                return',
+      '            sys.modules.pop("ursina.prefabs.file_browser", None)',
+      '            sys.modules.pop("ursina.prefabs.file_browser_save", None)',
+      '            from ursina import Entity, Button, Text, camera, color, destroy',
+      '            try:',
+      '                import ursina.prefabs as _prefabs_pkg',
+      '            except Exception:',
+      '                _prefabs_pkg = types.ModuleType("ursina.prefabs")',
+      '                sys.modules["ursina.prefabs"] = _prefabs_pkg',
+      '            class FileButton(Button):',
+      '                def __init__(self, load_menu, path, **kwargs):',
+      '                    self.load_menu = load_menu',
+      '                    self.path = Path(path)',
+      '                    self.selected = False',
+      '                    label = ("[D] " if self.path.is_dir() else "") + self.path.name',
+      '                    kwargs.setdefault("parent", load_menu.button_parent)',
+      '                    kwargs.setdefault("text", label)',
+      '                    kwargs.setdefault("model", "quad")',
+      '                    kwargs.setdefault("scale", (.82, .035))',
+      '                    kwargs.setdefault("origin_y", .5)',
+      '                    kwargs.setdefault("highlight_color", color.dark_gray)',
+      '                    kwargs.setdefault("pressed_scale", 1)',
+      '                    kwargs.setdefault("ignore_paused", True)',
+      '                    kwargs.setdefault("text_size", .65)',
+      '                    super().__init__(**kwargs)',
+      '                    self.original_color = self.color',
+      '                def on_click(self):',
+      '                    for child in list(getattr(self.parent, "children", [])):',
+      '                        if hasattr(child, "selected"):',
+      '                            child.selected = False',
+      '                            child.color = getattr(child, "original_color", color.dark_gray)',
+      '                    self.selected = True',
+      '                    self.color = color.azure',
+      '                    self.load_menu._selection = [self.path]',
+      '                    self.load_menu._update_status()',
+      '                def on_double_click(self):',
+      '                    if self.path.is_dir():',
+      '                        self.load_menu.path = self.path',
+      '                    else:',
+      '                        self.selected = True',
+      '                        self.load_menu._selection = [self.path]',
+      '                        self.load_menu.open()',
+      '            class FileBrowser(Entity):',
+      '                def __init__(self, file_button_class=FileButton, selection_limit=1, start_path=None, file_types=None, **kwargs):',
+      '                    initial_enabled = kwargs.pop("enabled", True)',
+      '                    super().__init__(parent=camera.ui, y=.42, ignore_paused=True, **kwargs)',
+      '                    if isinstance(file_types, str):',
+      '                        file_types = [file_types]',
+      '                    self.file_types = list(file_types or [".*"])',
+      '                    self.start_path = Path(start_path or ".").resolve()',
+      '                    self.file_button_class = file_button_class',
+      '                    self.selection_limit = selection_limit',
+      '                    self.return_files = True',
+      '                    self.return_folders = False',
+      '                    self.max_buttons = 16',
+      '                    self._selection = []',
+      '                    self.back_panel = Entity(parent=self, model="quad", color=color.rgba(8, 12, 20, 235), scale=(.92, .9), y=-.28, z=.08)',
+      '                    self.title_bar = Button(parent=self, text="Open", scale=(.9, .04), color=color.dark_gray, highlight_color=color.dark_gray, ignore_paused=True)',
+      '                    self.address_bar = Button(parent=self, text="", text_origin=(-.5, 0), scale=(.82, .035), y=-.06, color=color.black, highlight_color=color.black, ignore_paused=True, text_size=.6)',
+      '                    self.button_parent = Entity(parent=self)',
+      '                    self.cancel_button = Button(parent=self, text="Cancel", scale=(.25, .05), x=-.28, y=-.83, color=color.dark_gray, ignore_paused=True, on_click=self.close)',
+      '                    self.open_button = Button(parent=self, text="Open", scale=(.55, .05), x=.18, y=-.83, color=color.dark_gray, ignore_paused=True, on_click=self.open)',
+      '                    self.cancel_button_2 = Button(parent=self.title_bar, text="x", scale=(.05, .7), x=.47, color=color.dark_gray, ignore_paused=True, on_click=self.close)',
+      '                    self.path = self.start_path',
+      '                    self.enabled = initial_enabled',
+      '                @property',
+      '                def selection(self):',
+      '                    return self.selection_getter()',
+      '                @property',
+      '                def path(self):',
+      '                    return self._path',
+      '                @path.setter',
+      '                def path(self, value):',
+      '                    self._path = Path(value or self.start_path).resolve()',
+      '                    self._selection = []',
+      '                    self._refresh_buttons()',
+      '                def _matches(self, path):',
+      '                    return path.is_dir() or ".*" in self.file_types or path.suffix in self.file_types',
+      '                def _refresh_buttons(self):',
+      '                    if getattr(self, "address_bar", None):',
+      '                        self.address_bar.text = str(self._path)',
+      '                    for child in list(getattr(self.button_parent, "children", [])):',
+      '                        destroy(child)',
+      '                    try:',
+      '                        paths = sorted([p for p in self._path.iterdir() if self._matches(p)], key=lambda p: (p.is_file(), p.name.lower()))',
+      '                    except Exception:',
+      '                        paths = []',
+      '                    for index, path in enumerate(paths[:self.max_buttons]):',
+      '                        button = self.file_button_class(self, path)',
+      '                        button.y = -.11 - index * .045',
+      '                    self._update_status()',
+      '                def _update_status(self):',
+      '                    self.open_button.color = color.azure if self.selection else color.dark_gray',
+      '                def on_enable(self):',
+      '                    self._refresh_buttons()',
+      '                def close(self):',
+      '                    self.enabled = False',
+      '                def folder_up(self):',
+      '                    self.path = self.path.parent',
+      '                def open(self, path=None):',
+      '                    raw_selection = list(getattr(self, "_selection", []) or [])',
+      '                    selection = self.selection',
+      '                    if path is not None:',
+      '                        raw_selection = [path]',
+      '                        selection = [path]',
+      '                    if not raw_selection and selection:',
+      '                        raw_selection = selection',
+      '                    if not selection and raw_selection:',
+      '                        selection = [str(item.name if hasattr(item, "is_file") and item.is_file() else item) for item in raw_selection]',
+      '                    if not raw_selection:',
+      '                        return',
+      '                    selected_path = raw_selection[0]',
+      '                    if not hasattr(selected_path, "is_dir"):',
+      '                        selected_path = Path(selected_path)',
+      '                    if not self.return_folders and selected_path.is_dir():',
+      '                        self.path = selected_path',
+      '                        return',
+      '                    if hasattr(self, "on_submit"):',
+      '                        self.on_submit(selection)',
+      '                    self.close()',
+      '                def selection_getter(self):',
+      '                    return [str(c.path.name if c.path.is_file() else c.path) for c in getattr(self.button_parent, "children", []) if getattr(c, "selected", False)]',
+      '            file_browser_mod = types.ModuleType("ursina.prefabs.file_browser")',
+      '            file_browser_mod.FileButton = FileButton',
+      '            file_browser_mod.FileBrowser = FileBrowser',
+      '            file_browser_mod.__all__ = ["FileButton", "FileBrowser"]',
+      '            file_browser_mod.__ursina_web_compat_shim__ = True',
+      '            sys.modules["ursina.prefabs.file_browser"] = file_browser_mod',
+      '            setattr(_prefabs_pkg, "file_browser", file_browser_mod)',
+      '            class FileButtonSave(FileButton):',
+      '                def on_click(self):',
+      '                    super().on_click()',
+      '                    if hasattr(self.load_menu, "file_name_field"):',
+      '                        self.load_menu.file_name_field.text = self.path.name',
+      '            class FileBrowserSave(FileBrowser):',
+      '                def __init__(self, **kwargs):',
+      '                    super().__init__(file_button_class=FileButtonSave, **kwargs)',
+      '                    self.save_button = self.open_button',
+      '                    self.save_button.text = "Save"',
+      '                    self.file_type = ""',
+      '                    self.last_saved_file = None',
+      '                    try:',
+      '                        from ursina import InputField',
+      '                        self.file_name_field = InputField(parent=self, scale=(.55, .05), x=-.08, y=-.76)',
+      '                    except Exception:',
+      '                        self.file_name_field = Button(parent=self, text="", scale=(.55, .05), x=-.08, y=-.76)',
+      '                def _save(self):',
+      '                    name = getattr(self.file_name_field, "text", "") or "untitled"',
+      '                    if self.file_type and not str(name).endswith(self.file_type):',
+      '                        name = str(name) + self.file_type',
+      '                    self.last_saved_file = self.path / str(name)',
+      '                    self.close()',
+      '                    self.on_submit(self.last_saved_file)',
+      '            file_browser_save_mod = types.ModuleType("ursina.prefabs.file_browser_save")',
+      '            file_browser_save_mod.FileButtonSave = FileButtonSave',
+      '            file_browser_save_mod.FileBrowserSave = FileBrowserSave',
+      '            file_browser_save_mod.__all__ = ["FileButtonSave", "FileBrowserSave"]',
+      '            file_browser_save_mod.__ursina_web_compat_shim__ = True',
+      '            sys.modules["ursina.prefabs.file_browser_save"] = file_browser_save_mod',
+      '            setattr(_prefabs_pkg, "file_browser_save", file_browser_save_mod)',
+      '        _install_file_browser_prefabs()',
+      '        def _install_sql_editor_data_modules():',
+      '            import csv, re',
+      '            def _resolve_csv_path(path):',
+      '                raw = str(path)',
+      '                normalized = raw.replace("\\\\", "/")',
+      '                basename = Path(normalized).name',
+      '                candidates = [',
+      '                    Path(raw),',
+      '                    Path(normalized),',
+      '                    Path.cwd() / raw,',
+      '                    Path.cwd() / normalized,',
+      '                    Path.cwd() / basename,',
+      '                    Path("/src") / normalized,',
+      '                    Path("/src") / basename,',
+      '                    Path("/assets") / normalized,',
+      '                    Path("/assets") / basename,',
+      '                    Path("/") / basename,',
+      '                ]',
+      '                for candidate in candidates:',
+      '                    if candidate and candidate.exists():',
+      '                        return candidate',
+      '                for root in (Path("/src"), Path("/assets")):',
+      '                    try:',
+      '                        matches = list(root.rglob(basename))',
+      '                    except Exception:',
+      '                        matches = []',
+      '                    if matches:',
+      '                        return matches[0]',
+      '                return Path(raw)',
+      '            class _MiniDataFrame:',
+      '                def __init__(self, headers, rows):',
+      '                    self.headers = headers',
+      '                    self.rows = rows',
+      '                def to_sql(self, name, conn, index=False, if_exists="fail"):',
+      '                    conn._store_table(str(name), self.headers, self.rows, if_exists=if_exists)',
+      '            def _read_csv(path, *args, **kwargs):',
+      '                csv_path = _resolve_csv_path(path)',
+      '                with open(csv_path, "r", encoding=kwargs.get("encoding", "utf-8-sig"), newline="") as handle:',
+      '                    reader = csv.DictReader(handle)',
+      '                    headers = list(reader.fieldnames or [])',
+      '                    rows = [{header: (row.get(header, "") or "") for header in headers} for row in reader]',
+      '                return _MiniDataFrame(headers, rows)',
+      "            def _sql_identifier(value):",
+      "                text = str(value).strip()",
+      "                if len(text) >= 2 and text[0] == '\"' and text[-1] == '\"':",
+      "                    return text[1:-1].replace('\"\"', '\"')",
+      "                if len(text) >= 2 and text[0] == '`' and text[-1] == '`':",
+      "                    return text[1:-1].replace('``', '`')",
+      "                if len(text) >= 2 and text[0] == '[' and text[-1] == ']':",
+      "                    return text[1:-1]",
+      "                return text",
+      "            def _leading_sql_identifier(value):",
+      "                text = str(value).strip()",
+      "                if not text:",
+      "                    return ''",
+      "                if text[0] == '\"':",
+      "                    end = text.find('\"', 1)",
+      "                    while end != -1 and end + 1 < len(text) and text[end + 1] == '\"':",
+      "                        end = text.find('\"', end + 2)",
+      "                    if end != -1:",
+      "                        return text[1:end].replace('\"\"', '\"')",
+      "                return _sql_identifier(text.split()[0])",
+      "            def _split_sql_commas(value):",
+      "                return [part.strip() for part in str(value).split(',') if part.strip()]",
+      "            def _table_alias(name):",
+      "                return Path(str(name).replace('\\\\', '/')).name",
+      '            class _MiniCursor:',
+      '                def __init__(self, conn):',
+      '                    self.conn = conn',
+      '                    self.description = []',
+      '                    self._rows = []',
+      '                def execute(self, query, params=None):',
+      '                    sql = str(query).strip().rstrip(";").strip()',
+      '                    drop_match = re.match(r"^drop\\s+table\\s+(?:if\\s+exists\\s+)?(?P<table>.+?)\\s*$", sql, re.I | re.S)',
+      '                    if drop_match:',
+      '                        table_name = _sql_identifier(drop_match.group("table"))',
+      '                        self.conn._tables.pop(table_name, None)',
+      '                        self.conn._tables.pop(_table_alias(table_name), None)',
+      '                        return self',
+      '                    create_match = re.match(r"^create\\s+table\\s+(?P<table>.+?)\\s*\\((?P<columns>.*)\\)\\s*$", sql, re.I | re.S)',
+      '                    if create_match:',
+      '                        table_name = _sql_identifier(create_match.group("table"))',
+      '                        headers = [_leading_sql_identifier(part) for part in _split_sql_commas(create_match.group("columns"))]',
+      '                        table = (headers, [])',
+      '                        self.conn._tables[table_name] = table',
+      '                        self.conn._tables[_table_alias(table_name)] = table',
+      '                        return self',
+      '                    insert_match = re.match(r"^insert\\s+into\\s+(?P<table>.+?)\\s+values\\s*\\((?P<values>.*)\\)\\s*$", sql, re.I | re.S)',
+      '                    if insert_match:',
+      '                        table_name = _sql_identifier(insert_match.group("table"))',
+      '                        self.conn._insert_row(table_name, params or [])',
+      '                        return self',
+      '                    match = re.match(r"^select\\s+(?P<select>.+?)\\s+from\\s+(?P<table>[^\\s]+)(?:\\s+where\\s+(?P<where>.+?))?(?:\\s+order\\s+by\\s+(?P<order>[^\\s]+)(?:\\s+(?P<direction>asc|desc))?)?(?:\\s+limit\\s+(?P<limit>\\d+))?\\s*$", sql, re.I | re.S)',
+      '                    if not match:',
+      '                        raise ValueError("Only basic DROP, CREATE, INSERT, and SELECT queries are supported in the preview runtime")',
+      '                    table_name = _sql_identifier(match.group("table"))',
+      '                    table = self.conn._tables.get(table_name)',
+      '                    if table is None:',
+      '                        table = self.conn._tables.get(_table_alias(table_name))',
+      '                    if table is None:',
+      '                        raise ValueError("Unknown table: " + table_name)',
+      '                    headers, rows = table',
+      '                    rows = list(rows)',
+      '                    where = match.group("where")',
+      '                    if where:',
+      '                        where_match = re.match(r"^\\s*([A-Za-z_][\\w ]*)\\s*(=|==|!=|<>|>=|<=|>|<|like)\\s*(.+?)\\s*$", where, re.I)',
+      '                        if not where_match:',
+      '                            raise ValueError("Only simple WHERE clauses are supported")',
+      '                        column, operator, raw_value = where_match.group(1).strip(), where_match.group(2), where_match.group(3).strip().strip("\\\'\\"")',
+      '                        rows = [row for row in rows if self.conn._compare(str(row.get(column, "")), operator, raw_value)]',
+      '                    order = match.group("order")',
+      '                    if order:',
+      '                        order_name = _sql_identifier(order)',
+      '                        reverse = (match.group("direction") or "").lower() == "desc"',
+      '                        rows.sort(key=lambda row: self.conn._coerce(row.get(order_name, "")), reverse=reverse)',
+      '                    limit = match.group("limit")',
+      '                    if limit:',
+      '                        rows = rows[:int(limit)]',
+      '                    select_expr = match.group("select").strip()',
+      '                    selected_headers = headers if select_expr == "*" else [_sql_identifier(part) for part in _split_sql_commas(select_expr)]',
+      '                    self.description = [(header,) for header in selected_headers]',
+      '                    self._rows = [tuple(row.get(header, "") for header in selected_headers) for row in rows]',
+      '                    return self',
+      '                def executemany(self, query, seq_of_params):',
+      '                    for params in seq_of_params:',
+      '                        self.execute(query, params)',
+      '                    return self',
+      '                def fetchall(self):',
+      '                    return list(self._rows)',
+      '            class _MiniConnection:',
+      '                def __init__(self, path=":memory:"):',
+      '                    self.path = path',
+      '                    self._tables = {}',
+      '                def cursor(self):',
+      '                    return _MiniCursor(self)',
+      '                def execute(self, query, params=None):',
+      '                    return self.cursor().execute(query, params)',
+      '                def executemany(self, query, seq_of_params):',
+      '                    return self.cursor().executemany(query, seq_of_params)',
+      '                def commit(self):',
+      '                    return None',
+      '                def close(self):',
+      '                    return None',
+      '                def _store_table(self, name, headers, rows, if_exists="fail"):',
+      '                    table_name = _sql_identifier(name)',
+      '                    table = (list(headers), list(rows))',
+      '                    self._tables[table_name] = table',
+      '                    self._tables[_table_alias(table_name)] = table',
+      '                def _insert_row(self, table_name, values):',
+      '                    table = self._tables.get(table_name)',
+      '                    if table is None:',
+      '                        table = self._tables.get(_table_alias(table_name))',
+      '                    if table is None:',
+      '                        raise ValueError("Unknown table: " + table_name)',
+      '                    headers, rows = table',
+      '                    value_list = list(values)',
+      '                    rows.append({header: str(value_list[index]) if index < len(value_list) else "" for index, header in enumerate(headers)})',
+      '                @staticmethod',
+      '                def _coerce(value):',
+      '                    try:',
+      '                        return float(value)',
+      '                    except Exception:',
+      '                        return str(value)',
+      '                @classmethod',
+      '                def _compare(cls, left, operator, right):',
+      '                    a = cls._coerce(left)',
+      '                    b = cls._coerce(right)',
+      '                    if operator in ("=", "=="): return a == b',
+      '                    if operator in ("!=", "<>"): return a != b',
+      '                    if operator == ">": return a > b',
+      '                    if operator == ">=": return a >= b',
+      '                    if operator == "<": return a < b',
+      '                    if operator == "<=": return a <= b',
+      '                    if operator.lower() == "like": return re.search(re.escape(str(b)).replace("%", ".*"), str(a), re.I) is not None',
+      '                    return False',
+      '            def _connect(path=":memory:", *args, **kwargs):',
+      '                return _MiniConnection(path)',
+      '            try:',
+      '                import pandas',
+      '            except Exception:',
+      '                pandas_mod = types.ModuleType("pandas")',
+      '                pandas_mod.read_csv = _read_csv',
+      '                pandas_mod.DataFrame = _MiniDataFrame',
+      '                sys.modules["pandas"] = pandas_mod',
+      '            try:',
+      '                import sqlite3',
+      '            except Exception:',
+      '                sqlite_mod = types.ModuleType("sqlite3")',
+      '                sqlite_mod.connect = _connect',
+      '                sys.modules["sqlite3"] = sqlite_mod',
+      '        _install_sql_editor_data_modules()',
+      '        if getattr(_ut.Texture, "_web_loader_patch_applied", False):',
+      '            return',
+      '        _orig_init = _ut.Texture.__init__',
+      '        def _paths(value):',
+      '            s = str(value)',
+      '            out = []',
+      '            def add(path):',
+      '                if path and path not in out:',
+      '                    out.append(path)',
+      '            add(s)',
+      '            add(s[1:] if s.startswith("/") else "/" + s)',
+      '            for marker in ("/assets/", "/src/"):',
+      '                index = s.find(marker)',
+      '                if index != -1:',
+      '                    packaged_path = s[index + 1:]',
+      '                    add(packaged_path)',
+      '                    add("/" + packaged_path)',
+      '            return out',
+      '        def _fallback_texture(name="missing_texture"):',
+      '            image = PNMImage(1, 1)',
+      '            image.fill(1, 1, 1)',
+      '            texture = PandaTexture(name)',
+      '            texture.load(image)',
+      '            return texture',
+      '        def _patched_init(self, value, filtering="default"):',
+      '            if isinstance(value, str) and value.startswith("data:image/png;base64"):',
+      '                return _orig_init(self, value, filtering)',
+      '            if isinstance(value, str):',
+      '                value = Path(value)',
+      '            if isinstance(value, Path):',
+      '                self.path = Path(value)',
+      '                self._cached_image = None',
+      '                tex = None',
+      '                for candidate in _paths(value):',
+      '                    try:',
+      '                        tex = TexturePool.loadTexture(Filename.fromOsSpecific(candidate))',
+      '                    except Exception:',
+      '                        tex = None',
+      '                    if tex is not None:',
+      '                        break',
+      '                    loader = getattr(builtins, "loader", None)',
+      '                    if loader is not None:',
+      '                        try:',
+      '                            tex = loader.loadTexture(candidate)',
+      '                        except Exception:',
+      '                            tex = None',
+      '                        if tex is not None:',
+      '                            break',
+      '                    try:',
+      '                        image = PNMImage()',
+      '                        if image.read(Filename.fromOsSpecific(candidate)):',
+      '                            tex = PandaTexture(Path(candidate).stem or "texture")',
+      '                            tex.load(image)',
+      '                            break',
+      '                    except Exception:',
+      '                        tex = None',
+      '                if tex is None:',
+      '                    print("warning: could not load texture:", value)',
+      '                    tex = _fallback_texture(str(value))',
+      '                self._texture = tex',
+      '                if filtering == "default":',
+      '                    filtering = _ut.Texture.default_filtering',
+      '                self.filtering = filtering',
+      '                return',
+      '            return _orig_init(self, value, filtering)',
+      '        _ut.Texture.__init__ = _patched_init',
+      '        _ut.Texture._web_loader_patch_applied = True',
+      '    except Exception as e:',
+      '        print("warning: failed to apply Ursina web texture patch:", e)',
+      '__ursina_web_runtime_patch()',
+    ].join('\n');
+
+    // Frozen modules remain authoritative. This source finder is installed
+    // afterwards and only supplies Ursina modules omitted by the WASM freeze.
+    var ursinaSourceOverlayPatch = [
+      'def __ursina_install_source_overlay():',
+      '    from importlib.machinery import PathFinder',
+      '    from pathlib import Path',
+      '    import hashlib, importlib, importlib.util, json, os, shutil, stat, sys, zipfile',
+      '    archive_path = Path("/__ursina_runtime_source/ursina_runtime_overlay.zip")',
+      '    site_packages = Path("/__ursina_runtime_source/site-packages")',
+      '    overlay_root = site_packages / "ursina"',
+      '    manifest_path = site_packages / "_ursina_runtime_overlay.json"',
+      '    expected_source_sha256 = "d556f70b5fba54ee0dab7deddf9e4696e9b72b4c65df44ec26c6c960db1367da"',
+      '    if not archive_path.is_file():',
+      '        raise RuntimeError("bundled Ursina source overlay is unavailable")',
+      '    def _extracted_overlay_is_ready():',
+      '        if not manifest_path.is_file() or not overlay_root.is_dir():',
+      '            return False',
+      '        try:',
+      '            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))',
+      '            records = manifest.get("files")',
+      '            if (',
+      '                manifest.get("schemaVersion") != 1',
+      '                or manifest.get("sourceArchiveSHA256") != expected_source_sha256',
+      '                or manifest.get("pythonFileCount") != 158',
+      '                or manifest.get("fileCount") != 161',
+      '                or not isinstance(records, list)',
+      '                or len(records) != 161',
+      '            ):',
+      '                return False',
+      '            for record in records:',
+      '                name = record.get("path")',
+      '                if not isinstance(name, str) or not name.startswith("ursina/") or "\\\\" in name:',
+      '                    return False',
+      '                parts = name.split("/")',
+      '                if any(not part or part in (".", "..") for part in parts):',
+      '                    return False',
+      '                data = site_packages.joinpath(*parts).read_bytes()',
+      '                if (',
+      '                    record.get("size") != len(data)',
+      '                    or record.get("sha256") != hashlib.sha256(data).hexdigest()',
+      '                ):',
+      '                    return False',
+      '            return True',
+      '        except BaseException:',
+      '            return False',
+      '    if not _extracted_overlay_is_ready():',
+      '        staging = Path("/__ursina_runtime_source/.staging")',
+      '        shutil.rmtree(staging, ignore_errors=True)',
+      '        staging.mkdir(parents=True, exist_ok=False)',
+      '        try:',
+      '            with zipfile.ZipFile(archive_path, "r") as archive:',
+      '                infos = archive.infolist()',
+      '                if not infos or infos[0].filename != "_ursina_runtime_overlay.json":',
+      '                    raise RuntimeError("Ursina overlay manifest is missing")',
+      '                if len(infos) > 512:',
+      '                    raise RuntimeError("Ursina overlay contains too many files")',
+      '                if infos[0].file_size > 128 * 1024:',
+      '                    raise RuntimeError("Ursina overlay manifest exceeds its size limit")',
+      '                if sum(info.file_size for info in infos) > 2 * 1024 * 1024:',
+      '                    raise RuntimeError("Ursina overlay expands beyond its size limit")',
+      '                manifest_bytes = archive.read(infos[0])',
+      '                manifest = json.loads(manifest_bytes.decode("utf-8"))',
+      '                records = manifest.get("files")',
+      '                if (',
+      '                    manifest.get("schemaVersion") != 1',
+      '                    or manifest.get("sourceArchiveSHA256") != expected_source_sha256',
+      '                    or manifest.get("pythonFileCount") != 158',
+      '                    or manifest.get("fileCount") != 161',
+      '                    or not isinstance(records, list)',
+      '                    or len(records) != 161',
+      '                ):',
+      '                    raise RuntimeError("Ursina overlay manifest does not match this runtime")',
+      '                expected_names = [record.get("path") for record in records]',
+      '                actual_names = [info.filename for info in infos[1:]]',
+      '                if actual_names != expected_names:',
+      '                    raise RuntimeError("Ursina overlay inventory differs from its manifest")',
+      '                for index, info in enumerate(infos):',
+      '                    name = info.filename',
+      '                    if not name or "\\\\" in name or name.startswith("/") or info.is_dir():',
+      '                        raise RuntimeError("unsafe Ursina overlay member: " + repr(name))',
+      '                    parts = name.split("/")',
+      '                    if any(not part or part in (".", "..") for part in parts):',
+      '                        raise RuntimeError("unsafe Ursina overlay member: " + repr(name))',
+      '                    if index and not name.startswith("ursina/"):',
+      '                        raise RuntimeError("Ursina overlay member is outside the package: " + name)',
+      '                    mode = info.external_attr >> 16',
+      '                    if mode and not stat.S_ISREG(mode):',
+      '                        raise RuntimeError("unsupported Ursina overlay member type: " + name)',
+      '                    data = archive.read(info)',
+      '                    if index:',
+      '                        record = records[index - 1]',
+      '                        if (',
+      '                            record.get("size") != len(data)',
+      '                            or record.get("sha256") != hashlib.sha256(data).hexdigest()',
+      '                        ):',
+      '                            raise RuntimeError("Ursina overlay member failed verification: " + name)',
+      '                    destination = staging.joinpath(*parts)',
+      '                    destination.parent.mkdir(parents=True, exist_ok=True)',
+      '                    with destination.open("xb") as target_file:',
+      '                        target_file.write(data)',
+      '            required = staging / "ursina/prefabs/first_person_controller.py"',
+      '            if not required.is_file():',
+      '                raise RuntimeError("Ursina overlay is missing first_person_controller.py")',
+      '            shutil.rmtree(site_packages, ignore_errors=True)',
+      '            os.replace(staging, site_packages)',
+      '        except BaseException:',
+      '            shutil.rmtree(staging, ignore_errors=True)',
+      '            raise',
+      '    web_shims = {',
+      '        name: sys.modules.get(name)',
+      '        for name in ("ursina.prefabs.file_browser", "ursina.prefabs.file_browser_save")',
+      '    }',
+      '    if not all(getattr(module, "__ursina_web_compat_shim__", False) for module in web_shims.values()):',
+      '        raise RuntimeError("Ursina WebKit file-browser shims are unavailable")',
+      '    class _UrsinaWebShimLoader:',
+      '        def __init__(self, module):',
+      '            self.module = module',
+      '        def create_module(self, spec):',
+      '            return self.module',
+      '        def exec_module(self, module):',
+      '            return None',
+      '    for shim_name, shim_module in web_shims.items():',
+      '        shim_loader = _UrsinaWebShimLoader(shim_module)',
+      '        shim_module.__loader__ = shim_loader',
+      '        shim_module.__package__ = shim_name.rpartition(".")[0]',
+      '        shim_module.__spec__ = importlib.util.spec_from_loader(shim_name, shim_loader)',
+      '    class _UrsinaSourceFallbackFinder:',
+      '        _ursina_source_overlay = True',
+      '        _web_shim_modules = web_shims',
+      '        def find_spec(self, fullname, path=None, target=None):',
+      '            shim = self._web_shim_modules.get(fullname)',
+      '            if shim is not None:',
+      '                return importlib.util.spec_from_loader(fullname, _UrsinaWebShimLoader(shim))',
+      '            if not fullname.startswith("ursina."):',
+      '                return None',
+      '            candidate = overlay_root.joinpath(*fullname.split(".")[1:])',
+      '            package_init = candidate / "__init__.py"',
+      '            if package_init.is_file():',
+      '                return importlib.util.spec_from_file_location(',
+      '                    fullname, str(package_init), submodule_search_locations=[str(candidate)]',
+      '                )',
+      '            module_file = candidate.with_suffix(".py")',
+      '            if module_file.is_file():',
+      '                return importlib.util.spec_from_file_location(fullname, str(module_file))',
+      '            return None',
+      '    sys.meta_path[:] = [',
+      '        finder for finder in sys.meta_path',
+      '        if not getattr(finder, "_ursina_source_overlay", False)',
+      '    ]',
+      '    insert_at = next(',
+      '        (index for index, finder in enumerate(sys.meta_path) if finder is PathFinder),',
+      '        len(sys.meta_path),',
+      '    )',
+      '    sys.meta_path.insert(insert_at, _UrsinaSourceFallbackFinder())',
+      '    for module_name, module in tuple(sys.modules.items()):',
+      '        if module_name == "ursina":',
+      '            relative_parts = ()',
+      '        elif module_name.startswith("ursina."):',
+      '            relative_parts = tuple(module_name.split(".")[1:])',
+      '        else:',
+      '            continue',
+      '        package_dir = overlay_root.joinpath(*relative_parts)',
+      '        if not package_dir.is_dir() or not hasattr(module, "__path__"):',
+      '            continue',
+      '        package_path = str(package_dir)',
+      '        package_paths = list(getattr(module, "__path__", ()) or ())',
+      '        if package_path not in package_paths:',
+      '            module.__path__ = package_paths + [package_path]',
+      '        spec = getattr(module, "__spec__", None)',
+      '        locations = getattr(spec, "submodule_search_locations", None)',
+      '        if locations is not None and package_path not in locations:',
+      '            spec.submodule_search_locations = list(locations) + [package_path]',
+      '    importlib.invalidate_caches()',
+      '__ursina_install_source_overlay()',
+    ].join('\n');
+
+    var autoBootstrap = [
+      'from ursina import *',
+      'app = Ursina()',
+    ].join('\n');
+
+    function shouldShowConsoleLine(text) {
+      return /(Traceback|SyntaxError|ModuleNotFoundError|ImportError|NameError|TypeError|ValueError|RuntimeError|native (run|reload) bridge error|failed to install project assets|Ursina source overlay)/.test(String(text || ''));
+    }
+
+    var MAX_CONSOLE_LINES = 500;
+    var MAX_CONSOLE_CHARS = 65536;
+    var MAX_CONSOLE_LINE_CHARS = 4096;
+    var consoleRing = new Array(MAX_CONSOLE_LINES);
+    var consoleRingStart = 0;
+    var consoleRingLength = 0;
+    var consoleRingChars = 0;
+    var consoleFlushFrame = 0;
+    var consoleShouldShow = false;
+    var consoleExpanded = false;
+
+    function removeOldestConsoleLine() {
+      if (!consoleRingLength) return;
+      var oldest = consoleRing[consoleRingStart] || '';
+      consoleRingChars = Math.max(0, consoleRingChars - oldest.length);
+      consoleRing[consoleRingStart] = undefined;
+      consoleRingStart = (consoleRingStart + 1) % MAX_CONSOLE_LINES;
+      consoleRingLength -= 1;
+    }
+
+    function pushConsoleLine(line) {
+      line = String(line || '');
+      if (line.length > MAX_CONSOLE_LINE_CHARS) {
+        line = line.slice(0, MAX_CONSOLE_LINE_CHARS - 1) + '\u2026';
+      }
+      while (consoleRingLength && (
+        consoleRingLength >= MAX_CONSOLE_LINES
+        || consoleRingChars + line.length > MAX_CONSOLE_CHARS
+      )) {
+        removeOldestConsoleLine();
+      }
+      var index = (consoleRingStart + consoleRingLength) % MAX_CONSOLE_LINES;
+      consoleRing[index] = line;
+      consoleRingLength += 1;
+      consoleRingChars += line.length;
+    }
+
+    function consoleSnapshot() {
+      var lines = [];
+      for (var i = 0; i < consoleRingLength; i += 1) {
+        lines.push(consoleRing[(consoleRingStart + i) % MAX_CONSOLE_LINES] || '');
+      }
+      return lines;
+    }
+
+    function syncConsoleDisclosure() {
+      consolePanelElement.hidden = !consoleShouldShow;
+      consolePanelElement.dataset.expanded = consoleExpanded ? 'true' : 'false';
+      consoleToggleElement.setAttribute('aria-expanded', consoleExpanded ? 'true' : 'false');
+      consoleElement.hidden = !consoleExpanded;
+      consoleCountElement.textContent = consoleRingLength === 1
+        ? '1 line'
+        : consoleRingLength + ' lines';
+      if (consoleExpanded) {
+        consoleElement.scrollTop = consoleElement.scrollHeight;
+      }
+    }
+
+    function setConsoleExpanded(expanded) {
+      consoleExpanded = !!expanded && consoleShouldShow;
+      syncConsoleDisclosure();
+      return consoleExpanded;
+    }
+
+    consoleToggleElement.addEventListener('click', function() {
+      setConsoleExpanded(!consoleExpanded);
+    });
+
+    window.__ursinaSetRuntimeConsoleExpanded = setConsoleExpanded;
+
+    function flushConsole() {
+      consoleFlushFrame = 0;
+      var lines = consoleSnapshot();
+      consoleElement.textContent = lines.length ? lines.join('\n') + '\n' : '';
+      if (window.__nativeUrsinaRunner) {
+        window.__nativeUrsinaRunner.consoleLines = lines;
+      }
+      syncConsoleDisclosure();
+    }
+
+    function scheduleConsoleFlush() {
+      if (!consoleFlushFrame) {
+        consoleFlushFrame = window.requestAnimationFrame(flushConsole);
+      }
+    }
+
+    function clearConsole() {
+      if (consoleFlushFrame) {
+        window.cancelAnimationFrame(consoleFlushFrame);
+        consoleFlushFrame = 0;
+      }
+      consoleRing.fill(undefined);
+      consoleRingStart = 0;
+      consoleRingLength = 0;
+      consoleRingChars = 0;
+      consoleShouldShow = false;
+      consoleExpanded = false;
+      consoleElement.textContent = '';
+      if (window.__nativeUrsinaRunner) {
+        window.__nativeUrsinaRunner.consoleLines = [];
+      }
+      syncConsoleDisclosure();
+    }
+
+    function flushConsoleNow() {
+      if (consoleFlushFrame) {
+        window.cancelAnimationFrame(consoleFlushFrame);
+        consoleFlushFrame = 0;
+      }
+      flushConsole();
+    }
+
+    function logLine(text) {
+      var value = String(text === undefined || text === null ? '' : text);
+      value.split(/\r?\n/).forEach(pushConsoleLine);
+      if (shouldShowConsoleLine(value)) consoleShouldShow = true;
+      scheduleConsoleFlush();
+    }
+
+    function escapeStatus(text) {
+      return String(text).replace(/[&<>]/g, function(ch) {
+        return ({'&': '&amp;', '<': '&lt;', '>': '&gt;'})[ch];
+      });
+    }
+
+    function cleanAssetPath(path) {
+      var parts = String(path || '').replace(/\\/g, '/').split('/');
+      var clean = [];
+      for (var i = 0; i < parts.length; i += 1) {
+        var part = parts[i];
+        if (!part || part === '.' || part === '..') continue;
+        clean.push(part);
+      }
+      return clean.join('/');
+    }
+
+    function base64ToBytes(data) {
+      var binary = atob(String(data || ''));
+      var bytes = new Uint8Array(binary.length);
+      for (var i = 0; i < binary.length; i += 1) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    var MAX_PROJECT_ASSET_FILES = 300;
+    var MAX_PROJECT_ASSET_FILE_BYTES = 8 * 1024 * 1024;
+    var MAX_PROJECT_ASSET_BYTES = 64 * 1024 * 1024;
+    var PROJECT_ASSET_FILE_TIMEOUT_MS = 8000;
+    var PROJECT_ASSET_INSTALL_TIMEOUT_MS = 24000;
+    var HTTP_ASSET_TRANSPORT = 'http-sha256-v1';
+    var HTTP_ASSET_BASE_RE = /^\/__ursina_assets\/[A-Za-z0-9_-]{43}\/$/;
+    var SHA256_RE = /^[0-9a-f]{64}$/;
+    var PROJECT_ASSET_INTERNAL_ROOT = '/__ursina_project_assets';
+    var RUN_SENTINEL_ROOT = '/__ursina_runner_state';
+    var URSINA_SOURCE_INTERNAL_ROOT = '/__ursina_runtime_source';
+
+    function validatedProjectAssetPath(value) {
+      if (
+        typeof value !== 'string'
+        || !value
+        || value.length > 2048
+        || value.indexOf('\0') !== -1
+        || value.indexOf('\\') !== -1
+        || value.charAt(0) === '/'
+      ) {
+        throw new Error('invalid project asset path');
+      }
+      var parts = value.split('/');
+      if (parts.some(function(part) { return !part || part === '.' || part === '..'; })) {
+        throw new Error('project asset path escapes the project: ' + value);
+      }
+      if (parts.join('/') !== value) {
+        throw new Error('project asset path is not canonical: ' + value);
+      }
+      return value;
+    }
+
+    function assetAbortError(message) {
+      var error = new Error(message || 'project asset installation aborted');
+      error.name = 'AbortError';
+      return error;
+    }
+
+    var PROJECT_ASSET_TRANSPORT_CODES = {
+      'request-failed': true,
+      'request-timeout': true,
+      'http-status': true,
+      'body-read-failed': true,
+      'body-truncated': true
+    };
+
+    function projectAssetTransportError(code, httpStatus, detail) {
+      if (!Object.prototype.hasOwnProperty.call(PROJECT_ASSET_TRANSPORT_CODES, code)) {
+        throw new Error('invalid internal project asset transport code');
+      }
+      var error = new Error(String(detail || 'project asset transport failed'));
+      error.name = 'ProjectAssetTransportError';
+      error.ursinaAssetTransportCode = code;
+      error.ursinaAssetHTTPStatus = Number.isInteger(httpStatus) ? httpStatus : null;
+      return error;
+    }
+
+    function isProjectAssetTransportError(error) {
+      return !!(
+        error
+        && error.name === 'ProjectAssetTransportError'
+        && Object.prototype.hasOwnProperty.call(
+          PROJECT_ASSET_TRANSPORT_CODES,
+          error.ursinaAssetTransportCode
+        )
+      );
+    }
+
+    function createProjectAssetAbortController() {
+      if (typeof AbortController === 'function') return new AbortController();
+      var listeners = [];
+      var signal = {
+        aborted: false,
+        __ursinaRunnerFallbackSignal: true,
+        addEventListener: function(type, callback) {
+          if (type === 'abort' && typeof callback === 'function') listeners.push(callback);
+        },
+        removeEventListener: function(type, callback) {
+          if (type !== 'abort') return;
+          var index = listeners.indexOf(callback);
+          if (index !== -1) listeners.splice(index, 1);
+        }
+      };
+      return {
+        signal: signal,
+        abort: function() {
+          if (signal.aborted) return;
+          signal.aborted = true;
+          listeners.splice(0).forEach(function(callback) {
+            try { callback(); } catch (error) {}
+          });
+        }
+      };
+    }
+
+    function assertAssetRunCurrent(token, signal) {
+      var runner = window.__nativeUrsinaRunner;
+      if (signal && signal.aborted) throw assetAbortError();
+      if (!runner || runner.activeToken !== token || runTokenIsStale(token)) {
+        throw assetAbortError('stale project asset installation');
+      }
+    }
+
+    function abortProjectAssetInstall() {
+      var runner = window.__nativeUrsinaRunner;
+      if (!runner || !runner.assetAbortController) return;
+      try {
+        runner.assetAbortController.abort();
+      } catch (error) {}
+      runner.assetAbortController = null;
+    }
+
+    function validatedProjectAssetManifest(manifest, token) {
+      if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) {
+        throw new Error('project asset manifest must be an object');
+      }
+      if (!Array.isArray(manifest.files)) {
+        throw new Error('project asset manifest files must be an array');
+      }
+      if (manifest.files.length > MAX_PROJECT_ASSET_FILES) {
+        throw new Error('project asset manifest exceeds the file limit');
+      }
+      var declaresHttp = manifest.version !== undefined || manifest.transport !== undefined;
+      var isHttp = manifest.version === 2 && manifest.transport === HTTP_ASSET_TRANSPORT;
+      if (declaresHttp && !isHttp) {
+        throw new Error('unsupported project asset manifest version or transport');
+      }
+      var baseUrl = null;
+      if (isHttp) {
+        if (manifest.runToken === undefined || parseRunToken(manifest.runToken) !== token) {
+          throw new Error('project asset manifest belongs to a different run');
+        }
+        baseUrl = new URL(String(manifest.baseUrl || ''), window.location.href);
+        if (
+          baseUrl.origin !== window.location.origin
+          || baseUrl.protocol !== 'http:'
+          || baseUrl.username
+          || baseUrl.password
+          || baseUrl.search
+          || baseUrl.hash
+          || !HTTP_ASSET_BASE_RE.test(baseUrl.pathname)
+        ) {
+          throw new Error('project asset base URL is not the trusted runtime origin');
+        }
+      }
+
+      var totalBytes = 0;
+      var paths = Object.create(null);
+      var files = manifest.files.map(function(file, index) {
+        if (!file || typeof file !== 'object') {
+          throw new Error('project asset #' + (index + 1) + ' is invalid');
+        }
+        var path = validatedProjectAssetPath(file.path);
+        if (paths[path]) throw new Error('duplicate project asset path: ' + path);
+        paths[path] = true;
+        var size = file.size;
+        if (!Number.isSafeInteger(size) || size < 0 || size > MAX_PROJECT_ASSET_FILE_BYTES) {
+          throw new Error('invalid project asset size: ' + path);
+        }
+        totalBytes += size;
+        if (totalBytes > MAX_PROJECT_ASSET_BYTES) {
+          throw new Error('project asset manifest exceeds the byte limit');
+        }
+        if (isHttp) {
+          var digest = String(file.sha256 || '');
+          if (!SHA256_RE.test(digest)) throw new Error('invalid project asset digest: ' + path);
+          return {path: path, size: size, sha256: digest};
+        }
+        if (typeof file.data !== 'string') {
+          throw new Error('legacy project asset has no Base64 data: ' + path);
+        }
+        if (file.data.length > 4 * Math.ceil(size / 3) + 4) {
+          throw new Error('legacy project asset exceeds its declared size: ' + path);
+        }
+        return {path: path, size: size, data: file.data};
+      });
+      if (isHttp && manifest.totalBytes === undefined) {
+        throw new Error('project asset manifest has no totalBytes');
+      }
+      if (manifest.totalBytes !== undefined && (
+        !Number.isSafeInteger(manifest.totalBytes) || manifest.totalBytes !== totalBytes
+      )) {
+        throw new Error('project asset totalBytes does not match its files');
+      }
+      return {http: isHttp, files: files, totalBytes: totalBytes, baseUrl: baseUrl};
+    }
+
+    async function sha256Hex(bytes) {
+      if (!window.crypto || !window.crypto.subtle || typeof window.crypto.subtle.digest !== 'function') {
+        throw new Error('SHA-256 verification is unavailable');
+      }
+      var digest = new Uint8Array(await window.crypto.subtle.digest('SHA-256', bytes));
+      var hex = '';
+      for (var i = 0; i < digest.length; i += 1) {
+        hex += digest[i].toString(16).padStart(2, '0');
+      }
+      return hex;
+    }
+
+    function withProjectAssetTimeout(operation, timeoutMs, message, onTimeout) {
+      return new Promise(function(resolve, reject) {
+        var settled = false;
+        var timeoutId = window.setTimeout(function() {
+          if (settled) return;
+          settled = true;
+          try { if (onTimeout) onTimeout(); } catch (error) {}
+          reject(projectAssetTransportError('request-timeout', null, message));
+        }, timeoutMs);
+        Promise.resolve().then(operation).then(function(value) {
+          if (settled) return;
+          settled = true;
+          window.clearTimeout(timeoutId);
+          resolve(value);
+        }, function(error) {
+          if (settled) return;
+          settled = true;
+          window.clearTimeout(timeoutId);
+          reject(error);
+        });
+      });
+    }
+
+    async function fetchHttpProjectAsset(file, baseUrl, token, signal, timeoutMs) {
+      assertAssetRunCurrent(token, signal);
+      var url = new URL(file.sha256, baseUrl);
+      if (url.origin !== window.location.origin || url.pathname !== baseUrl.pathname + file.sha256) {
+        throw new Error('project asset URL escaped the trusted runtime origin');
+      }
+      var requestController = typeof AbortController === 'function' ? new AbortController() : null;
+      var cancelRequest = function() {
+        try { if (requestController) requestController.abort(); } catch (error) {}
+      };
+      if (signal && typeof signal.addEventListener === 'function') {
+        signal.addEventListener('abort', cancelRequest, {once: true});
+      }
+      try {
+        var bytes = await withProjectAssetTimeout(async function() {
+          var fetchOptions = {
+            cache: 'no-store',
+            credentials: 'omit',
+            redirect: 'error'
+          };
+          if (requestController) fetchOptions.signal = requestController.signal;
+          var response;
+          try {
+            response = await fetch(url.href, fetchOptions);
+          } catch (error) {
+            assertAssetRunCurrent(token, signal);
+            throw projectAssetTransportError(
+              'request-failed',
+              null,
+              'project asset request failed: ' + file.path
+            );
+          }
+          assertAssetRunCurrent(token, signal);
+          if (!response.ok) {
+            if (!Number.isInteger(response.status) || response.status < 100 || response.status > 599) {
+              throw new Error('project asset response has an invalid HTTP status: ' + file.path);
+            }
+            throw projectAssetTransportError(
+              'http-status',
+              response.status,
+              'project asset request returned HTTP ' + response.status + ': ' + file.path
+            );
+          }
+          var contentType = String(response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
+          if (contentType !== 'application/octet-stream') {
+            throw new Error('project asset response has an unsafe content type: ' + file.path);
+          }
+          var declaredLength = response.headers.get('Content-Length');
+          if (declaredLength !== null) {
+            if (!/^(0|[1-9]\d*)$/.test(declaredLength)) {
+              throw new Error('project asset response has an invalid content length: ' + file.path);
+            }
+            var declaredBytes = Number(declaredLength);
+            if (!Number.isSafeInteger(declaredBytes)) {
+              throw new Error('project asset response length exceeds the safe range: ' + file.path);
+            }
+            if (declaredBytes < file.size) {
+              throw projectAssetTransportError(
+                'body-truncated',
+                null,
+                'project asset response declared a truncated body: ' + file.path
+              );
+            }
+            if (declaredBytes > file.size) {
+              throw new Error('project asset response exceeds its declared asset size: ' + file.path);
+            }
+          }
+          var buffer;
+          try {
+            buffer = await response.arrayBuffer();
+          } catch (error) {
+            assertAssetRunCurrent(token, signal);
+            throw projectAssetTransportError(
+              'body-read-failed',
+              null,
+              'project asset response body could not be read: ' + file.path
+            );
+          }
+          var bodyBytes = new Uint8Array(buffer);
+          assertAssetRunCurrent(token, signal);
+          if (bodyBytes.byteLength < file.size) {
+            throw projectAssetTransportError(
+              'body-truncated',
+              null,
+              'project asset response body was truncated: ' + file.path
+            );
+          }
+          if (bodyBytes.byteLength > file.size) {
+            throw new Error('project asset response body exceeds its declared asset size: ' + file.path);
+          }
+          return bodyBytes;
+        }, timeoutMs, 'project asset timed out: ' + file.path, cancelRequest);
+        assertAssetRunCurrent(token, signal);
+        if (await sha256Hex(bytes) !== file.sha256) {
+          throw new Error('project asset SHA-256 mismatch: ' + file.path);
+        }
+        assertAssetRunCurrent(token, signal);
+        return bytes;
+      } finally {
+        if (signal && typeof signal.removeEventListener === 'function') {
+          signal.removeEventListener('abort', cancelRequest);
+        }
+      }
+    }
+
+    function runtimeFilesystem() {
+      if (typeof FS === 'undefined' || !FS) {
+        throw new Error('runtime filesystem is unavailable');
+      }
+      return FS;
+    }
+
+    function virtualLstat(path) {
+      try {
+        return runtimeFilesystem().lstat(path);
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function virtualPathExists(path) {
+      return virtualLstat(path) !== null;
+    }
+
+    function virtualModeIsDirectory(mode) {
+      var filesystem = runtimeFilesystem();
+      return typeof filesystem.isDir === 'function'
+        ? filesystem.isDir(mode)
+        : (mode & 61440) === 16384;
+    }
+
+    function virtualModeIsSymlink(mode) {
+      var filesystem = runtimeFilesystem();
+      return typeof filesystem.isLink === 'function'
+        ? filesystem.isLink(mode)
+        : (mode & 61440) === 40960;
+    }
+
+    function ensureVirtualDirectory(dirPath, createdDirectories) {
+      var clean = cleanAssetPath(dirPath);
+      if (!clean) return '/';
+      var current = '';
+      clean.split('/').forEach(function(part) {
+        current += '/' + part;
+        var existing = virtualLstat(current);
+        if (existing) {
+          if (virtualModeIsSymlink(existing.mode) || !virtualModeIsDirectory(existing.mode)) {
+            throw new Error('runtime filesystem path is not a directory: ' + current);
+          }
+          return;
+        }
+        runtimeFilesystem().mkdir(current);
+        if (createdDirectories) createdDirectories.push(current);
+      });
+      return '/' + clean;
+    }
+
+    function removeVirtualTree(path) {
+      var filesystem = runtimeFilesystem();
+      var stat = virtualLstat(path);
+      if (!stat) return;
+      if (!virtualModeIsDirectory(stat.mode) || virtualModeIsSymlink(stat.mode)) {
+        filesystem.unlink(path);
+        return;
+      }
+      filesystem.readdir(path).forEach(function(name) {
+        if (name !== '.' && name !== '..') {
+          removeVirtualTree(path.replace(/\/$/, '') + '/' + name);
+        }
+      });
+      filesystem.rmdir(path);
+    }
+
+    function safelyRemoveVirtualTree(path) {
+      try {
+        removeVirtualTree(path);
+      } catch (error) {}
+    }
+
+    function pruneVirtualDirectories(paths) {
+      var unique = Object.create(null);
+      (paths || []).forEach(function(path) { unique[path] = true; });
+      Object.keys(unique).sort(function(left, right) {
+        return right.length - left.length;
+      }).forEach(function(path) {
+        if (
+          path === '/assets'
+          || path === '/src'
+          || path.indexOf(PROJECT_ASSET_INTERNAL_ROOT) === 0
+          || path.indexOf(URSINA_SOURCE_INTERNAL_ROOT) === 0
+        ) {
+          return;
+        }
+        try { runtimeFilesystem().rmdir(path); } catch (error) {}
+      });
+    }
+
+    function createVirtualDataFile(path, bytes) {
+      var slash = path.lastIndexOf('/');
+      var dir = slash > 0 ? path.slice(0, slash) : '/';
+      var name = path.slice(slash + 1);
+      ensureVirtualDirectory(dir);
+      if (virtualPathExists(path)) {
+        throw new Error('runtime asset staging path already exists: ' + path);
+      }
+      Module.FS_createDataFile(dir, name, bytes, true, true, true);
+      return path;
+    }
+
+    function assetRuntimePaths(path) {
+      var clean = cleanAssetPath(path);
+      if (!clean) return [];
+      var paths = ['/' + clean, '/src/' + clean];
+      if (!clean.startsWith('assets/')) {
+        paths.push('/assets/' + clean);
+        paths.push('/assets/game_assets/' + clean);
+        paths.push('/src/assets/game_assets/' + clean);
+      }
+      return paths.filter(function(value, index) {
+        return paths.indexOf(value) === index;
+      });
+    }
+
+    function runnerInternalPath(path) {
+      return (
+        path === PROJECT_ASSET_INTERNAL_ROOT
+        || path.indexOf(PROJECT_ASSET_INTERNAL_ROOT + '/') === 0
+        || path === RUN_SENTINEL_ROOT
+        || path.indexOf(RUN_SENTINEL_ROOT + '/') === 0
+        || path === URSINA_SOURCE_INTERNAL_ROOT
+        || path.indexOf(URSINA_SOURCE_INTERNAL_ROOT + '/') === 0
+      );
+    }
+
+    function currentProjectAssetLayout() {
+      return window.__nativeUrsinaRunnerProjectAssetLayout || null;
+    }
+
+    function validateExistingProjectAssetLayout(layout) {
+      if (!layout) return;
+      var filesystem = runtimeFilesystem();
+      (layout.aliases || []).forEach(function(alias) {
+        var stat = virtualLstat(alias.path);
+        if (!stat || !virtualModeIsSymlink(stat.mode)) {
+          throw new Error('installed project asset alias was modified: ' + alias.path);
+        }
+        if (typeof filesystem.readlink === 'function' && filesystem.readlink(alias.path) !== alias.target) {
+          throw new Error('installed project asset alias points to an unexpected target: ' + alias.path);
+        }
+      });
+      Object.keys(layout.backups || {}).forEach(function(path) {
+        if (!virtualPathExists(layout.backups[path])) {
+          throw new Error('project asset backup is missing for: ' + path);
+        }
+      });
+    }
+
+    function planProjectAssetLayout(files, token) {
+      var generation = (Number(window.__nativeUrsinaRunnerProjectAssetGeneration) || 0) + 1;
+      window.__nativeUrsinaRunnerProjectAssetGeneration = generation;
+      var root = PROJECT_ASSET_INTERNAL_ROOT + '/runs/run-' + token + '-' + generation;
+      if (virtualPathExists(root)) {
+        throw new Error('project asset staging root already exists');
+      }
+      var aliasOwners = Object.create(null);
+      var aliases = [];
+      var entries = files.map(function(file) {
+        var sourceAliases = assetRuntimePaths(file.path);
+        sourceAliases.forEach(function(path) {
+          if (runnerInternalPath(path)) {
+            throw new Error('project asset alias uses a reserved runtime path: ' + path);
+          }
+          if (Object.prototype.hasOwnProperty.call(aliasOwners, path)) {
+            throw new Error(
+              'project asset alias collision: ' + aliasOwners[path] + ' and ' + file.path + ' both use ' + path
+            );
+          }
+          aliasOwners[path] = file.path;
+          aliases.push({path: path, sourcePath: file.path});
+        });
+        return {
+          file: file,
+          canonicalPath: root + '/files/' + file.path,
+          aliases: sourceAliases
+        };
+      });
+      aliases.forEach(function(alias) {
+        var slash = alias.path.lastIndexOf('/');
+        while (slash > 0) {
+          var ancestor = alias.path.slice(0, slash);
+          if (Object.prototype.hasOwnProperty.call(aliasOwners, ancestor)) {
+            throw new Error(
+              'project asset file/directory alias conflict: ' + ancestor + ' and ' + alias.path
+            );
+          }
+          slash = ancestor.lastIndexOf('/');
+        }
+      });
+      entries.forEach(function(entry) {
+        entry.aliases = entry.aliases.map(function(path) {
+          return {path: path, target: entry.canonicalPath};
+        });
+      });
+      aliases = [];
+      entries.forEach(function(entry) {
+        Array.prototype.push.apply(aliases, entry.aliases);
+      });
+      return {root: root, entries: entries, aliases: aliases};
+    }
+
+    function validateProjectAssetCommit(layout) {
+      var oldLayout = currentProjectAssetLayout();
+      validateExistingProjectAssetLayout(oldLayout);
+      var oldAliases = Object.create(null);
+      (oldLayout && oldLayout.aliases || []).forEach(function(alias) {
+        oldAliases[alias.path] = true;
+      });
+      layout.aliases.forEach(function(alias) {
+        var parts = alias.path.slice(1).split('/');
+        var parent = '';
+        for (var index = 0; index < parts.length - 1; index += 1) {
+          parent += '/' + parts[index];
+          var parentStat = virtualLstat(parent);
+          if (!parentStat) continue;
+          if (virtualModeIsSymlink(parentStat.mode) || !virtualModeIsDirectory(parentStat.mode)) {
+            throw new Error('project asset alias parent is not a directory: ' + parent);
+          }
+        }
+        var targetStat = virtualLstat(alias.path);
+        if (targetStat && !oldAliases[alias.path] && virtualModeIsDirectory(targetStat.mode)) {
+          throw new Error('project asset alias would replace a directory: ' + alias.path);
+        }
+      });
+    }
+
+    function stageProjectAssetFile(layout, index, bytes) {
+      createVirtualDataFile(layout.entries[index].canonicalPath, bytes);
+    }
+
+    function showProjectAssetProgress(completed, total) {
+      statusElement.style.display = 'block';
+      statusElement.textContent = 'Installing project assets... ' + completed + '/' + total;
+    }
+
+    function projectAssetFileTimeout(deadline, path) {
+      var remaining = deadline - Date.now();
+      if (remaining <= 0) {
+        throw new Error(
+          'project asset installation timed out after ' + PROJECT_ASSET_INSTALL_TIMEOUT_MS + ' ms: ' + path
+        );
+      }
+      return Math.min(PROJECT_ASSET_FILE_TIMEOUT_MS, remaining);
+    }
+
+    function yieldRuntimeTurn() {
+      return new Promise(function(resolve) {
+        window.setTimeout(resolve, 0);
+      });
+    }
+
+    function nextProjectAssetBackupPath() {
+      var next = (Number(window.__nativeUrsinaRunnerProjectAssetBackupId) || 0) + 1;
+      window.__nativeUrsinaRunnerProjectAssetBackupId = next;
+      return PROJECT_ASSET_INTERNAL_ROOT + '/backups/original-' + next;
+    }
+
+    function commitProjectAssetLayout(layout) {
+      var filesystem = runtimeFilesystem();
+      var oldLayout = currentProjectAssetLayout();
+      var oldAliasMap = Object.create(null);
+      var newAliasMap = Object.create(null);
+      var backups = Object.create(null);
+      var createdDirectories = oldLayout && oldLayout.createdDirectories
+        ? oldLayout.createdDirectories.slice()
+        : [];
+      var newlyCreatedDirectories = [];
+      var removedOld = [];
+      var restoredOld = [];
+      var capturedNew = [];
+      var createdNew = [];
+
+      (oldLayout && oldLayout.aliases || []).forEach(function(alias) {
+        oldAliasMap[alias.path] = alias;
+      });
+      layout.aliases.forEach(function(alias) { newAliasMap[alias.path] = alias; });
+      Object.keys(oldLayout && oldLayout.backups || {}).forEach(function(path) {
+        backups[path] = oldLayout.backups[path];
+      });
+
+      try {
+        (oldLayout && oldLayout.aliases || []).forEach(function(alias) {
+          filesystem.unlink(alias.path);
+          removedOld.push(alias);
+        });
+
+        Object.keys(oldAliasMap).forEach(function(path) {
+          if (newAliasMap[path] || !backups[path]) return;
+          ensureVirtualDirectory(path.slice(0, path.lastIndexOf('/')), newlyCreatedDirectories);
+          filesystem.rename(backups[path], path);
+          restoredOld.push({path: path, backupPath: backups[path]});
+          delete backups[path];
+        });
+
+        layout.aliases.forEach(function(alias) {
+          if (oldAliasMap[alias.path] || !virtualPathExists(alias.path)) return;
+          var backupPath = nextProjectAssetBackupPath();
+          ensureVirtualDirectory(backupPath.slice(0, backupPath.lastIndexOf('/')), newlyCreatedDirectories);
+          filesystem.rename(alias.path, backupPath);
+          backups[alias.path] = backupPath;
+          capturedNew.push({path: alias.path, backupPath: backupPath});
+        });
+
+        layout.aliases.forEach(function(alias) {
+          ensureVirtualDirectory(alias.path.slice(0, alias.path.lastIndexOf('/')), newlyCreatedDirectories);
+          filesystem.symlink(alias.target, alias.path);
+          createdNew.push(alias);
+        });
+      } catch (error) {
+        createdNew.slice().reverse().forEach(function(alias) {
+          try { filesystem.unlink(alias.path); } catch (unlinkError) {}
+        });
+        capturedNew.slice().reverse().forEach(function(item) {
+          try { filesystem.rename(item.backupPath, item.path); } catch (renameError) {}
+        });
+        restoredOld.slice().reverse().forEach(function(item) {
+          try { filesystem.rename(item.path, item.backupPath); } catch (renameError) {}
+        });
+        removedOld.forEach(function(alias) {
+          try { filesystem.symlink(alias.target, alias.path); } catch (symlinkError) {}
+        });
+        safelyRemoveVirtualTree(layout.root);
+        pruneVirtualDirectories(newlyCreatedDirectories);
+        throw error;
+      }
+
+      Array.prototype.push.apply(createdDirectories, newlyCreatedDirectories);
+      var installedLayout = {
+        root: layout.root,
+        aliases: layout.aliases.slice(),
+        backups: backups,
+        createdDirectories: createdDirectories
+      };
+      window.__nativeUrsinaRunnerProjectAssetLayout = installedLayout;
+      window.__nativeUrsinaRunnerProjectAssets = layout.aliases.map(function(alias) { return alias.path; });
+      if (oldLayout && oldLayout.root !== layout.root) safelyRemoveVirtualTree(oldLayout.root);
+    }
+
+    function removeInstalledProjectAssets() {
+      var layout = currentProjectAssetLayout();
+      if (!layout) {
+        window.__nativeUrsinaRunnerProjectAssets = [];
+        return;
+      }
+      var filesystem = runtimeFilesystem();
+      (layout.aliases || []).slice().reverse().forEach(function(alias) {
+        if (!virtualPathExists(alias.path)) return;
+        try { removeVirtualTree(alias.path); } catch (error) {}
+      });
+      Object.keys(layout.backups || {}).forEach(function(path) {
+        var backupPath = layout.backups[path];
+        if (!virtualPathExists(backupPath)) return;
+        try {
+          if (virtualPathExists(path)) removeVirtualTree(path);
+          ensureVirtualDirectory(path.slice(0, path.lastIndexOf('/')));
+          filesystem.rename(backupPath, path);
+        } catch (error) {}
+      });
+      safelyRemoveVirtualTree(layout.root);
+      safelyRemoveVirtualTree(PROJECT_ASSET_INTERNAL_ROOT + '/backups');
+      safelyRemoveVirtualTree(PROJECT_ASSET_INTERNAL_ROOT + '/runs');
+      try { filesystem.rmdir(PROJECT_ASSET_INTERNAL_ROOT); } catch (error) {}
+      pruneVirtualDirectories(layout.createdDirectories);
+      window.__nativeUrsinaRunnerProjectAssetLayout = null;
+      window.__nativeUrsinaRunnerProjectAssets = [];
+    }
+
+    async function installProjectAssets(manifest, token, signal) {
+      var validated = validatedProjectAssetManifest(manifest, token);
+      var layout = planProjectAssetLayout(validated.files, token);
+      validateProjectAssetCommit(layout);
+      assertAssetRunCurrent(token, signal);
+      var deadline = Date.now() + PROJECT_ASSET_INSTALL_TIMEOUT_MS;
+      showProjectAssetProgress(0, validated.files.length);
+      try {
+        // Fetch, verify and immediately stage one source at a time. This keeps
+        // peak JavaScript memory bounded by one file instead of the complete
+        // project manifest. Public paths remain uncommitted until all files
+        // have passed verification.
+        for (var index = 0; index < validated.files.length; index += 1) {
+          var file = validated.files[index];
+          var timeoutMs = projectAssetFileTimeout(deadline, file.path);
+          var bytes;
+          if (validated.http) {
+            bytes = await fetchHttpProjectAsset(
+              file,
+              validated.baseUrl,
+              token,
+              signal,
+              timeoutMs
+            );
+          } else {
+            bytes = base64ToBytes(file.data);
+            if (bytes.byteLength !== file.size) {
+              throw new Error('legacy project asset size mismatch: ' + file.path);
+            }
+          }
+          assertAssetRunCurrent(token, signal);
+          if (Date.now() > deadline) {
+            throw new Error(
+              'project asset installation timed out after ' + PROJECT_ASSET_INSTALL_TIMEOUT_MS + ' ms'
+            );
+          }
+          stageProjectAssetFile(layout, index, bytes);
+          bytes = null;
+          showProjectAssetProgress(index + 1, validated.files.length);
+          if ((index + 1) % 16 === 0) await yieldRuntimeTurn();
+        }
+        assertAssetRunCurrent(token, signal);
+        projectAssetFileTimeout(deadline, 'commit');
+        validateProjectAssetCommit(layout);
+        commitProjectAssetLayout(layout);
+      } catch (error) {
+        if (!currentProjectAssetLayout() || currentProjectAssetLayout().root !== layout.root) {
+          safelyRemoveVirtualTree(layout.root);
+        }
+        throw error;
+      }
+      return {count: validated.files.length, bytes: validated.totalBytes};
+    }
+
+    function pythonStringLiteral(value) {
+      return JSON.stringify(String(value || ''));
+    }
+
+    function runSentinelPath(token) {
+      return RUN_SENTINEL_ROOT + '/run-' + token + '.json';
+    }
+
+    function removeRunSentinel(token) {
+      var path = runSentinelPath(token);
+      try { runtimeFilesystem().unlink(path); } catch (error) {}
+      try { runtimeFilesystem().unlink(path + '.tmp'); } catch (error) {}
+    }
+
+    function removeAllRunSentinels() {
+      safelyRemoveVirtualTree(RUN_SENTINEL_ROOT);
+    }
+
+    function takeRunSentinel(token) {
+      var path = runSentinelPath(token);
+      if (!virtualPathExists(path)) {
+        throw new Error('Python runtime returned without a run sentinel');
+      }
+      var raw;
+      try {
+        raw = runtimeFilesystem().readFile(path, {encoding: 'utf8'});
+      } finally {
+        removeRunSentinel(token);
+      }
+      var payload;
+      try {
+        payload = JSON.parse(String(raw));
+      } catch (error) {
+        throw new Error('Python runtime returned a malformed run sentinel');
+      }
+      if (
+        !payload
+        || typeof payload !== 'object'
+        || Array.isArray(payload)
+        || payload.version !== 1
+        || parseRunToken(payload.token) !== token
+        || (payload.state !== 'started' && payload.state !== 'failed')
+        || (payload.detail !== null && payload.detail !== undefined && typeof payload.detail !== 'string')
+      ) {
+        throw new Error('Python runtime returned an invalid run sentinel');
+      }
+      if (payload.state === 'failed') {
+        throw new Error(payload.detail || 'Python scene setup failed');
+      }
+      return payload;
+    }
+
+    function runtimeContextPatch(manifest) {
+      var rawSourcePath = manifest && manifest.sourcePath ? String(manifest.sourcePath) : '';
+      var sourcePath = cleanAssetPath(rawSourcePath);
+      if (/^\//.test(rawSourcePath) || /^[A-Za-z]:[\\/]/.test(rawSourcePath)) {
+        var sourceParts = sourcePath.split('/');
+        sourcePath = sourceParts[sourceParts.length - 1] || '';
+      }
+      var slash = sourcePath.lastIndexOf('/');
+      var sourceDir = slash > 0 ? sourcePath.slice(0, slash) : '';
+      var cwd = sourceDir ? '/src/' + sourceDir : '/src';
+      return [
+        'import os, sys',
+        '_ursina_runner_cwd = ' + pythonStringLiteral(cwd),
+        'try:',
+        '    os.makedirs(_ursina_runner_cwd, exist_ok=True)',
+        '    os.chdir(_ursina_runner_cwd)',
+        'except Exception as e:',
+        '    print("warning: could not set runner cwd:", e)',
+        'for _ursina_runner_path in (_ursina_runner_cwd, "/src", "/assets"):',
+        '    if _ursina_runner_path not in sys.path:',
+        '        sys.path.insert(0, _ursina_runner_path)',
+      ].join('\n');
+    }
+
+    var lastCanvasFitState = "";
+    var currentCanvasFit = null;
+    var canvasFitFrame = 0;
+    var canvasResizeObserver = null;
+    var canvasMutationObserver = null;
+    var remappedMouseEventTypes = ["mousemove", "mousedown", "mouseup", "click", "dblclick", "contextmenu"];
+
+    function setCanvasFitState(fit) {
+      currentCanvasFit = fit;
+      window.__nativeUrsinaRunnerCanvasFit = fit;
+      if (window.__nativeUrsinaRunner) {
+        window.__nativeUrsinaRunner.canvasFit = fit;
+      }
+    }
+
+    function fitCanvasToPreview() {
+      var hostRect = canvasHostElement.getBoundingClientRect();
+      var hostWidth = Math.max(1, hostRect.width || window.innerWidth || 1);
+      var hostHeight = Math.max(1, hostRect.height || window.innerHeight || 1);
+      if (canvasElement.width === 300 && canvasElement.height === 150) {
+        canvasElement.width = Math.round(hostWidth);
+        canvasElement.height = Math.round(hostHeight);
+      }
+      var canvasWidth = Math.max(1, Number(canvasElement.width) || hostWidth);
+      var canvasHeight = Math.max(1, Number(canvasElement.height) || hostHeight);
+      var scale = Math.min(hostWidth / canvasWidth, hostHeight / canvasHeight);
+      var displayWidth = canvasWidth * scale;
+      var displayHeight = canvasHeight * scale;
+      var left = Math.floor((hostWidth - displayWidth) / 2);
+      var top = Math.floor((hostHeight - displayHeight) / 2);
+      setCanvasFitState({
+        hostLeft: hostRect.left || 0,
+        hostTop: hostRect.top || 0,
+        hostWidth: hostWidth,
+        hostHeight: hostHeight,
+        left: left,
+        top: top,
+        scale: scale,
+        canvasWidth: canvasWidth,
+        canvasHeight: canvasHeight,
+        displayWidth: displayWidth,
+        displayHeight: displayHeight
+      });
+      var nextState = [
+        Math.round(hostWidth),
+        Math.round(hostHeight),
+        canvasWidth,
+        canvasHeight,
+        scale.toFixed(5),
+        left,
+        top
+      ].join(":");
+
+      if (
+        nextState === lastCanvasFitState
+        && canvasElement.style.width === displayWidth + "px"
+        && canvasElement.style.height === displayHeight + "px"
+      ) {
+        return;
+      }
+
+      lastCanvasFitState = nextState;
+      canvasElement.style.width = displayWidth + "px";
+      canvasElement.style.height = displayHeight + "px";
+      canvasElement.style.left = left + "px";
+      canvasElement.style.top = top + "px";
+    }
+
+    function remappedMouseInit(event, fit) {
+      var visibleLeft = fit.hostLeft + fit.left;
+      var visibleTop = fit.hostTop + fit.top;
+      var x = Math.max(0, Math.min(fit.canvasWidth - 1, (event.clientX - visibleLeft) / fit.scale));
+      var y = Math.max(0, Math.min(fit.canvasHeight - 1, (event.clientY - visibleTop) / fit.scale));
+      return {
+        bubbles: true,
+        cancelable: true,
+        view: window,
+        detail: event.detail || 0,
+        screenX: event.screenX,
+        screenY: event.screenY,
+        clientX: visibleLeft + x,
+        clientY: visibleTop + y,
+        ctrlKey: event.ctrlKey,
+        shiftKey: event.shiftKey,
+        altKey: event.altKey,
+        metaKey: event.metaKey,
+        button: event.button,
+        buttons: event.buttons,
+        relatedTarget: event.relatedTarget || null
+      };
+    }
+
+    function isInsideVisibleCanvas(event, fit) {
+      var visibleLeft = fit.hostLeft + fit.left;
+      var visibleTop = fit.hostTop + fit.top;
+      return (
+        event.clientX >= visibleLeft
+        && event.clientX <= visibleLeft + fit.displayWidth
+        && event.clientY >= visibleTop
+        && event.clientY <= visibleTop + fit.displayHeight
+      );
+    }
+
+    function eventTargetsRuntimeControl(event) {
+      var target = event && event.target;
+      return !!(
+        target
+        && typeof target.closest === 'function'
+        && target.closest('[data-ursina-runtime-control]')
+      );
+    }
+
+    function dispatchRemappedMouseEvent(event) {
+      if (event.__nativeUrsinaRunnerRemapped || eventTargetsRuntimeControl(event)) return;
+      var fit = currentCanvasFit;
+      if (!fit || Math.abs(fit.scale - 1) < 0.0001 || !isInsideVisibleCanvas(event, fit)) return;
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      canvasElement.focus();
+
+      var synthetic = new MouseEvent(event.type, remappedMouseInit(event, fit));
+      Object.defineProperty(synthetic, "__nativeUrsinaRunnerRemapped", {value: true});
+      canvasElement.dispatchEvent(synthetic);
+    }
+
+    function dispatchRemappedWheelEvent(event) {
+      if (event.__nativeUrsinaRunnerRemapped || eventTargetsRuntimeControl(event)) return;
+      var fit = currentCanvasFit;
+      if (!fit || Math.abs(fit.scale - 1) < 0.0001 || !isInsideVisibleCanvas(event, fit)) return;
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      canvasElement.focus();
+
+      var init = remappedMouseInit(event, fit);
+      init.deltaX = event.deltaX;
+      init.deltaY = event.deltaY;
+      init.deltaZ = event.deltaZ;
+      init.deltaMode = event.deltaMode;
+      var synthetic = new WheelEvent("wheel", init);
+      Object.defineProperty(synthetic, "__nativeUrsinaRunnerRemapped", {value: true});
+      canvasElement.dispatchEvent(synthetic);
+    }
+
+    remappedMouseEventTypes.forEach(function(type) {
+      window.addEventListener(type, dispatchRemappedMouseEvent, true);
+    });
+    window.addEventListener("wheel", dispatchRemappedWheelEvent, true);
+    canvasElement.addEventListener("contextmenu", preventCanvasContextMenu);
+
+    function preventCanvasContextMenu(event) {
+      event.preventDefault();
+    }
+
+    function scheduleCanvasFit() {
+      if (canvasFitFrame) return;
+      canvasFitFrame = window.requestAnimationFrame(function() {
+        canvasFitFrame = 0;
+        fitCanvasToPreview();
+      });
+    }
+
+    window.addEventListener("resize", scheduleCanvasFit);
+    if (window.ResizeObserver) {
+      canvasResizeObserver = new ResizeObserver(scheduleCanvasFit);
+      canvasResizeObserver.observe(canvasHostElement);
+    }
+    if (window.MutationObserver) {
+      canvasMutationObserver = new MutationObserver(scheduleCanvasFit);
+      canvasMutationObserver.observe(canvasElement, {
+        attributes: true,
+        attributeFilter: ["width", "height"]
+      });
+    }
+    fitCanvasToPreview();
+
+    var MAX_RUN_EVENTS = 64;
+
+    function parseRunToken(token) {
+      if (typeof token === 'number' && Number.isSafeInteger(token) && token >= 0) {
+        return token;
+      }
+      if (typeof token === 'string' && /^\d+$/.test(token)) {
+        var parsed = Number(token);
+        if (Number.isSafeInteger(parsed)) return parsed;
+      }
+      return null;
+    }
+
+    function allocateRunToken() {
+      var runner = window.__nativeUrsinaRunner;
+      var minimum = Math.max(
+        Number(runner.highestToken) || 0,
+        Number(runner.tombstoneToken) || 0
+      ) + 1;
+      runner.nextLocalToken = Math.max(Number(runner.nextLocalToken) || 1, minimum);
+      var token = runner.nextLocalToken;
+      runner.nextLocalToken += 1;
+      return token;
+    }
+
+    function runTokenIsStale(token) {
+      var runner = window.__nativeUrsinaRunner;
+      return (
+        (runner.tombstoneToken !== null && token <= runner.tombstoneToken)
+        || (runner.highestToken !== null && token < runner.highestToken)
+      );
+    }
+
+    function runStateDetail(detail) {
+      var value;
+      if (detail === undefined || detail === null) return null;
+      if (detail instanceof Error) {
+        var message = String(detail.message || '');
+        var stack = String(detail.stack || '');
+        value = stack || message || String(detail);
+        if (message && stack && stack.indexOf(message) === -1) {
+          value = message + '\n' + stack;
+        }
+      } else if (typeof detail === 'object') {
+        try {
+          value = JSON.stringify(detail);
+        } catch (error) {
+          value = String(detail);
+        }
+      } else {
+        value = String(detail);
+      }
+      return value.length > 2048 ? value.slice(0, 2047) + '\u2026' : value;
+    }
+
+    function emitRunState(state, token, detail) {
+      var runner = window.__nativeUrsinaRunner;
+      var tokenKey = String(token);
+      var payload = {
+        version: 1,
+        type: 'run-state',
+        state: state,
+        token: token,
+        detail: runStateDetail(detail),
+        timestamp: Date.now()
+      };
+      runner.tokenStates[tokenKey] = payload;
+      if (runner.tokenStateOrder.indexOf(tokenKey) === -1) {
+        runner.tokenStateOrder.push(tokenKey);
+      }
+      while (runner.tokenStateOrder.length > MAX_RUN_EVENTS) {
+        delete runner.tokenStates[runner.tokenStateOrder.shift()];
+      }
+      runner.events.push(payload);
+      if (runner.events.length > MAX_RUN_EVENTS) runner.events.shift();
+      runner.lastEvent = payload;
+      window.__nativeUrsinaRunnerLastEvent = payload;
+
+      try {
+        var handler = window.webkit
+          && window.webkit.messageHandlers
+          && window.webkit.messageHandlers.ursinaRunner;
+        if (handler && typeof handler.postMessage === 'function') {
+          handler.postMessage(payload);
+        }
+      } catch (error) {}
+      try {
+        window.dispatchEvent(new CustomEvent('ursina-run-state', {detail: payload}));
+      } catch (error) {}
+      return payload;
+    }
+
+    var MAX_NATIVE_EVENT_ASCII_JSON_CHARACTERS = 8 * 1024;
+
+    function asciiJSONStringCharacterCount(value) {
+      value = String(value);
+      var count = 2;
+      for (var index = 0; index < value.length; index += 1) {
+        var code = value.charCodeAt(index);
+        if (code >= 0xD800 && code <= 0xDBFF
+            && index + 1 < value.length
+            && value.charCodeAt(index + 1) >= 0xDC00
+            && value.charCodeAt(index + 1) <= 0xDFFF) {
+          count += 12;
+          index += 1;
+        } else if (code === 0x22 || code === 0x5C
+                   || code === 0x08 || code === 0x09 || code === 0x0A
+                   || code === 0x0C || code === 0x0D) {
+          count += 2;
+        } else if (code <= 0x1F || code >= 0x7F) {
+          count += 6;
+        } else {
+          count += 1;
+        }
+      }
+      return count;
+    }
+
+    function asciiJSONCharacterCount(value) {
+      if (typeof value === 'string') return asciiJSONStringCharacterCount(value);
+      if (value === null) return 4;
+      if (typeof value === 'boolean') return value ? 4 : 5;
+      if (typeof value === 'number' && Number.isFinite(value)) {
+        return JSON.stringify(value).length;
+      }
+      if (!value || typeof value !== 'object' || Array.isArray(value)) return Infinity;
+      var keys = Object.keys(value);
+      var count = 2;
+      for (var index = 0; index < keys.length; index += 1) {
+        var key = keys[index];
+        var valueCount = asciiJSONCharacterCount(value[key]);
+        if (!Number.isFinite(valueCount)) return Infinity;
+        if (index) count += 1;
+        count += asciiJSONStringCharacterCount(key) + 1 + valueCount;
+      }
+      return count;
+    }
+
+    function boundAssetTransportFailureDetail(payload, detail) {
+      var fallback = 'project asset transport failed';
+      var value = runStateDetail(detail) || fallback;
+      payload.detail = value;
+      if (asciiJSONCharacterCount(payload) <= MAX_NATIVE_EVENT_ASCII_JSON_CHARACTERS) {
+        return true;
+      }
+      var symbols = Array.from(value);
+      var low = 0;
+      var high = symbols.length;
+      while (low < high) {
+        var middle = Math.ceil((low + high) / 2);
+        payload.detail = symbols.slice(0, middle).join('') + '\u2026';
+        if (asciiJSONCharacterCount(payload) <= MAX_NATIVE_EVENT_ASCII_JSON_CHARACTERS) {
+          low = middle;
+        } else {
+          high = middle - 1;
+        }
+      }
+      payload.detail = symbols.slice(0, low).join('') + '\u2026';
+      if (asciiJSONCharacterCount(payload) > MAX_NATIVE_EVENT_ASCII_JSON_CHARACTERS) {
+        payload.detail = fallback;
+      }
+      return asciiJSONCharacterCount(payload) <= MAX_NATIVE_EVENT_ASCII_JSON_CHARACTERS;
+    }
+
+    function emitAssetTransportFailure(token, error) {
+      if (!isProjectAssetTransportError(error)) return false;
+      var payload = {
+        version: 1,
+        type: 'asset-transport-failure',
+        token: token,
+        code: error.ursinaAssetTransportCode,
+        httpStatus: error.ursinaAssetHTTPStatus,
+        detail: null,
+        timestamp: Date.now()
+      };
+      if (!boundAssetTransportFailureDetail(payload, error.message)) return false;
+      var posted = false;
+      try {
+        var handler = window.webkit
+          && window.webkit.messageHandlers
+          && window.webkit.messageHandlers.ursinaRunner;
+        if (handler && typeof handler.postMessage === 'function') {
+          handler.postMessage(payload);
+          posted = true;
+        }
+      } catch (postError) {}
+      try {
+        window.dispatchEvent(new CustomEvent('ursina-asset-transport-failure', {detail: payload}));
+      } catch (dispatchError) {}
+      return posted;
+    }
+
+    function runtimeAbortDetail(reason) {
+      var detail = runStateDetail(reason) || 'unknown';
+      if (/^Aborted\([\s\S]*\)$/.test(detail)) return detail;
+      return runStateDetail('Aborted(' + detail + ')');
+    }
+
+    function reportRuntimeFatal(detail, explicitOOM) {
+      if (window.__ursinaRuntimeFatal) return window.__ursinaRuntimeFatal;
+      var fatalDetail = runStateDetail(detail) || 'WebAssembly runtime aborted';
+      var payload = {
+        version: 1,
+        type: 'runtime-fatal',
+        detail: fatalDetail,
+        oom: explicitOOM === undefined
+          ? /(^|[^a-z])(oom|out of memory)([^a-z]|$)/i.test(fatalDetail)
+          : !!explicitOOM,
+        timestamp: Date.now()
+      };
+      window.__ursinaRuntimeFatal = payload;
+      var runner = window.__nativeUrsinaRunner;
+      if (runner) {
+        runner.ready = false;
+        abortProjectAssetInstall();
+        runner.activeRunPromise = null;
+      }
+      logLine(fatalDetail);
+      flushConsoleNow();
+      statusElement.style.display = 'block';
+      statusElement.textContent = payload.oom
+        ? 'Scene runtime out of memory'
+        : 'Scene runtime failed';
+      try {
+        var handler = window.webkit
+          && window.webkit.messageHandlers
+          && window.webkit.messageHandlers.ursinaRunner;
+        if (handler && typeof handler.postMessage === 'function') {
+          handler.postMessage(payload);
+        }
+      } catch (error) {}
+      try {
+        window.dispatchEvent(new CustomEvent('ursina-runtime-fatal', {detail: payload}));
+      } catch (error) {}
+      return payload;
+    }
+
+    function acceptRunToken(token, detail) {
+      var runner = window.__nativeUrsinaRunner;
+      if (runTokenIsStale(token)) return false;
+      if (runner.highestToken === null || token > runner.highestToken) {
+        if (runner.activeToken !== null && runner.activeToken < token) {
+          abortProjectAssetInstall();
+        }
+        runner.highestToken = token;
+      }
+      var existing = runner.tokenStates[String(token)];
+      if (!existing) emitRunState('accepted', token, detail);
+      return true;
+    }
+
+    function tombstoneRunsThrough(token) {
+      var runner = window.__nativeUrsinaRunner;
+      if (token === null) return;
+      if (runner.tombstoneToken === null || token > runner.tombstoneToken) {
+        runner.tombstoneToken = token;
+      }
+      if (runner.activeToken !== null && runner.activeToken <= runner.tombstoneToken) {
+        abortProjectAssetInstall();
+        runner.activeToken = null;
+        runner.activeRunPromise = null;
+      }
+    }
+
+    window.getNativeRunState = function(token) {
+      var parsedToken = parseRunToken(token);
+      if (parsedToken === null) return null;
+      return window.__nativeUrsinaRunner.tokenStates[String(parsedToken)] || null;
+    };
+
+    function markRuntimeReady() {
+      if (window.__ursinaRuntimeFatal) return;
+      if (window.__nativeUrsinaRunner.ready) return;
+      window.__nativeUrsinaRunner.ready = true;
+      if (window.__ursinaRuntimeOverlayError) {
+        statusElement.style.display = 'block';
+        statusElement.textContent = 'Ursina source overlay unavailable';
+      } else {
+        statusElement.textContent = 'Scene runtime ready';
+        setRuntimeTimeout(function() {
+          if (statusElement.textContent === 'Scene runtime ready') {
+            statusElement.style.display = 'none';
+          }
+        }, 1000);
+      }
+      if (window.__nativeUrsinaRunner.pendingCode !== null) {
+        var pending = window.__nativeUrsinaRunner.pendingCode;
+        var pendingAssets = window.__nativeUrsinaRunner.pendingAssets;
+        var pendingToken = window.__nativeUrsinaRunner.pendingNativeReloadToken;
+        window.__nativeUrsinaRunner.pendingCode = null;
+        window.__nativeUrsinaRunner.pendingAssets = null;
+        window.__nativeUrsinaRunner.pendingNativeReloadToken = null;
+        if (window.runCodeFromNative(pending, pendingAssets, pendingToken) && pendingToken !== null) {
+          window.__nativeUrsinaRunner.lastNativeReloadToken = pendingToken;
+          window.__nativeUrsinaRunnerNativeReloadPayload = null;
+        }
+      }
+    }
+
+    function runnableCode(code, assetManifest, token) {
+      code = String(code || '');
+      if (!/\bUrsina\s*\(/.test(code)) {
+        code = autoBootstrap + '\n' + code;
+      }
+      var source = [
+        ursinaWebRuntimePatch,
+        ursinaSourceOverlayPatch,
+        runtimeContextPatch(assetManifest),
+        code
+      ].join('\n');
+      var sentinelPath = runSentinelPath(token);
+      return [
+        'import json as _ursina_runner_json',
+        'import os as _ursina_runner_os',
+        'import traceback as _ursina_runner_traceback',
+        '_ursina_runner_source = ' + pythonStringLiteral(source),
+        '_ursina_runner_sentinel = ' + pythonStringLiteral(sentinelPath),
+        '_ursina_runner_payload = None',
+        'try:',
+        '    exec(compile(_ursina_runner_source, "<ursina-runner-user>", "exec"), globals(), globals())',
+        'except BaseException as _ursina_runner_error:',
+        '    _ursina_runner_detail = "".join(_ursina_runner_traceback.format_exception(type(_ursina_runner_error), _ursina_runner_error, _ursina_runner_error.__traceback__))',
+        '    if len(_ursina_runner_detail) > 12000:',
+        '        _ursina_runner_detail = _ursina_runner_detail[-12000:]',
+        '    _ursina_runner_payload = {"version": 1, "token": ' + token + ', "state": "failed", "detail": _ursina_runner_detail}',
+        'else:',
+        '    _ursina_runner_payload = {"version": 1, "token": ' + token + ', "state": "started", "detail": "Python/WASM setup completed"}',
+        'try:',
+        '    _ursina_runner_os.makedirs(_ursina_runner_os.path.dirname(_ursina_runner_sentinel), exist_ok=True)',
+        '    with open(_ursina_runner_sentinel + ".tmp", "w", encoding="utf-8") as _ursina_runner_file:',
+        '        _ursina_runner_json.dump(_ursina_runner_payload, _ursina_runner_file, ensure_ascii=True)',
+        '    _ursina_runner_os.replace(_ursina_runner_sentinel + ".tmp", _ursina_runner_sentinel)',
+        'except BaseException:',
+        '    print(_ursina_runner_traceback.format_exc())',
+      ].join('\n');
+    }
+
+    function stopPythonRuntime() {
+      var runner = window.__nativeUrsinaRunner;
+      if (!runner || !runner.ready || !window.Module || !Module.cwrap) return false;
+      try {
+        Module.cwrap('stopPythonCode', 'number')();
+        return true;
+      } catch (error) {
+        logLine('native run bridge error: ' + (error && error.message ? error.message : error));
+        return false;
+      }
+    }
+
+    window.__nativeUrsinaRunner = {
+      ready: false,
+      pendingCode: null,
+      pendingAssets: null,
+      hasRun: false,
+      stopped: false,
+      restarting: false,
+      lastNativeReloadToken: null,
+      pendingNativeReloadToken: null,
+      canvasFit: currentCanvasFit,
+      highestToken: null,
+      tombstoneToken: null,
+      nextLocalToken: 1,
+      activeToken: null,
+      activeRunPromise: null,
+      assetAbortController: null,
+      tokenStates: Object.create(null),
+      tokenStateOrder: [],
+      events: [],
+      lastEvent: null,
+      consoleLines: []
+    };
+    if (window.__nativeUrsinaRunnerNativeReloadPayload) {
+      window.__nativeUrsinaRunner.pendingCode = String(window.__nativeUrsinaRunnerNativeReloadPayload.code || '');
+      window.__nativeUrsinaRunner.pendingAssets = window.__nativeUrsinaRunnerNativeReloadPayload.assetManifest || null;
+      window.__nativeUrsinaRunner.pendingNativeReloadToken = window.__nativeUrsinaRunnerNativeReloadPayload.token;
+    }
+
+    window.runCodeFromNative = function(code, assetManifest, token) {
+      code = String(code || '');
+      var runner = window.__nativeUrsinaRunner;
+      if (window.__ursinaRuntimeFatal) return false;
+      var parsedToken = parseRunToken(token);
+      if (token !== undefined && token !== null && parsedToken === null) {
+        return false;
+      }
+      if (parsedToken === null) parsedToken = allocateRunToken();
+
+      if (runTokenIsStale(parsedToken)) return false;
+      if (
+        runner.lastNativeReloadToken === parsedToken
+        && runner.tokenStates[String(parsedToken)]
+      ) {
+        return true;
+      }
+
+      if (runner.restarting) {
+        if (!acceptRunToken(parsedToken, 'queued while runtime restarts')) return false;
+        runner.pendingCode = code;
+        runner.pendingAssets = assetManifest || null;
+        runner.pendingNativeReloadToken = parsedToken;
+        statusElement.style.display = 'block';
+        statusElement.textContent = 'Restarting scene runtime...';
+        return false;
+      }
+
+      if (
+        runner.ready
+        && (runner.hasRun || runner.stopped)
+      ) {
+        statusElement.style.display = 'block';
+        statusElement.textContent = 'Scene restart required';
+        return false;
+      }
+
+      if (!acceptRunToken(parsedToken, runner.ready ? 'accepted by runtime' : 'queued while runtime loads')) {
+        return false;
+      }
+
+      if (!runner.ready || !window.Module || !Module.cwrap) {
+        runner.pendingCode = code;
+        runner.pendingAssets = assetManifest || null;
+        runner.pendingNativeReloadToken = parsedToken;
+        statusElement.style.display = 'block';
+        statusElement.textContent = 'Scene runtime loading, run queued';
+        return false;
+      }
+
+      var stopFunc;
+      var runFunc;
+      try {
+        stopFunc = Module.cwrap('stopPythonCode', 'number');
+        runFunc = Module.cwrap('runPythonCode', 'number', ['string'], {async: true});
+      } catch (error) {
+        emitRunState('failed', parsedToken, error);
+        logLine('native run bridge error: ' + (error && error.message ? error.message : error));
+        statusElement.style.display = 'block';
+        statusElement.textContent = 'Scene failed';
+        return false;
+      }
+      try {
+        stopFunc();
+      } catch (error) {}
+      clearConsole();
+      abortProjectAssetInstall();
+      var assetAbortController = createProjectAssetAbortController();
+      runner.assetAbortController = assetAbortController;
+      runner.hasRun = true;
+      runner.stopped = false;
+      runner.activeToken = parsedToken;
+      runner.lastNativeReloadToken = parsedToken;
+      statusElement.style.display = 'block';
+      statusElement.textContent = 'Installing project assets...';
+      removeRunSentinel(parsedToken);
+
+      var runResult = (async function() {
+        var installed = await installProjectAssets(
+          assetManifest,
+          parsedToken,
+          assetAbortController.signal
+        );
+        assertAssetRunCurrent(parsedToken, assetAbortController.signal);
+        canvasElement.style.display = 'block';
+        fitCanvasToPreview();
+        canvasElement.focus();
+        statusElement.style.display = 'block';
+        statusElement.textContent = 'Starting Python scene...';
+        await yieldRuntimeTurn();
+        assertAssetRunCurrent(parsedToken, assetAbortController.signal);
+        await Promise.resolve(runFunc(runnableCode(code, assetManifest, parsedToken)));
+        assertAssetRunCurrent(parsedToken, assetAbortController.signal);
+        var sentinel = takeRunSentinel(parsedToken);
+        assertAssetRunCurrent(parsedToken, assetAbortController.signal);
+        runner.assetAbortController = null;
+        statusElement.style.display = 'none';
+        emitRunState('started',
+          parsedToken,
+          'Python/WASM setup confirmed after ' + installed.count + ' assets (' + installed.bytes + ' bytes)'
+        );
+        return sentinel;
+      })();
+      var runPromise = Promise.resolve(runResult);
+      runner.activeRunPromise = runPromise;
+      runPromise.then(function(result) {
+        if (runner.activeToken !== parsedToken || runTokenIsStale(parsedToken)) return;
+        runner.assetAbortController = null;
+        runner.activeRunPromise = null;
+      }, function(error) {
+        if (runner.activeToken !== parsedToken || runTokenIsStale(parsedToken)) return;
+        if (window.__ursinaRuntimeFatal) {
+          runner.assetAbortController = null;
+          runner.activeRunPromise = null;
+          return;
+        }
+        var cancelledAssetInstall = !!(
+          assetAbortController.signal && assetAbortController.signal.aborted
+        );
+        abortProjectAssetInstall();
+        try { stopFunc(); } catch (stopError) {}
+        removeRunSentinel(parsedToken);
+        removeInstalledProjectAssets();
+        runner.activeToken = null;
+        runner.activeRunPromise = null;
+        if (cancelledAssetInstall && error && error.name === 'AbortError') return;
+        if (emitAssetTransportFailure(parsedToken, error)) {
+          logLine('project asset transport became unavailable: ' + error.message);
+          flushConsoleNow();
+          statusElement.style.display = 'block';
+          statusElement.textContent = 'Waiting for WebKit runtime recovery...';
+          return;
+        }
+        emitRunState('failed', parsedToken, error);
+        logLine('failed to install project assets or run scene: ' + (error && error.message ? error.message : error));
+        flushConsoleNow();
+        statusElement.style.display = 'block';
+        statusElement.textContent = 'Scene failed';
+      });
+      return true;
+    };
+
+    // Promise resolution from runPythonCode only confirms that Python setup
+    // returned to JavaScript. A native runtime integration may call this API
+    // when it has a genuine terminal signal for the live scene.
+    window.completeCodeFromNative = function(token, detail) {
+      var runner = window.__nativeUrsinaRunner;
+      var parsedToken = parseRunToken(token);
+      if (
+        parsedToken === null
+        || runner.activeToken !== parsedToken
+        || runTokenIsStale(parsedToken)
+      ) {
+        return false;
+      }
+      abortProjectAssetInstall();
+      runner.activeToken = null;
+      runner.activeRunPromise = null;
+      emitRunState('completed', parsedToken, detail || 'native runtime reported completion');
+      statusElement.style.display = 'block';
+      statusElement.textContent = 'Scene completed';
+      return true;
+    };
+
+    window.runCodeAfterNativeReload = function(token, code, assetManifest) {
+      var runner = window.__nativeUrsinaRunner;
+      var parsedToken = parseRunToken(token);
+      if (parsedToken === null || runTokenIsStale(parsedToken)) return false;
+      if (runner.lastNativeReloadToken === parsedToken) {
+        window.__nativeUrsinaRunnerNativeReloadPayload = null;
+        return true;
+      }
+      if (!runner.ready || !window.Module || !Module.cwrap) {
+        if (!acceptRunToken(parsedToken, 'queued while runtime loads')) return false;
+        runner.pendingCode = String(code || '');
+        runner.pendingAssets = assetManifest || null;
+        runner.pendingNativeReloadToken = parsedToken;
+        window.__nativeUrsinaRunnerNativeReloadPayload = {token: parsedToken, code: String(code || ''), assetManifest: assetManifest || null};
+        statusElement.style.display = 'block';
+        statusElement.textContent = 'Scene runtime loading, run queued';
+        return false;
+      }
+      if (
+        runner.hasRun
+        || runner.stopped
+        || runner.restarting
+      ) {
+        return false;
+      }
+      var didRun = window.runCodeFromNative(code, assetManifest, parsedToken);
+      if (didRun) {
+        runner.lastNativeReloadToken = parsedToken;
+        window.__nativeUrsinaRunnerNativeReloadPayload = null;
+      }
+      return didRun;
+    };
+
+    window.stopCodeFromNative = function(token) {
+      var runner = window.__nativeUrsinaRunner;
+      var parsedToken = parseRunToken(token);
+      if (token !== undefined && token !== null && parsedToken === null) return false;
+      var stoppedToken = parsedToken;
+      if (stoppedToken === null) {
+        stoppedToken = runner.activeToken !== null ? runner.activeToken : runner.highestToken;
+      }
+      if (
+        stoppedToken !== null
+        && runner.highestToken !== null
+        && stoppedToken < runner.highestToken
+      ) {
+        return false;
+      }
+      abortProjectAssetInstall();
+      stopPythonRuntime();
+      if (stoppedToken !== null) {
+        tombstoneRunsThrough(stoppedToken);
+        emitRunState('stopped', stoppedToken, 'stop requested by native host');
+        removeRunSentinel(stoppedToken);
+      }
+      removeInstalledProjectAssets();
+      clearConsole();
+      canvasElement.style.display = 'none';
+      runner.pendingCode = null;
+      runner.pendingAssets = null;
+      runner.pendingNativeReloadToken = null;
+      window.__nativeUrsinaRunnerNativeReloadPayload = null;
+      runner.hasRun = true;
+      runner.stopped = true;
+      statusElement.style.display = 'block';
+      statusElement.textContent = 'Scene stopped';
+      return true;
+    };
+
+    window.resetCodeFromNative = function() {
+      var runner = window.__nativeUrsinaRunner;
+      abortProjectAssetInstall();
+      stopPythonRuntime();
+      var resetToken = runner.activeToken !== null ? runner.activeToken : runner.highestToken;
+      if (resetToken !== null && !runTokenIsStale(resetToken)) {
+        tombstoneRunsThrough(resetToken);
+        emitRunState('stopped', resetToken, 'runtime reset by native host');
+        removeRunSentinel(resetToken);
+      }
+      removeInstalledProjectAssets();
+      removeAllRunSentinels();
+      clearConsole();
+      runner.pendingCode = null;
+      runner.pendingAssets = null;
+      runner.pendingNativeReloadToken = null;
+      window.__nativeUrsinaRunnerNativeReloadPayload = null;
+      runner.hasRun = false;
+      runner.stopped = false;
+      runner.restarting = true;
+      statusElement.style.display = 'block';
+      statusElement.textContent = 'Scene reset';
+      setRuntimeTimeout(function() {
+        var baseUrl = window.location.href.split('#')[0].split('?')[0];
+        window.location.replace(baseUrl + '?reset=' + Date.now());
+      }, 0);
+      return true;
+    };
+
+    function preloadUrsinaSourceOverlay(module) {
+      var dependency = 'ursina-source-overlay';
+      var released = false;
+      var timeoutId = 0;
+      var controller = typeof AbortController === 'function' ? new AbortController() : null;
+      function releaseDependency() {
+        if (released) return;
+        released = true;
+        if (timeoutId) window.clearTimeout(timeoutId);
+        module.removeRunDependency(dependency);
+      }
+      function reportOverlayError(error) {
+        var detail = String(error && error.stack || error);
+        window.__ursinaRuntimeOverlayError = detail;
+        if (typeof module.printErr === 'function') {
+          module.printErr('Ursina source overlay failed to load: ' + detail);
+        }
+      }
+      module.addRunDependency(dependency);
+      try {
+        module.FS_createPath('/', URSINA_SOURCE_INTERNAL_ROOT.slice(1), true, true);
+      } catch (error) {
+        reportOverlayError(error);
+        releaseDependency();
+        return;
+      }
+      timeoutId = window.setTimeout(function() {
+        if (controller) controller.abort();
+      }, 15000);
+      var fetchOptions = {
+        cache: 'no-store',
+        credentials: 'same-origin',
+        redirect: 'error'
+      };
+      if (controller) fetchOptions.signal = controller.signal;
+      fetch('ursina_runtime_overlay.zip', fetchOptions).then(function(response) {
+        if (!response.ok) {
+          throw new Error('Ursina source overlay HTTP ' + response.status);
+        }
+        return response.arrayBuffer();
+      }).then(async function(buffer) {
+        var bytes = new Uint8Array(buffer);
+        if (bytes.byteLength !== 289562) {
+          throw new Error('Ursina source overlay size mismatch');
+        }
+        if (await sha256Hex(bytes) !== 'b0fff90adf8e62c8a9ac6efee29457e619e573ff716c08d2d1693c357681e11a') {
+          throw new Error('Ursina source overlay SHA-256 mismatch');
+        }
+        try {
+          module.FS_unlink(URSINA_SOURCE_INTERNAL_ROOT + '/ursina_runtime_overlay.zip');
+        } catch (error) {}
+        module.FS_createDataFile(
+          URSINA_SOURCE_INTERNAL_ROOT,
+          'ursina_runtime_overlay.zip',
+          bytes,
+          true,
+          false,
+          true
+        );
+        window.__ursinaRuntimeOverlayReady = true;
+      }).catch(function(error) {
+        reportOverlayError(error);
+      }).finally(releaseDependency);
+    }
+
+    window.Module = {
+      preRun: [preloadUrsinaSourceOverlay],
+      postRun: [markRuntimeReady],
+      locateFile: function(path) {
+        return path;
+      },
+      print: function(text) {
+        if (arguments.length > 1) text = Array.prototype.slice.call(arguments).join(' ');
+        logLine(text);
+      },
+      printErr: function(text) {
+        if (arguments.length > 1) text = Array.prototype.slice.call(arguments).join(' ');
+        logLine(text);
+      },
+      onAbort: function(reason) {
+        reportRuntimeFatal(runtimeAbortDetail(reason));
+      },
+      canvas: canvasElement,
+      setStatus: function(text) {
+        if (!text || window.__nativeUrsinaRunner.ready) return;
+        statusElement.style.display = 'block';
+        statusElement.innerHTML = escapeStatus(text);
+      },
+      monitorRunDependencies: function(left) {
+        if (left) {
+          statusElement.style.display = 'block';
+          statusElement.textContent = 'Preparing scene runtime...';
+        }
+      }
+    };
+
+    function failActiveRun(detail) {
+      var runner = window.__nativeUrsinaRunner;
+      if (runner.activeToken === null) return;
+      abortProjectAssetInstall();
+      var failedToken = runner.activeToken;
+      flushConsoleNow();
+      stopPythonRuntime();
+      removeRunSentinel(failedToken);
+      removeInstalledProjectAssets();
+      runner.activeToken = null;
+      runner.activeRunPromise = null;
+      emitRunState('failed', failedToken, detail);
+    }
+
+    function handleUnhandledRejection(event) {
+      var detail = event && event.reason ? event.reason : 'Unhandled scene runtime promise rejection';
+      // The owned run/setup promise has an explicit rejection handler. A
+      // window-global rejection can belong to arbitrary user/UI work and must
+      // not terminate a healthy scene.
+      logLine('unhandled scene promise rejection: ' + runStateDetail(detail));
+    }
+
+    window.addEventListener('unhandledrejection', handleUnhandledRejection);
+
+    window.onerror = function(message, source, lineno, colno) {
+      var detail = String(message || 'Unknown scene runtime error');
+      if (source) detail += ' at ' + source + ':' + (lineno || 0) + ':' + (colno || 0);
+      logLine(detail);
+      if (window.__ursinaRuntimeFatal) return;
+      if (!window.__nativeUrsinaRunner.ready) {
+        reportRuntimeFatal(detail, false);
+      } else {
+        failActiveRun(detail);
+        statusElement.style.display = 'block';
+        statusElement.textContent = 'Scene runtime warning';
+        setRuntimeTimeout(function() {
+          if (statusElement.textContent === 'Scene runtime warning') {
+            statusElement.style.display = 'none';
+          }
+        }, 1500);
+      }
+    };
+
+    function cleanupRuntimePage() {
+      clearRuntimeTimeouts();
+      var runner = window.__nativeUrsinaRunner;
+      var unloadToken = runner && runner.activeToken !== null
+        ? runner.activeToken
+        : runner && runner.pendingNativeReloadToken;
+      abortProjectAssetInstall();
+      stopPythonRuntime();
+      if (unloadToken !== null && unloadToken !== undefined && !runTokenIsStale(unloadToken)) {
+        tombstoneRunsThrough(unloadToken);
+        emitRunState('stopped', unloadToken, 'runtime page unloaded');
+      }
+      if (unloadToken !== null && unloadToken !== undefined) removeRunSentinel(unloadToken);
+      removeInstalledProjectAssets();
+      removeAllRunSentinels();
+      if (canvasFitFrame) {
+        window.cancelAnimationFrame(canvasFitFrame);
+        canvasFitFrame = 0;
+      }
+      if (consoleFlushFrame) {
+        window.cancelAnimationFrame(consoleFlushFrame);
+        consoleFlushFrame = 0;
+      }
+      if (canvasResizeObserver) {
+        canvasResizeObserver.disconnect();
+        canvasResizeObserver = null;
+      }
+      if (canvasMutationObserver) {
+        canvasMutationObserver.disconnect();
+        canvasMutationObserver = null;
+      }
+      window.removeEventListener('resize', scheduleCanvasFit);
+      window.removeEventListener('wheel', dispatchRemappedWheelEvent, true);
+      window.removeEventListener('unhandledrejection', handleUnhandledRejection);
+      remappedMouseEventTypes.forEach(function(type) {
+        window.removeEventListener(type, dispatchRemappedMouseEvent, true);
+      });
+      canvasElement.removeEventListener('contextmenu', preventCanvasContextMenu);
+      runner.activeToken = null;
+      runner.activeRunPromise = null;
+    }
+
+    window.addEventListener('pagehide', cleanupRuntimePage, {once: true});
+
+    function loadEditorRuntimeScript() {
+      try {
+        var script = document.createElement('script');
+        script.src = 'editor.js';
+        script.async = false;
+        script.addEventListener('error', function() {
+          reportRuntimeFatal('Failed to load editor.js', false);
+        }, {once: true});
+        document.body.appendChild(script);
+      } catch (error) {
+        reportRuntimeFatal('Failed to load editor.js: ' + runStateDetail(error), false);
+      }
+    }
+
+    loadEditorRuntimeScript();
+  </script>
+</body>
+</html>

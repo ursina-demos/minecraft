@@ -1,0 +1,3485 @@
+{
+  "version": 1,
+  "format": "split-zip-byte-stream",
+  "archives": [
+    "game-000.part"
+  ],
+  "part_records": [
+    {
+      "path": "game-000.part",
+      "size": 3678057,
+      "sha256": "d08c67eb82d32ae693870c8483ed2d76e47b5f486754ba8a09cd1ea0084aeed2"
+    }
+  ],
+  "archive_sha256": "d08c67eb82d32ae693870c8483ed2d76e47b5f486754ba8a09cd1ea0084aeed2",
+  "archive_bytes": 3678057,
+  "expanded_bytes": 5526889,
+  "file_count": 866,
+  "files": {
+    "THIRD_PARTY_ASSETS.md": {
+      "size": 774,
+      "sha256": "55a5bff06cdd0a628454eac7d5fe9a6f03c6cdcc453dedc3c9ad850532abcffe"
+    },
+    "assets/audio/dragon_ambient.wav": {
+      "size": 192044,
+      "sha256": "6dde8146f45c62f042155afeaa926b46f0d0299224e24b8ecdbf1cc38998bd42"
+    },
+    "assets/audio/effects/blaze_ambient.wav": {
+      "size": 15084,
+      "sha256": "b594682bd1abb421c7b0f9523c70f50b31dc9f4e223ae934dc250f570751e81a"
+    },
+    "assets/audio/effects/blaze_attack.wav": {
+      "size": 8684,
+      "sha256": "2972b18c2ce4ce9c97f983e61f22cd1607cc4c7cd57555fb32d36915be3d80ea"
+    },
+    "assets/audio/effects/blaze_death.wav": {
+      "size": 18284,
+      "sha256": "49af8269f73d6ee1433b4c7782dc1df0e0318f0eeabce7d41ac824563cce17e1"
+    },
+    "assets/audio/effects/blaze_hurt.wav": {
+      "size": 5804,
+      "sha256": "8570f88f232a89b86542c42174600b4f4e23622bf7ca7c92a3a14cfeef810231"
+    },
+    "assets/audio/effects/cat_ambient.wav": {
+      "size": 15084,
+      "sha256": "ce15a2a55426c9c67d0caf954a11d9205d126a7c6ef323b02392f7423cd5540b"
+    },
+    "assets/audio/effects/cat_death.wav": {
+      "size": 18284,
+      "sha256": "87d6ebfb638fd5a3a18127958843b585cbd7e04eaaadb60b2a2756ba697a0f76"
+    },
+    "assets/audio/effects/cat_hurt.wav": {
+      "size": 5804,
+      "sha256": "7ead37cdb6ec703f9218bd07bcf060bae19c42e1dcfe803f529a8b83832b86c7"
+    },
+    "assets/audio/effects/chicken_ambient.wav": {
+      "size": 15084,
+      "sha256": "187aac0b02ca7f5c847e573ca4a22c83405485659e54314e352b22a4a4b64536"
+    },
+    "assets/audio/effects/chicken_death.wav": {
+      "size": 18284,
+      "sha256": "bf351d95babda58e90c275cb00d48030df69dfc2c017d958f77f86dbdf5c4d33"
+    },
+    "assets/audio/effects/chicken_hurt.wav": {
+      "size": 5804,
+      "sha256": "9c15017290ef17aef1159587b1ab8c56ff9a6f590bfd85fa73251d576bc1f804"
+    },
+    "assets/audio/effects/chorus_fruit_eat.wav": {
+      "size": 7084,
+      "sha256": "1eccc7aa4be54c9bfc33501aed316cf22d1eb9213d4c01f33916d808958351a7"
+    },
+    "assets/audio/effects/chorus_fruit_teleport.wav": {
+      "size": 16684,
+      "sha256": "666f65157faa9da7aa3e96d970848e15e617ca27dd57c68729b5bc59e48013e7"
+    },
+    "assets/audio/effects/cow_ambient.wav": {
+      "size": 15084,
+      "sha256": "2f81bed6da6e4d8a3b0572b9896da42e9e5dd3e3c267789850f0acf37c018f4c"
+    },
+    "assets/audio/effects/cow_death.wav": {
+      "size": 18284,
+      "sha256": "4bc735a9279b9bf3a594920e0d1f098326aa1c2fadb3dc4ee593b13b77194c97"
+    },
+    "assets/audio/effects/cow_hurt.wav": {
+      "size": 5804,
+      "sha256": "36d6fdc2e5764e72b9b2bffbb3ec98b7e0706fbd0de895cd236cb840c1c4b90c"
+    },
+    "assets/audio/effects/creeper_attack.wav": {
+      "size": 8684,
+      "sha256": "25e2e9ee9fa21c35d73de86a5de201a26ec356e1a516d3f510b4c521b512dfa0"
+    },
+    "assets/audio/effects/creeper_death.wav": {
+      "size": 18284,
+      "sha256": "63039248b09925d74ba8764f7c69bdd6f274b6bbbebbe0b5eeb066d867aea82c"
+    },
+    "assets/audio/effects/creeper_hurt.wav": {
+      "size": 5804,
+      "sha256": "938e6c195532d36209c7529807eda97fff53b953d2a576f45eab8fc95e68a4d4"
+    },
+    "assets/audio/effects/door_close.wav": {
+      "size": 5804,
+      "sha256": "657eb0073a1d161719d6644bd600f8afac885e25f7c8369c7a14d1d37986aba8"
+    },
+    "assets/audio/effects/door_open.wav": {
+      "size": 6124,
+      "sha256": "fd11d85cc8b1547546fd6e88d11a1905c888598f680de0889e346ce4f3dc0e11"
+    },
+    "assets/audio/effects/elytra_flying.wav": {
+      "size": 16044,
+      "sha256": "403a5fb0efaa361ad1d3ceb7bc126a85994f933543f21e09d523070a51dcde56"
+    },
+    "assets/audio/effects/end_crystal_explode.wav": {
+      "size": 22444,
+      "sha256": "3e3642cfcd3a0fd8d48bbe85ad3edc2f00215a42dfc00e64fd25102c750ac3cc"
+    },
+    "assets/audio/effects/end_gateway_spawn.wav": {
+      "size": 18604,
+      "sha256": "3ebaecf735b745bb064da7ffd31b8460c56c4e60a47e61949a3245a9a8453fe9"
+    },
+    "assets/audio/effects/end_portal_fill.wav": {
+      "size": 9004,
+      "sha256": "5f7d25b0f94187f496a540c374474057dc7c282320a2f8bbd7a133e0f53241a8"
+    },
+    "assets/audio/effects/end_portal_spawn.wav": {
+      "size": 18604,
+      "sha256": "5c96f109a87c85d8e25d814ac30d477d4b60907df84b1d2d2c895c7bec60aedc"
+    },
+    "assets/audio/effects/ender_dragon_ambient.wav": {
+      "size": 15084,
+      "sha256": "2457beca642c8d53ad70772db0d83d5d7efb6a8660aecdbaf5cdb75db6831b4b"
+    },
+    "assets/audio/effects/ender_dragon_death.wav": {
+      "size": 18284,
+      "sha256": "131bc754cd5e82577ac41a839bf02bef5cb13a29ccd621b410cf9d7c92ecf5bd"
+    },
+    "assets/audio/effects/ender_dragon_flap.wav": {
+      "size": 9004,
+      "sha256": "f329fe86599d6d5b999533ae94098c9e615dc451245b6578ed8108dc2dfe714e"
+    },
+    "assets/audio/effects/ender_dragon_growl.wav": {
+      "size": 17324,
+      "sha256": "65a85f774b14d36569feb60dc29d8be49839281c3e4f5fb7675da23454853571"
+    },
+    "assets/audio/effects/ender_dragon_hurt.wav": {
+      "size": 5804,
+      "sha256": "9f7292202de537d63f26142095dcff5e2a5f5c654c8dcc2b08b5012aba0e0811"
+    },
+    "assets/audio/effects/ender_dragon_shoot.wav": {
+      "size": 8044,
+      "sha256": "4248c877b713c802bfe80705264c0f5717e53d4bcd769c0f0b7dbc9613ff1698"
+    },
+    "assets/audio/effects/ender_pearl_throw.wav": {
+      "size": 6124,
+      "sha256": "c7a73970357e2471941eff05599d3f2a8cbf5726b6a6099318e1688ac4e25cf3"
+    },
+    "assets/audio/effects/enderman_ambient.wav": {
+      "size": 15084,
+      "sha256": "8c32379acffe8d0d7da72f1dba064f3f49d3c018241eaa5ccdb390cf82be4cf7"
+    },
+    "assets/audio/effects/enderman_attack.wav": {
+      "size": 8684,
+      "sha256": "3037b47b3e0b46cbc22b8788d0d49f696d7d50e872c63a4b9887d37178e80773"
+    },
+    "assets/audio/effects/enderman_death.wav": {
+      "size": 18284,
+      "sha256": "ad681f9d4b82a506f0a646d7f05e4a8d4cfbe75c7a33317ea616d3bbccb06669"
+    },
+    "assets/audio/effects/enderman_hurt.wav": {
+      "size": 5804,
+      "sha256": "80b5cafc4d0a41f838e5a810a507316f4188b2ed574b00204e131d7f57f4f045"
+    },
+    "assets/audio/effects/enderman_stare.wav": {
+      "size": 18924,
+      "sha256": "f0dd9785b0d895308150f16b944fde07318840e006a029ccc8c7fe42616f2ccf"
+    },
+    "assets/audio/effects/enderman_teleport.wav": {
+      "size": 16684,
+      "sha256": "12c753a1e244d445ea39d6cd823ea59a511f55a826109fd85d92ac18de6921cd"
+    },
+    "assets/audio/effects/hoglin_ambient.wav": {
+      "size": 15084,
+      "sha256": "42563e685cc8d50df99500b70f5fad28c28edf6295f22b548b01a009661fb0c5"
+    },
+    "assets/audio/effects/hoglin_attack.wav": {
+      "size": 8684,
+      "sha256": "521ff508e9b2fc95c56044830ab7466a0067b369e2cb76962b1114eef30cee81"
+    },
+    "assets/audio/effects/hoglin_death.wav": {
+      "size": 18284,
+      "sha256": "ac3b5e9bd5d735a495c4b892dca4617b071b4ee76dfb34f42fcf5918563e875c"
+    },
+    "assets/audio/effects/hoglin_hurt.wav": {
+      "size": 5804,
+      "sha256": "92693d7f2054e63ab6f69e164750cc532a3c923df3d93043651b19dd38e2f43c"
+    },
+    "assets/audio/effects/iron_golem_ambient.wav": {
+      "size": 15084,
+      "sha256": "7847bbd6273503838489d31e84c5d8e86401670e8af11bff3b281a8fbc310199"
+    },
+    "assets/audio/effects/iron_golem_attack.wav": {
+      "size": 8684,
+      "sha256": "b741bee1645b63720d50a2f4793285eace11b393e1d7caca314400d36d1bf9ea"
+    },
+    "assets/audio/effects/iron_golem_death.wav": {
+      "size": 18284,
+      "sha256": "756355ef8bd68bfe8864f2602d514d40ba024349d8e293665d8362e82afdebee"
+    },
+    "assets/audio/effects/iron_golem_hurt.wav": {
+      "size": 5804,
+      "sha256": "664d1e618fb041435e213bbe0fd48420139685dad2cde6895ffd2b82b42ed66a"
+    },
+    "assets/audio/effects/item_break.wav": {
+      "size": 7404,
+      "sha256": "b217075bfac408ccfbc1b87d4885ed4f2a3da1ea6bc91701339d31e66e94b70f"
+    },
+    "assets/audio/effects/lava_ambient.wav": {
+      "size": 15084,
+      "sha256": "25aa3714dac04086363845a571028317ef8b5df766c5031b26db0c7580923dba"
+    },
+    "assets/audio/effects/lava_pop.wav": {
+      "size": 3564,
+      "sha256": "42eafb650b6861dd1701ba11e8f711757f6dbfb2771477ef1739994c146bb714"
+    },
+    "assets/audio/effects/magma_cube_ambient.wav": {
+      "size": 15084,
+      "sha256": "f712afce965293115a2f40830601390b16d7df3d0e879ec63127bf338f33bb8d"
+    },
+    "assets/audio/effects/magma_cube_attack.wav": {
+      "size": 8684,
+      "sha256": "faaa5f4fbbd3de25050d50ca5c3311ec8cd48e89127375e4b4018437e2ce33e5"
+    },
+    "assets/audio/effects/magma_cube_death.wav": {
+      "size": 18284,
+      "sha256": "37e83b839f05d67b3f4754c0488b6f0eafbe79a285ed4eb2ba9c560cc358bc90"
+    },
+    "assets/audio/effects/magma_cube_hurt.wav": {
+      "size": 5804,
+      "sha256": "32e482a6358cfba172dcfa5266cf0b30e4f5faf683c2eb8710c3c3fe97c68f7f"
+    },
+    "assets/audio/effects/pig_ambient.wav": {
+      "size": 15084,
+      "sha256": "a01da4998c7af186ece79af5a74fa45759a7e0bbbfddc6ea8dae42f6c67eccb4"
+    },
+    "assets/audio/effects/pig_death.wav": {
+      "size": 18284,
+      "sha256": "016de8738c72b130174ddbbbc24bfd1daf0ab5d64c2c4c1687ac456efbea7872"
+    },
+    "assets/audio/effects/pig_hurt.wav": {
+      "size": 5804,
+      "sha256": "be4fb97fcd6a32d29f4b878cc462a024317d1d931950ba911c1fc68e198934a4"
+    },
+    "assets/audio/effects/piglin_ambient.wav": {
+      "size": 15084,
+      "sha256": "34007b7786bd5f2d81e20889cf8b7ff2604a87f36966bd1834b45ff1a08af902"
+    },
+    "assets/audio/effects/piglin_attack.wav": {
+      "size": 8684,
+      "sha256": "90f7ef0a0537cba94341aed3276c108f246bea9630ae90ccfe8cc1c001076e7a"
+    },
+    "assets/audio/effects/piglin_death.wav": {
+      "size": 18284,
+      "sha256": "85fc17383dfce28374d273f0e94486ed7d9694e4faa5fb9c7b08e9169326ef85"
+    },
+    "assets/audio/effects/piglin_hurt.wav": {
+      "size": 5804,
+      "sha256": "3b8d3a64bb52f1f089b371a82850f21aac7191a39e1a6f8d6fb27e9f22cd9ad3"
+    },
+    "assets/audio/effects/sheep_ambient.wav": {
+      "size": 15084,
+      "sha256": "7ddf5c351ef4d61eb844aaf623ed957e73902821537f6c64faa83c5e299e82fd"
+    },
+    "assets/audio/effects/sheep_death.wav": {
+      "size": 18284,
+      "sha256": "2724b6ab1614f3b46a0017b88df03c198a89b9eed08ee83cbbcd8f8ee1e46d1c"
+    },
+    "assets/audio/effects/sheep_hurt.wav": {
+      "size": 5804,
+      "sha256": "ae666b761ef334b22d7dbb55a7de9d6ada1696263a766bcef4ec4b33763a37ac"
+    },
+    "assets/audio/effects/shulker_ambient.wav": {
+      "size": 15084,
+      "sha256": "3653dbde7444901cba54b3ac6d55349bf6eb2a319d5f6393b6cdb3cf19e0ff34"
+    },
+    "assets/audio/effects/shulker_bullet_hit.wav": {
+      "size": 3884,
+      "sha256": "e683df48c2beb562c3045bd6bc5ea5b126d3b816a6b28b15134085c8767a0461"
+    },
+    "assets/audio/effects/shulker_bullet_hurt.wav": {
+      "size": 5804,
+      "sha256": "2965da9587ee6dee9a6139663ea9ba97f4c1ad0e1113167a95e25aaf96ca8079"
+    },
+    "assets/audio/effects/shulker_close.wav": {
+      "size": 5804,
+      "sha256": "369ab045980b2fa9e890565ef842dce59268fbb99906524578df8aa5b32315bc"
+    },
+    "assets/audio/effects/shulker_death.wav": {
+      "size": 18284,
+      "sha256": "66229e512b7ede54cba02f24ab66d71d203219318ac8c6bbfb828d8f095a419a"
+    },
+    "assets/audio/effects/shulker_hurt.wav": {
+      "size": 5804,
+      "sha256": "b4dec15a287ef7d5e32378b833c87289e0ddca39ec5964ade749052b2a3180a4"
+    },
+    "assets/audio/effects/shulker_hurt_closed.wav": {
+      "size": 4844,
+      "sha256": "3ac46c44d170d3316ce77e663eadee05c967d4d23b892c3525bb5707fe91e70d"
+    },
+    "assets/audio/effects/shulker_open.wav": {
+      "size": 6124,
+      "sha256": "6ab4c93b589d9ee33996a6340555d71af69f38be08f699eb65491687eca1d273"
+    },
+    "assets/audio/effects/shulker_shoot.wav": {
+      "size": 8044,
+      "sha256": "b25bd36b04cb10b1c1e65b05b19fdb88d45641ff25a6b2dcb481641687840485"
+    },
+    "assets/audio/effects/shulker_teleport.wav": {
+      "size": 16684,
+      "sha256": "26d1ca15f519abe91c4298cf99565e0fe3e5f445dd4679af0ae169a302058b3d"
+    },
+    "assets/audio/effects/silverfish_ambient.wav": {
+      "size": 15084,
+      "sha256": "76e0a783b7308f2486220096110deef5248a66b17ec9546e5003164a8dfcdb4f"
+    },
+    "assets/audio/effects/silverfish_death.wav": {
+      "size": 18284,
+      "sha256": "00110b8d510d0dba69d7adfd76abbfbf81750c6a57c19e5bcac41089bc118522"
+    },
+    "assets/audio/effects/silverfish_hurt.wav": {
+      "size": 5804,
+      "sha256": "e5db5f5d98586f5e1a692f28df18dd3a4e20be6cf70c168ed064c199768117b4"
+    },
+    "assets/audio/effects/silverfish_step.wav": {
+      "size": 2924,
+      "sha256": "ae2de833fd3df951876ec4a83f4cdca38123ed3c8c876dbd7687b2ae8dfa3862"
+    },
+    "assets/audio/effects/skeleton_ambient.wav": {
+      "size": 15084,
+      "sha256": "c1ebf2a5b85dea5cfd9daa509793f78ab2dcde4f8d55ec13244367f452653c69"
+    },
+    "assets/audio/effects/skeleton_attack.wav": {
+      "size": 8684,
+      "sha256": "2c8e7c585be8e3d0b16970ca2753173e513534cad7b0eafd9f0a45ffa8eab2d0"
+    },
+    "assets/audio/effects/skeleton_death.wav": {
+      "size": 18284,
+      "sha256": "1053fcd8bc8ea02ce002c7be212f5c00fe5fca9e30929e79c54aea574d40a571"
+    },
+    "assets/audio/effects/skeleton_hurt.wav": {
+      "size": 5804,
+      "sha256": "7329a965130b525f33b44990f7530b8540b1cab0c17218c802e6817cf99e35f9"
+    },
+    "assets/audio/effects/strider_ambient.wav": {
+      "size": 15084,
+      "sha256": "1aea4ccab32bb2baac64e9b1258f217620b3f33d4aadf6d125b75fd62928a964"
+    },
+    "assets/audio/effects/strider_death.wav": {
+      "size": 18284,
+      "sha256": "f07ed802b233f24bd420adb4e7b9876bd463699b4686b555055de66141666e1e"
+    },
+    "assets/audio/effects/strider_hurt.wav": {
+      "size": 5804,
+      "sha256": "d23c50c0fe9148d4bd1d991b46885a6b9af950b61738556690a8d0205800977e"
+    },
+    "assets/audio/effects/tnt_explode.wav": {
+      "size": 22444,
+      "sha256": "6b1e148140b5c1f66ee5df6c0855e78aa2de78f206e8a383417a6d0db5236d4d"
+    },
+    "assets/audio/effects/tnt_primed.wav": {
+      "size": 23084,
+      "sha256": "42079724895ea12706928ab82c2cc831387b145424c5c8fb50da98c20541c542"
+    },
+    "assets/audio/effects/toast_in.wav": {
+      "size": 8364,
+      "sha256": "f6b2ebd8888cc75e4fd9151d4091c555b3fa6c9392a8b11395c45c066fa86227"
+    },
+    "assets/audio/effects/toast_out.wav": {
+      "size": 7084,
+      "sha256": "9aab3c8dcae6b08368ca940f8c293ec7976023128357db689c13f2cf62dd5c76"
+    },
+    "assets/audio/effects/villager_ambient.wav": {
+      "size": 15084,
+      "sha256": "95aad10de4efbe1481e0dc854133daa211a160592e108a0ce4a8218554cbdcc0"
+    },
+    "assets/audio/effects/villager_death.wav": {
+      "size": 18284,
+      "sha256": "517d02610119a217db017a71c27b7f90a788ab9bdef6521de1089bb2151b732a"
+    },
+    "assets/audio/effects/villager_hurt.wav": {
+      "size": 5804,
+      "sha256": "b59936d2aa935fec2b34d4c203caf61f794ec2b2d9a4c0ef0a38a9c503a44b76"
+    },
+    "assets/audio/effects/villager_no.wav": {
+      "size": 6444,
+      "sha256": "69a9e91ee70dc7d89659ab18a70674c3191eac0732136574ff8f207611c73cef"
+    },
+    "assets/audio/effects/villager_trade.wav": {
+      "size": 9644,
+      "sha256": "831912036570af98841f23c8216bb96c3d25804e8cf98e66bbf84c1f8ad4e08e"
+    },
+    "assets/audio/effects/villager_yes.wav": {
+      "size": 6444,
+      "sha256": "8a1a61ee3743d5f88eba238fab8a0221f850e0ff2cdf861a3dfda4a906f74d3f"
+    },
+    "assets/audio/effects/wolf_ambient.wav": {
+      "size": 15084,
+      "sha256": "dc88ed343ede52ef9c838ea5b409f39ac4963a4b3e09418925b57d47694cc90d"
+    },
+    "assets/audio/effects/wolf_attack.wav": {
+      "size": 8684,
+      "sha256": "19ba342963c5a1143585ae73743a7fea9b667b47c5ae77d380d09473decae80c"
+    },
+    "assets/audio/effects/wolf_death.wav": {
+      "size": 18284,
+      "sha256": "ada7876aa604dc06273c1a7fde40e61c64708197cbc3fa3a32dae19e9cc5327d"
+    },
+    "assets/audio/effects/wolf_growl.wav": {
+      "size": 17324,
+      "sha256": "13ee2193bda3078ccbd337d949d2e7765e349332276609493a58555d1fad0e6a"
+    },
+    "assets/audio/effects/wolf_hurt.wav": {
+      "size": 5804,
+      "sha256": "4bcd9596f3f6c7369da9b9a1f8b6928516aede6e677bafaff37cde38bfaa4233"
+    },
+    "assets/audio/effects/zoglin_ambient.wav": {
+      "size": 15084,
+      "sha256": "c7c53627c3b03b6f775dd86aca6ca9f9f8ff0f62ddd33706d7546ae1eb38c212"
+    },
+    "assets/audio/effects/zoglin_attack.wav": {
+      "size": 8684,
+      "sha256": "fe7c85ee47492327f3e8b23e4d223cbe8807d7855baa86310d8210f0d5a6d467"
+    },
+    "assets/audio/effects/zoglin_death.wav": {
+      "size": 18284,
+      "sha256": "1c442d02197f7c993fb5365e2c9f719e088858947f7e9b80518391f6d7ae1b8a"
+    },
+    "assets/audio/effects/zoglin_hurt.wav": {
+      "size": 5804,
+      "sha256": "96ef6834cd14fc8e9f1c7cb04a501e9b29b51be3714257cdcdb6d75e1a246358"
+    },
+    "assets/audio/effects/zombie_ambient.wav": {
+      "size": 15084,
+      "sha256": "06a33478347c1e83aa4c3c5f46d98471032b7bf4f585546168e54efa97b1365d"
+    },
+    "assets/audio/effects/zombie_attack.wav": {
+      "size": 8684,
+      "sha256": "b0cb161fe11f570fbc03f912e951926a3bc982b0bbed246350cf5203b3258215"
+    },
+    "assets/audio/effects/zombie_death.wav": {
+      "size": 18284,
+      "sha256": "e17428945e97c565ca688c29996458efc5ff238a60d8341e0b98dd637fb42fd7"
+    },
+    "assets/audio/effects/zombie_hurt.wav": {
+      "size": 5804,
+      "sha256": "1f5798c58d3299b13cd423f46f12797a6536bf1f2a4dad4fbe5aaaf44922db20"
+    },
+    "assets/audio/effects/zombified_piglin_ambient.wav": {
+      "size": 15084,
+      "sha256": "1746c37b8a0e6d0f9172680db233a7fde6a9cc7e3f8c827f26317b89d193dadc"
+    },
+    "assets/audio/effects/zombified_piglin_attack.wav": {
+      "size": 8684,
+      "sha256": "b321604dc79ff0b994b20b74624e5717eec6e03e40c70c8a42a91a78a6fca6b7"
+    },
+    "assets/audio/effects/zombified_piglin_death.wav": {
+      "size": 18284,
+      "sha256": "12794d800108c1f9935b66e1f150f4ad8a2ed595f780b8bfbe707eafb253e209"
+    },
+    "assets/audio/effects/zombified_piglin_hurt.wav": {
+      "size": 5804,
+      "sha256": "ccf590119468c10acbe781f59e273a9f73a6188eead8fcb184db591bd23a4eb5"
+    },
+    "assets/audio/ember_ambient.wav": {
+      "size": 226604,
+      "sha256": "aa4332c5e6b526d52e599429b353233b199a12425eb1b3f5bbb2777d49bf8900"
+    },
+    "assets/audio/end_ambient.wav": {
+      "size": 377644,
+      "sha256": "5395cac27cadc3449ede6dbd1717406bc683462ec657a00fa1dec91bb8c8c8cd"
+    },
+    "assets/audio/mist_ambient.wav": {
+      "size": 323244,
+      "sha256": "f0f47ead1b3a42205c56ed2aecf40d68bb97f2ad18871d22d0b6c9bc98462f4f"
+    },
+    "assets/audio/nether_ambient.wav": {
+      "size": 294444,
+      "sha256": "f85458f5e537ba85b5f31b19a7892dfd8ceb22673bbb579a80f07de0238d5ce8"
+    },
+    "assets/audio/overworld_ambient.wav": {
+      "size": 330284,
+      "sha256": "36a43de5a3e0fe9e36520e6755f11a8f00e9a2b3b0b0919605b52a5d1a6dbbb4"
+    },
+    "assets/texts/credits.json": {
+      "size": 326,
+      "sha256": "9c55686dbb7f530f35c8c9fee216952e07cdcd7ca344921e690dc8deda2745cb"
+    },
+    "assets/texts/dragon_victory.json": {
+      "size": 66,
+      "sha256": "a81276beb83fb5a7ae352009d13ab2cc0207214f3d96fd2a4856519f42b0f21c"
+    },
+    "assets/texts/end.txt": {
+      "size": 272,
+      "sha256": "607b4789176cd3a0d5e6b3a7698585400962b0b14de78695c4b0fea97c4714af"
+    },
+    "assets/texts/manifest.json": {
+      "size": 154,
+      "sha256": "8be1a8e5cb4fa5e78bd4bd8de9ad597a1f8c8abbb0eeec7c9ef9850445edf016"
+    },
+    "assets/texts/postcredits.txt": {
+      "size": 41,
+      "sha256": "5aaee6fcd1c7520f2822fb07924a5f99884b8fac39e4831fc79e1455cefb79f2"
+    },
+    "assets/textures/armor/chainmail_layer_1.png": {
+      "size": 795,
+      "sha256": "ad4e9c0fe2c9fb961db9dd3c7843dca0d6316a86ec4bc4b3a57f4de7906d996c"
+    },
+    "assets/textures/armor/chainmail_layer_2.png": {
+      "size": 888,
+      "sha256": "0a6cd8ee983fd31a7bfbfcca50f3621660de1db17415b906690f9c5ccc0916f9"
+    },
+    "assets/textures/armor/diamond_layer_1.png": {
+      "size": 477,
+      "sha256": "557759299b3533c782c99cfafbac7e13403a1da401e7e66384eb9b70b84bfdbe"
+    },
+    "assets/textures/armor/diamond_layer_2.png": {
+      "size": 546,
+      "sha256": "239dc6c354dfe11380e31a5e3221a161bc49aa7935cda4f075f83cb398fa4c62"
+    },
+    "assets/textures/armor/gold_layer_1.png": {
+      "size": 483,
+      "sha256": "dc8ee471e197b687b9b42b7d5ad10b2f9ede3e926a437f3afbb206f69ff1b41c"
+    },
+    "assets/textures/armor/gold_layer_2.png": {
+      "size": 546,
+      "sha256": "1b2bc0f06169c9185b72c2a814a8ebe1534776e407d9cc46a32d948aeb69089a"
+    },
+    "assets/textures/armor/iron_layer_1.png": {
+      "size": 487,
+      "sha256": "5f5172da0cf1b0552ebee111c8c586dba58059409d245996ed65e3bb97d8e627"
+    },
+    "assets/textures/armor/iron_layer_2.png": {
+      "size": 555,
+      "sha256": "9800fbff590f4856b71c81a62433f8750d11ba6a2a3b5e6b15da4d77d59d5ed2"
+    },
+    "assets/textures/armor/leather_layer_1.png": {
+      "size": 479,
+      "sha256": "67d24c654606fc46ecca083dc14a0048ba2e3f22bd68663a4e8c2fe3a7569dc5"
+    },
+    "assets/textures/armor/leather_layer_1_overlay.png": {
+      "size": 120,
+      "sha256": "5bf89fcbe911a27ab8770f4ed4a49ba04790feb8071498f79f6e70aea3984d51"
+    },
+    "assets/textures/armor/leather_layer_2.png": {
+      "size": 541,
+      "sha256": "98709c320d9d615d4787aa45cf56b928a2ebf8ac5d99acd88ed991c21a819a69"
+    },
+    "assets/textures/armor/leather_layer_2_overlay.png": {
+      "size": 120,
+      "sha256": "5bf89fcbe911a27ab8770f4ed4a49ba04790feb8071498f79f6e70aea3984d51"
+    },
+    "assets/textures/block_atlas.png": {
+      "size": 32566,
+      "sha256": "391c320eb4edc80d7317879a3e40731584483f628131482808286e2fcf89de13"
+    },
+    "assets/textures/block_manifest.json": {
+      "size": 8040,
+      "sha256": "ece4671c8ea0d79b4066b36aee46a33369f592ac2489ff92418d4d6e35b141ab"
+    },
+    "assets/textures/blocks/bed_down.png": {
+      "size": 185,
+      "sha256": "2cb06dbcaafd3b4ea414b404ae640e715455f8ef9f2ebfd2213ad66d852d7660"
+    },
+    "assets/textures/blocks/bed_head_north.png": {
+      "size": 187,
+      "sha256": "d5cf637adc547296b0ef1aa836ae9e0b803da8872ef61e1db096214ab98a6e97"
+    },
+    "assets/textures/blocks/brewing_stand.png": {
+      "size": 247,
+      "sha256": "39e5c7bf7bcc1786f66d860de14e252fb2247f4f90f10e138c52ce67ccef794b"
+    },
+    "assets/textures/blocks/brewing_stand_base.png": {
+      "size": 226,
+      "sha256": "64f1e44ee48a186eb2312265dfe36a4c2671314a4ab7e02095812af26ea75b02"
+    },
+    "assets/textures/blocks/cactus_bottom.png": {
+      "size": 231,
+      "sha256": "1ecc3aea34cff2e5c78527e6b0a022a9984347c5cd2d0afe59b5dd6ba447dee9"
+    },
+    "assets/textures/blocks/cactus_top.png": {
+      "size": 231,
+      "sha256": "1ecc3aea34cff2e5c78527e6b0a022a9984347c5cd2d0afe59b5dd6ba447dee9"
+    },
+    "assets/textures/blocks/cracked_stone_bricks.png": {
+      "size": 258,
+      "sha256": "42bb40eb4c9737e39687ee752138e62210c66cd989f7284c834133a1b0735d38"
+    },
+    "assets/textures/blocks/dark_oak_log_top.png": {
+      "size": 247,
+      "sha256": "c79a481878b8741b32435a72599f4e4eecee6b4ab504d9e9b3ce1d84b7308c92"
+    },
+    "assets/textures/blocks/furnace_side.png": {
+      "size": 232,
+      "sha256": "c2a2f969dbcec8ee5dadd4ef1a1ef8e9346ce706d875e00c1af0bc0a7bf5edc9"
+    },
+    "assets/textures/blocks/furnace_top.png": {
+      "size": 223,
+      "sha256": "2cdbdaf5870eddc2854a98bf2d62486da578c96e28a08759cb0d44744db17ca0"
+    },
+    "assets/textures/blocks/grindstone_pivot.png": {
+      "size": 180,
+      "sha256": "b71fd5ff33b307bd986b44e59486ef1b8e4fb63dec250b14be77792bd968512d"
+    },
+    "assets/textures/blocks/grindstone_round.png": {
+      "size": 254,
+      "sha256": "37fa4b7ef7348080535e2e9b47ea645dfbfd0917d0a95d50d69a176fb39a5c1f"
+    },
+    "assets/textures/blocks/grindstone_side.png": {
+      "size": 262,
+      "sha256": "367cd317b642d323e8b189e95603824cdc89e9280d59f1564734d84fdfeb4a41"
+    },
+    "assets/textures/blocks/hay_block_top.png": {
+      "size": 256,
+      "sha256": "e0ef10a2ec05a2502d9263dd94d44f50212dbef9f3a0e8d8f1fc0056e82f3ffd"
+    },
+    "assets/textures/blocks/iron_bars.png": {
+      "size": 191,
+      "sha256": "79cab1242272c0fc29c85ae9493fc296e1ea5d3df8aaea38a00be6b3b2adb1ef"
+    },
+    "assets/textures/blocks/ladder.png": {
+      "size": 134,
+      "sha256": "97be3ccbb2a4b9f8a8c8e7cc486eb8d044f09b57e56c501d71e63137080ccb33"
+    },
+    "assets/textures/blocks/lantern.png": {
+      "size": 245,
+      "sha256": "aecb4d9d13ef3416765a377d76a67ecd7e7c4cfd3a08f715e7a64a5cab6ae41d"
+    },
+    "assets/textures/blocks/lantern_animated.png": {
+      "size": 406,
+      "sha256": "4ed50288f3ada6652a9fb16299ee3d9c927d3eeeb557921935a38ae7544a9872"
+    },
+    "assets/textures/blocks/lectern_base.png": {
+      "size": 261,
+      "sha256": "f4836970fad3c7053fb14bdde070cecd567f8ab543d71b89f3f86d42916c9dad"
+    },
+    "assets/textures/blocks/lectern_front.png": {
+      "size": 244,
+      "sha256": "3277cd974877bd9c06a24aa3717bf4b4a40df2a05af3da2f38285bffa08f2969"
+    },
+    "assets/textures/blocks/lectern_sides.png": {
+      "size": 253,
+      "sha256": "8ab0639d4d620e06101e45c09455806f1dad8a37fde8b2d2a8e4982577dbcfaf"
+    },
+    "assets/textures/blocks/lectern_top.png": {
+      "size": 252,
+      "sha256": "b8b22b354c6e6d4507c13e09adaf04fc800717c704acc930b842a8b378543f95"
+    },
+    "assets/textures/blocks/mossy_stone_bricks.png": {
+      "size": 434,
+      "sha256": "c51e62fa5aedb796a77abb25b80a5715725830168ea32f6ca9a5ba7891dcb85c"
+    },
+    "assets/textures/blocks/oak_door_bottom.png": {
+      "size": 220,
+      "sha256": "5b4ec03d8feedb2738a220efcaa9f3694649f68524cc06082a1192bd39fd333e"
+    },
+    "assets/textures/blocks/oak_door_top.png": {
+      "size": 275,
+      "sha256": "572b65fc8598447292329074084a516bc8272ceba978972a8d05eb7601575a0f"
+    },
+    "assets/textures/blocks/pumpkin_top.png": {
+      "size": 177,
+      "sha256": "768cbd0e8c7910dd806c04d56163a1f77d27f4ec13ba609248a557bb7070f6c4"
+    },
+    "assets/textures/blocks/red_bed_foot_east.png": {
+      "size": 156,
+      "sha256": "2c272604f030ae4450005e21c4fc1a996230883e56f6df2d96d9b4b745d332a5"
+    },
+    "assets/textures/blocks/red_bed_foot_south.png": {
+      "size": 156,
+      "sha256": "2c272604f030ae4450005e21c4fc1a996230883e56f6df2d96d9b4b745d332a5"
+    },
+    "assets/textures/blocks/red_bed_foot_up.png": {
+      "size": 155,
+      "sha256": "dcc568007d126acdc908de305925e84e993391b933e733a0dc55b76d4d968418"
+    },
+    "assets/textures/blocks/red_bed_foot_west.png": {
+      "size": 156,
+      "sha256": "2c272604f030ae4450005e21c4fc1a996230883e56f6df2d96d9b4b745d332a5"
+    },
+    "assets/textures/blocks/red_bed_head_east.png": {
+      "size": 156,
+      "sha256": "2c272604f030ae4450005e21c4fc1a996230883e56f6df2d96d9b4b745d332a5"
+    },
+    "assets/textures/blocks/red_bed_head_up.png": {
+      "size": 212,
+      "sha256": "f3e1d75892e7e4d84a6ff7ac295f9d1dda4b4f45d4d5fac9d4ca1e3d5f428df4"
+    },
+    "assets/textures/blocks/red_bed_head_west.png": {
+      "size": 156,
+      "sha256": "2c272604f030ae4450005e21c4fc1a996230883e56f6df2d96d9b4b745d332a5"
+    },
+    "assets/textures/blocks/smooth_stone.png": {
+      "size": 319,
+      "sha256": "0265afbff1be92fee00688186a6a5cba5f3f36711b855fbd595c48846292e5d6"
+    },
+    "assets/textures/blocks/spruce_log_top.png": {
+      "size": 247,
+      "sha256": "edc6b4344b5b253737777fd9e8ac6172c697f9ea6e7ec84befcf23349c19a687"
+    },
+    "assets/textures/blocks/tnt_bottom.png": {
+      "size": 177,
+      "sha256": "e1c090901dc7d1c0b2f289d51553820a332601f2f0be18a276ddad9e6d712cef"
+    },
+    "assets/textures/blocks/tnt_side.png": {
+      "size": 209,
+      "sha256": "ca4ac3ef1529ad06f45e427ef8f56804154b9b8009605d1a230cc04557c632dc"
+    },
+    "assets/textures/blocks/tnt_top.png": {
+      "size": 221,
+      "sha256": "fb45a8a5d2cad6132ed42de1709101eaf609efd61e9b63fe096a43cdff042e35"
+    },
+    "assets/textures/blocks/torch.png": {
+      "size": 112,
+      "sha256": "8f2aa1a92af110d6e8a73d6bbf8eae4c8bbb08459cdc5ed54982140bc6add292"
+    },
+    "assets/textures/blocks/white_bed_foot_east.png": {
+      "size": 156,
+      "sha256": "af7637ae7f937b7af53ff0112f0278f5170b70edf6dda45b7ae441dec2fb5b6c"
+    },
+    "assets/textures/blocks/white_bed_foot_south.png": {
+      "size": 156,
+      "sha256": "af7637ae7f937b7af53ff0112f0278f5170b70edf6dda45b7ae441dec2fb5b6c"
+    },
+    "assets/textures/blocks/white_bed_foot_up.png": {
+      "size": 155,
+      "sha256": "467ec1286c7a19662b3cb17345f9937c4736b999c61963101d0ea1831fe7a425"
+    },
+    "assets/textures/blocks/white_bed_foot_west.png": {
+      "size": 156,
+      "sha256": "af7637ae7f937b7af53ff0112f0278f5170b70edf6dda45b7ae441dec2fb5b6c"
+    },
+    "assets/textures/blocks/white_bed_head_east.png": {
+      "size": 156,
+      "sha256": "af7637ae7f937b7af53ff0112f0278f5170b70edf6dda45b7ae441dec2fb5b6c"
+    },
+    "assets/textures/blocks/white_bed_head_up.png": {
+      "size": 208,
+      "sha256": "10330f7cfb71dc4b54ee7bd07bb9e8af8d9bff14a55af82257b0710960823f44"
+    },
+    "assets/textures/blocks/white_bed_head_west.png": {
+      "size": 156,
+      "sha256": "af7637ae7f937b7af53ff0112f0278f5170b70edf6dda45b7ae441dec2fb5b6c"
+    },
+    "assets/textures/blocks/yellow_bed_foot_east.png": {
+      "size": 160,
+      "sha256": "92a7f3a90c90412879f7c0c7876cd5ae78f3b04b233ba8ec5ea47e0c0984cc63"
+    },
+    "assets/textures/blocks/yellow_bed_foot_south.png": {
+      "size": 160,
+      "sha256": "92a7f3a90c90412879f7c0c7876cd5ae78f3b04b233ba8ec5ea47e0c0984cc63"
+    },
+    "assets/textures/blocks/yellow_bed_foot_up.png": {
+      "size": 162,
+      "sha256": "44a75c3ddbdaea91153148fbf344703e0cd1f80cc36c70100e2138b3e7e23687"
+    },
+    "assets/textures/blocks/yellow_bed_foot_west.png": {
+      "size": 160,
+      "sha256": "92a7f3a90c90412879f7c0c7876cd5ae78f3b04b233ba8ec5ea47e0c0984cc63"
+    },
+    "assets/textures/blocks/yellow_bed_head_east.png": {
+      "size": 160,
+      "sha256": "92a7f3a90c90412879f7c0c7876cd5ae78f3b04b233ba8ec5ea47e0c0984cc63"
+    },
+    "assets/textures/blocks/yellow_bed_head_up.png": {
+      "size": 219,
+      "sha256": "3e65775a3eef6bde2ea2aaaca46fecd17c38ec86df165f1e19aa968aca81b442"
+    },
+    "assets/textures/blocks/yellow_bed_head_west.png": {
+      "size": 160,
+      "sha256": "92a7f3a90c90412879f7c0c7876cd5ae78f3b04b233ba8ec5ea47e0c0984cc63"
+    },
+    "assets/textures/breaking/destroy_stage_0.png": {
+      "size": 88,
+      "sha256": "10301965dbf12d6b0fa42b1f65ce2a87e0c5a92eaacdc7c77c02c7c671352fee"
+    },
+    "assets/textures/breaking/destroy_stage_1.png": {
+      "size": 100,
+      "sha256": "94522ae468896ff8435b332ddffbfa5408e015eb4bed34a8e8a7cd1ac4fc8698"
+    },
+    "assets/textures/breaking/destroy_stage_2.png": {
+      "size": 115,
+      "sha256": "dfc766c8e759a13905ba0de9ff322ac3791ea609444acf21a3d2c9e6edb9f4a5"
+    },
+    "assets/textures/breaking/destroy_stage_3.png": {
+      "size": 117,
+      "sha256": "9be34f03e3cd5452bd0a3ef9809a63f4d3728dc5c5c507c252077008d86ba868"
+    },
+    "assets/textures/breaking/destroy_stage_4.png": {
+      "size": 137,
+      "sha256": "2bc27e9559bd807d8dcb87d6ce784bf4b690147bbdf3dc18dce635cc7d39ca16"
+    },
+    "assets/textures/breaking/destroy_stage_5.png": {
+      "size": 141,
+      "sha256": "fb733ca111859c028fa060eabaf8aa379cc4b8afbe13248d01f37fbc441e3f11"
+    },
+    "assets/textures/breaking/destroy_stage_6.png": {
+      "size": 166,
+      "sha256": "f64adb4e3911e32c2ca152268616d7184e543af80ba171ca71d52e5202a7f5fe"
+    },
+    "assets/textures/breaking/destroy_stage_7.png": {
+      "size": 164,
+      "sha256": "ff336816249a46038e16aee57338c053b300889bfc05c0553c752e6da444d86b"
+    },
+    "assets/textures/breaking/destroy_stage_8.png": {
+      "size": 184,
+      "sha256": "ba0aba349ffc14c8a95448667f8a069e3c458b5b31e64ca2988a8ecf2b61325f"
+    },
+    "assets/textures/breaking/destroy_stage_9.png": {
+      "size": 198,
+      "sha256": "a8659c73c1248b429186906b4df904a7a82cf4504e182673f5a5e70074833f5a"
+    },
+    "assets/textures/effects/fire_0/frame_00.png": {
+      "size": 237,
+      "sha256": "cca8f04e3eccfaa4732359e696ece7854348de32b1ca57a8046f8254f5f67d6f"
+    },
+    "assets/textures/effects/fire_0/frame_01.png": {
+      "size": 234,
+      "sha256": "d99effc303e50516e025e7193524aa66d8de141601b9e3bedd35df7aed1cd893"
+    },
+    "assets/textures/effects/fire_0/frame_02.png": {
+      "size": 226,
+      "sha256": "eb5e291d74d21278288f3ee0122afedc7445da30c87e449f4b502f9f099c5a13"
+    },
+    "assets/textures/effects/fire_0/frame_03.png": {
+      "size": 226,
+      "sha256": "eb5e291d74d21278288f3ee0122afedc7445da30c87e449f4b502f9f099c5a13"
+    },
+    "assets/textures/effects/fire_0/frame_04.png": {
+      "size": 249,
+      "sha256": "caadc46f05672fea140dfce491c0f8c44bf055842f2ab214c77e66a18c037623"
+    },
+    "assets/textures/effects/fire_0/frame_05.png": {
+      "size": 225,
+      "sha256": "25bddcb82d4016071a90793c1d7a2263935f3f1621ac1b1f088dd1047423f964"
+    },
+    "assets/textures/effects/fire_0/frame_06.png": {
+      "size": 228,
+      "sha256": "014dad9432ec18fd4937c0c3147dd0790cba8ae05b2d1b0560e85bed5634fce2"
+    },
+    "assets/textures/effects/fire_0/frame_07.png": {
+      "size": 237,
+      "sha256": "87aef08bab343d1c34fb85ca0a870760f270c18ae71dfb30ed08c719d5546233"
+    },
+    "assets/textures/effects/fire_0/frame_08.png": {
+      "size": 228,
+      "sha256": "857a44dad7ed74486cdb5b022c28a69a2dd56cf6cdf3fcd1415f6dc5683a84f1"
+    },
+    "assets/textures/effects/fire_0/frame_09.png": {
+      "size": 238,
+      "sha256": "c52834db3c0be2b73a4fd99afdf5a69e46a40b1b5a3a3c890651bb2dfe6c795b"
+    },
+    "assets/textures/effects/fire_0/frame_10.png": {
+      "size": 234,
+      "sha256": "38514a7a9eebb6410f2a90e767ed5b270f17750da1a910a9a3c064af9c15b8bb"
+    },
+    "assets/textures/effects/fire_0/frame_11.png": {
+      "size": 232,
+      "sha256": "c9162fce5eeaa39737b236537a89511e563a1831630321feb302b91ca08371d5"
+    },
+    "assets/textures/effects/fire_0/frame_12.png": {
+      "size": 226,
+      "sha256": "d04fe845a0be8906ec9625ea163781327d6dca5b70d67f27c8d7dd40b2355180"
+    },
+    "assets/textures/effects/fire_0/frame_13.png": {
+      "size": 213,
+      "sha256": "6eae93aa3e50d832e7efd96f4c98c801008a4b1219f5c0b78ea7611c4c972850"
+    },
+    "assets/textures/effects/fire_0/frame_14.png": {
+      "size": 209,
+      "sha256": "ea2575e999afa67e52c89db93ebac7a135a77dc3188cc4381cf674ed57abc9dd"
+    },
+    "assets/textures/effects/fire_0/frame_15.png": {
+      "size": 220,
+      "sha256": "4ff0b1f1ca3a8d712f51b9f3466607bd13776208a98f86bdf1d6125c46e9d838"
+    },
+    "assets/textures/effects/fire_0/frame_16.png": {
+      "size": 210,
+      "sha256": "af85fa478a0a1e285ca5fc5ba26c8762d0ddf1c5f9a8ac61f3f03862aed12a99"
+    },
+    "assets/textures/effects/fire_0/frame_17.png": {
+      "size": 225,
+      "sha256": "63d8b2d784ea0418334cc14d87857440587dbf80f05e3b9b4c9b654ceea00ff7"
+    },
+    "assets/textures/effects/fire_0/frame_18.png": {
+      "size": 199,
+      "sha256": "0210d4aa3100ac308a773bc8db2e100c901fad0a15d775e428d288b7b881ce99"
+    },
+    "assets/textures/effects/fire_0/frame_19.png": {
+      "size": 199,
+      "sha256": "0210d4aa3100ac308a773bc8db2e100c901fad0a15d775e428d288b7b881ce99"
+    },
+    "assets/textures/effects/fire_0/frame_20.png": {
+      "size": 197,
+      "sha256": "83fda4774210bf0b08f8a24251cd7db404de50efc8f80cfff8b3ce7bba61a22a"
+    },
+    "assets/textures/effects/fire_0/frame_21.png": {
+      "size": 204,
+      "sha256": "f92361558f973f455a956156d574de21764768fc3ed11a6ad45476c736eedb9e"
+    },
+    "assets/textures/effects/fire_0/frame_22.png": {
+      "size": 214,
+      "sha256": "ab9c1e81a545bbbbb60e1d95a201aa96beadaeadb9fc8a2b9ea8e9f6053ce295"
+    },
+    "assets/textures/effects/fire_0/frame_23.png": {
+      "size": 215,
+      "sha256": "dcc38f1050bfe4ca073fb9538c8b79edc7a09cf0d4cdde4a2a769c7754a4dba6"
+    },
+    "assets/textures/effects/fire_0/frame_24.png": {
+      "size": 208,
+      "sha256": "917a013797abdaf96a1d7fbb23d68cbae2e493da5399db1976a85c0bf0dab4a6"
+    },
+    "assets/textures/effects/fire_0/frame_25.png": {
+      "size": 225,
+      "sha256": "6a442d60eb17342e6533ed11f2b36365003c0ad05572db9eee3bc3a35612744b"
+    },
+    "assets/textures/effects/fire_0/frame_26.png": {
+      "size": 223,
+      "sha256": "6bf2deb81929938bcde76611b4092bc19c7ebf96cf1b9786814e129052976f82"
+    },
+    "assets/textures/effects/fire_0/frame_27.png": {
+      "size": 241,
+      "sha256": "53b5b0adbee61dfa28d34c4216d2f59cc46995bda9b5fc099365bca9f11d2917"
+    },
+    "assets/textures/effects/fire_0/frame_28.png": {
+      "size": 231,
+      "sha256": "615736cea3fae74f1d8fae5c80bfd08b82709e6917765bec88c96e59e05bb321"
+    },
+    "assets/textures/effects/fire_0/frame_29.png": {
+      "size": 229,
+      "sha256": "442c620f8a82ff1da0436e5cae0a29c31d092796a57d4f376414c12c42904785"
+    },
+    "assets/textures/effects/fire_0/frame_30.png": {
+      "size": 226,
+      "sha256": "d3bca4fcb8d9948abed7cee33d0ba8c7e744553f089d295892b846e0dc30e405"
+    },
+    "assets/textures/effects/fire_0/frame_31.png": {
+      "size": 225,
+      "sha256": "dd1aa2d4a9b56e1887364b4b2daf82689b33578d6e352b0799f2e0391e6839b0"
+    },
+    "assets/textures/effects/fire_1/frame_00.png": {
+      "size": 227,
+      "sha256": "ba3db56c795bf07e18bfb9d9a2c01e1223c3461a0a5a15e9e38f4125ca1b252c"
+    },
+    "assets/textures/effects/fire_1/frame_01.png": {
+      "size": 242,
+      "sha256": "e634d76f90a366c45b7fee418e83743c5490544526c61185bc83fda442b82b4f"
+    },
+    "assets/textures/effects/fire_1/frame_02.png": {
+      "size": 241,
+      "sha256": "c82ef8126058669b117a8a0a2cff8731f7d8d73333f0b584d187d6ba6edd9056"
+    },
+    "assets/textures/effects/fire_1/frame_03.png": {
+      "size": 223,
+      "sha256": "1bec9e9798c6cbb5b409f6fef9865fdcea1074a1b5b509110c9c8bb1050603a5"
+    },
+    "assets/textures/effects/fire_1/frame_04.png": {
+      "size": 230,
+      "sha256": "117042d6b835fcb2a1dc3cf51da6c42fb8f44ca805ee0d811ef4156c1eeba713"
+    },
+    "assets/textures/effects/fire_1/frame_05.png": {
+      "size": 227,
+      "sha256": "58d8babdc2a46b405d7f750a6d47ad96d422ab5b2f7fe5b274f3654d0c9dac90"
+    },
+    "assets/textures/effects/fire_1/frame_06.png": {
+      "size": 232,
+      "sha256": "f922c52d8c31f44b03a3589721c8e3135dccd1074381d9e8cd1f82116e689904"
+    },
+    "assets/textures/effects/fire_1/frame_07.png": {
+      "size": 225,
+      "sha256": "5d54dc551b1d1e683fda5a696ba7d33ddca4b7a83c5a8fb3002d98f9846ccad2"
+    },
+    "assets/textures/effects/fire_1/frame_08.png": {
+      "size": 213,
+      "sha256": "d0db3e9ce5056b7fcc2936bfe8614cdf6eec5885830babf327d61e7de41bafc6"
+    },
+    "assets/textures/effects/fire_1/frame_09.png": {
+      "size": 210,
+      "sha256": "d21d4ab81aa48fe0efad1e2cd33ea17d36caadd6f282b048bae3710ff2179330"
+    },
+    "assets/textures/effects/fire_1/frame_10.png": {
+      "size": 220,
+      "sha256": "0769e6e4bfa0e859b0e5c0de3fce21f6d53cee93c71c5b712f8237dca539f4b6"
+    },
+    "assets/textures/effects/fire_1/frame_11.png": {
+      "size": 220,
+      "sha256": "b437ca7073373d6c79a068e2a98637d34126e1de1a4f161e57c40ca007edbdbe"
+    },
+    "assets/textures/effects/fire_1/frame_12.png": {
+      "size": 225,
+      "sha256": "63d8b2d784ea0418334cc14d87857440587dbf80f05e3b9b4c9b654ceea00ff7"
+    },
+    "assets/textures/effects/fire_1/frame_13.png": {
+      "size": 199,
+      "sha256": "0210d4aa3100ac308a773bc8db2e100c901fad0a15d775e428d288b7b881ce99"
+    },
+    "assets/textures/effects/fire_1/frame_14.png": {
+      "size": 199,
+      "sha256": "0210d4aa3100ac308a773bc8db2e100c901fad0a15d775e428d288b7b881ce99"
+    },
+    "assets/textures/effects/fire_1/frame_15.png": {
+      "size": 197,
+      "sha256": "83fda4774210bf0b08f8a24251cd7db404de50efc8f80cfff8b3ce7bba61a22a"
+    },
+    "assets/textures/effects/fire_1/frame_16.png": {
+      "size": 204,
+      "sha256": "f92361558f973f455a956156d574de21764768fc3ed11a6ad45476c736eedb9e"
+    },
+    "assets/textures/effects/fire_1/frame_17.png": {
+      "size": 209,
+      "sha256": "b9484f71ea4e45f1fe74d838249de2dc9a52c51f7c29be1c33b7e771d719e734"
+    },
+    "assets/textures/effects/fire_1/frame_18.png": {
+      "size": 213,
+      "sha256": "c29242ca145582446eaa013f6f9efbe6ee5f4ffb94b132549938ac5758eefe8c"
+    },
+    "assets/textures/effects/fire_1/frame_19.png": {
+      "size": 204,
+      "sha256": "97594ab99eea0d8f36fca329791891c9db1bc2e3568c97a5b3e0b40ff72ab040"
+    },
+    "assets/textures/effects/fire_1/frame_20.png": {
+      "size": 224,
+      "sha256": "4aa5838aeb157bc01f202985580596d9c52af1cc42c2fa69afd70d55c441a05c"
+    },
+    "assets/textures/effects/fire_1/frame_21.png": {
+      "size": 220,
+      "sha256": "2414d8d03ea3c9cc2dda123043772c617e5cc51994cccc4a67c6ff8727f80dce"
+    },
+    "assets/textures/effects/fire_1/frame_22.png": {
+      "size": 236,
+      "sha256": "120e22c60bc3cd890c0a0e38dbffe5fa2011bd25b72623882be5c7eca8b65c53"
+    },
+    "assets/textures/effects/fire_1/frame_23.png": {
+      "size": 230,
+      "sha256": "7324a2fdfd5183bc1c18538a7aacbaeeb48a3d28e6e6cdaef776ef9c7870b715"
+    },
+    "assets/textures/effects/fire_1/frame_24.png": {
+      "size": 226,
+      "sha256": "5b0d8c6668dd0f2194fe64b2a42a943099294c1f35051eec38085b008f7d8685"
+    },
+    "assets/textures/effects/fire_1/frame_25.png": {
+      "size": 237,
+      "sha256": "a6995a3980c50dd2dd50f65f147558f872f7a346f51e9ab132144f6a0b79f91f"
+    },
+    "assets/textures/effects/fire_1/frame_26.png": {
+      "size": 231,
+      "sha256": "21d8ba372827db4c74a033b15ba8bf3450135cf6c437fc66c27fdce426dc0a31"
+    },
+    "assets/textures/effects/fire_1/frame_27.png": {
+      "size": 229,
+      "sha256": "29efa30a5a02344df66a0058b8a7bbbec9f8347842fc1ffc785d13b7bf8e16e5"
+    },
+    "assets/textures/effects/fire_1/frame_28.png": {
+      "size": 235,
+      "sha256": "3043a40d43d52c42cd56a781bf7af077f7b84c71491569df38fdca8f931b2410"
+    },
+    "assets/textures/effects/fire_1/frame_29.png": {
+      "size": 229,
+      "sha256": "1949bfeed482032070a33bf06e6ffe957bab8b9562c02076a1a1af579db3e5d8"
+    },
+    "assets/textures/effects/fire_1/frame_30.png": {
+      "size": 223,
+      "sha256": "48f2db3c90fdd588b92db11c390cf93eb8ecec3fe844bdf6e0827827461c1150"
+    },
+    "assets/textures/effects/fire_1/frame_31.png": {
+      "size": 239,
+      "sha256": "3d10bf89143f0777ab3ba4bfcf4146dc8eb4dfdb2d11c5bef1af29d5ad165351"
+    },
+    "assets/textures/effects/soul_fire_0/frame_00.png": {
+      "size": 240,
+      "sha256": "0c6397e11e9e1b0c253044563b3700d244d47265d0c2f9d753be10b8e475281f"
+    },
+    "assets/textures/effects/soul_fire_0/frame_01.png": {
+      "size": 243,
+      "sha256": "4cccce90d44d57174298c163e59791fb7e66b2c37250cfd14a90c42b6dfb7f3a"
+    },
+    "assets/textures/effects/soul_fire_0/frame_02.png": {
+      "size": 232,
+      "sha256": "e0e491a2f680082dae681a2e46b3ab7b2638334b2af74c2a1b774fb9c41a9154"
+    },
+    "assets/textures/effects/soul_fire_0/frame_03.png": {
+      "size": 232,
+      "sha256": "e0e491a2f680082dae681a2e46b3ab7b2638334b2af74c2a1b774fb9c41a9154"
+    },
+    "assets/textures/effects/soul_fire_0/frame_04.png": {
+      "size": 256,
+      "sha256": "1ce0d78d7d84e0223ab6dac2c0e03af8acd4ec640468b8a30fb6c81f60a8309d"
+    },
+    "assets/textures/effects/soul_fire_0/frame_05.png": {
+      "size": 227,
+      "sha256": "e298dc06435d74d063239e08cf832f9c079be1f43111979fd777094b5336c63f"
+    },
+    "assets/textures/effects/soul_fire_0/frame_06.png": {
+      "size": 243,
+      "sha256": "8e91d38e7832f7166aab53fd15cec88dd328ed88d6239ed6af605dfff3b6f06d"
+    },
+    "assets/textures/effects/soul_fire_0/frame_07.png": {
+      "size": 238,
+      "sha256": "f1c569520b70ebdd06f342516fee799f7e73678942d06edc9404752d5e9369cf"
+    },
+    "assets/textures/effects/soul_fire_0/frame_08.png": {
+      "size": 229,
+      "sha256": "658e53abb5af47fdc055fb5c9a655f4c02c1ff54c7094f7792e3863c8a619c7d"
+    },
+    "assets/textures/effects/soul_fire_0/frame_09.png": {
+      "size": 234,
+      "sha256": "6884abdae314d6710821ff5696855a7d90bc984eb5da0634641c1828cbcdf6f6"
+    },
+    "assets/textures/effects/soul_fire_0/frame_10.png": {
+      "size": 230,
+      "sha256": "455e1dcf10e92d1757c442d59f85a12557a60afb4873c0751b7a20e4a174a920"
+    },
+    "assets/textures/effects/soul_fire_0/frame_11.png": {
+      "size": 229,
+      "sha256": "c3f12d1db223338e827d654357bca9073db9d84c016450b478e444f29dc101f4"
+    },
+    "assets/textures/effects/soul_fire_0/frame_12.png": {
+      "size": 228,
+      "sha256": "a4219a35a8e2b418cc41f4eb5567bdd8195f18030a50f2d76a46f489b2ddd2d5"
+    },
+    "assets/textures/effects/soul_fire_0/frame_13.png": {
+      "size": 220,
+      "sha256": "391a73220d710dce03997fe22985564e16a65c7bc981e464773bb6dfb6515c4a"
+    },
+    "assets/textures/effects/soul_fire_0/frame_14.png": {
+      "size": 223,
+      "sha256": "8f2dbab1bef15eacb1aece769b6f61a2dcc9e186490e8f52ae633d263de30707"
+    },
+    "assets/textures/effects/soul_fire_0/frame_15.png": {
+      "size": 222,
+      "sha256": "8ce32f300546ba0e98558060e78105f11c4013379bf50d49d8958821c4fb31a2"
+    },
+    "assets/textures/effects/soul_fire_0/frame_16.png": {
+      "size": 210,
+      "sha256": "6f4018bf4894785b7620303b0595e1f00b5c48bc48fcff1fe674d9ab859d001c"
+    },
+    "assets/textures/effects/soul_fire_0/frame_17.png": {
+      "size": 222,
+      "sha256": "1d4723786d9a8a2ed75ead8ec18a2b2ca1395ef8bd4f70a9720d7848f219012f"
+    },
+    "assets/textures/effects/soul_fire_0/frame_18.png": {
+      "size": 197,
+      "sha256": "1592bc4ba1687710ee21c51805bcfc002eb0d6e0ab88eca2cff9bf11b17c86fb"
+    },
+    "assets/textures/effects/soul_fire_0/frame_19.png": {
+      "size": 197,
+      "sha256": "1592bc4ba1687710ee21c51805bcfc002eb0d6e0ab88eca2cff9bf11b17c86fb"
+    },
+    "assets/textures/effects/soul_fire_0/frame_20.png": {
+      "size": 196,
+      "sha256": "1e2a4b7ca501670f7fa68118e9448a4198838115b939f9e61714b8e014340164"
+    },
+    "assets/textures/effects/soul_fire_0/frame_21.png": {
+      "size": 201,
+      "sha256": "497d1b30d243ba19693947dd4403314b07ae9f539d8b2d7981f5658970b40b30"
+    },
+    "assets/textures/effects/soul_fire_0/frame_22.png": {
+      "size": 214,
+      "sha256": "8f4789fb57e2733329f81d74e13eb5a32bb4b2c66162fae30d1cc70b27843811"
+    },
+    "assets/textures/effects/soul_fire_0/frame_23.png": {
+      "size": 215,
+      "sha256": "d0f5352ecd4435ea2ab5307f4945b30bb873d3a8199fd9f6e3f1d4dc44817de1"
+    },
+    "assets/textures/effects/soul_fire_0/frame_24.png": {
+      "size": 214,
+      "sha256": "8bb9598ec752bbd509fb9dd2b10a905ec7c4ebf56fd3f1f73514d85268a1e78b"
+    },
+    "assets/textures/effects/soul_fire_0/frame_25.png": {
+      "size": 224,
+      "sha256": "49afd286c68a5fcb8e52e1440fe39f589ab42480f1057d07913280d884b575f4"
+    },
+    "assets/textures/effects/soul_fire_0/frame_26.png": {
+      "size": 223,
+      "sha256": "9dd9a78367902b1d1b868f7e725ae185d1cc8e75de2458f8c6211d2d0d3a08bd"
+    },
+    "assets/textures/effects/soul_fire_0/frame_27.png": {
+      "size": 235,
+      "sha256": "3d2ffcb06e00b7fdf808abd4763af7b9f9905fe09c66a188c592a7caa57c062f"
+    },
+    "assets/textures/effects/soul_fire_0/frame_28.png": {
+      "size": 240,
+      "sha256": "6f8fc576fbbbe6be51c094d04a51aa5c38ccf7aa1460d2f26087dcb017ce26c3"
+    },
+    "assets/textures/effects/soul_fire_0/frame_29.png": {
+      "size": 234,
+      "sha256": "2abe9709143f4c808e18064d8462dd8443d7c4a068f68db4624705ebada0934e"
+    },
+    "assets/textures/effects/soul_fire_0/frame_30.png": {
+      "size": 226,
+      "sha256": "7d2b10403905c8df3728033e9a62ce57ad32760462caac86921da38e807ae941"
+    },
+    "assets/textures/effects/soul_fire_0/frame_31.png": {
+      "size": 237,
+      "sha256": "663b77426c4b854408cfe448070ef622132db121318184122005088ef0071f2b"
+    },
+    "assets/textures/effects/soul_fire_1/frame_00.png": {
+      "size": 229,
+      "sha256": "3f43f2c87e74654646bafc73b66e03e2c5d745d8f0b29ce25a2b95bea9325a0e"
+    },
+    "assets/textures/effects/soul_fire_1/frame_01.png": {
+      "size": 254,
+      "sha256": "4f6e3ee3d98d7807c5f565e32528904526e90515fbfd187512c09feb023638b6"
+    },
+    "assets/textures/effects/soul_fire_1/frame_02.png": {
+      "size": 243,
+      "sha256": "e03083b0c76c9d7cbb46054971b6854f2446f0a9c3de0c48ab278a89df743194"
+    },
+    "assets/textures/effects/soul_fire_1/frame_03.png": {
+      "size": 223,
+      "sha256": "9dd5a9ce2ea37928b461a1a143559eb22dea53331e23b89e0c28ac4c4bcb263e"
+    },
+    "assets/textures/effects/soul_fire_1/frame_04.png": {
+      "size": 226,
+      "sha256": "4f677927e3d8cb141076037950025e5c3eaaf9ebb42dde18e62514c7fe00e4da"
+    },
+    "assets/textures/effects/soul_fire_1/frame_05.png": {
+      "size": 226,
+      "sha256": "ef643166ea68543fe8236d72af8217fbbc39b8d6cdae031e872cf797f3686197"
+    },
+    "assets/textures/effects/soul_fire_1/frame_06.png": {
+      "size": 228,
+      "sha256": "e2ae48451ddca63623602332e16bfe7d773047fa9f3bb1e589e9ff1784cfd002"
+    },
+    "assets/textures/effects/soul_fire_1/frame_07.png": {
+      "size": 227,
+      "sha256": "c19d48784119917fa39ed66cd3ce4e02e4bda7197dc48c11cce5aba0b6d2277b"
+    },
+    "assets/textures/effects/soul_fire_1/frame_08.png": {
+      "size": 220,
+      "sha256": "2fde22de079e099403e15b94a880041c48d0c7fca519e0bd0013ab03d1175e48"
+    },
+    "assets/textures/effects/soul_fire_1/frame_09.png": {
+      "size": 214,
+      "sha256": "6f4969da184a310e7a31610a085d49ab55f220674c4e397a7c671b08c94b5180"
+    },
+    "assets/textures/effects/soul_fire_1/frame_10.png": {
+      "size": 222,
+      "sha256": "e41e5954877a87fac013559a50b5c8fa37a4acc9c124b5072021105c76ff01d2"
+    },
+    "assets/textures/effects/soul_fire_1/frame_11.png": {
+      "size": 219,
+      "sha256": "3454f322e485da5493668a2af0b1fc69b2003803b139b4c4b7a196bf5d2eb7b9"
+    },
+    "assets/textures/effects/soul_fire_1/frame_12.png": {
+      "size": 222,
+      "sha256": "1d4723786d9a8a2ed75ead8ec18a2b2ca1395ef8bd4f70a9720d7848f219012f"
+    },
+    "assets/textures/effects/soul_fire_1/frame_13.png": {
+      "size": 197,
+      "sha256": "1592bc4ba1687710ee21c51805bcfc002eb0d6e0ab88eca2cff9bf11b17c86fb"
+    },
+    "assets/textures/effects/soul_fire_1/frame_14.png": {
+      "size": 197,
+      "sha256": "1592bc4ba1687710ee21c51805bcfc002eb0d6e0ab88eca2cff9bf11b17c86fb"
+    },
+    "assets/textures/effects/soul_fire_1/frame_15.png": {
+      "size": 196,
+      "sha256": "1e2a4b7ca501670f7fa68118e9448a4198838115b939f9e61714b8e014340164"
+    },
+    "assets/textures/effects/soul_fire_1/frame_16.png": {
+      "size": 201,
+      "sha256": "497d1b30d243ba19693947dd4403314b07ae9f539d8b2d7981f5658970b40b30"
+    },
+    "assets/textures/effects/soul_fire_1/frame_17.png": {
+      "size": 210,
+      "sha256": "5e588173426031fca84325098fd91651f711a5d18f445518a83370c5fb3679ea"
+    },
+    "assets/textures/effects/soul_fire_1/frame_18.png": {
+      "size": 216,
+      "sha256": "d78828142dcaa90307ee85a57c680b51c0d080e0f7d46f393cdd3beadb1ce631"
+    },
+    "assets/textures/effects/soul_fire_1/frame_19.png": {
+      "size": 213,
+      "sha256": "fa457e8bc78294b20414f13d2e4849d19ab093894579a2c1cb918a0fb3f97903"
+    },
+    "assets/textures/effects/soul_fire_1/frame_20.png": {
+      "size": 224,
+      "sha256": "00ed1cf0036b101f2c0ee41080cf2b9f1deacf03c7455c6fb327e56e39a6836a"
+    },
+    "assets/textures/effects/soul_fire_1/frame_21.png": {
+      "size": 220,
+      "sha256": "f84e47241ffb77e8316c66e40c4e860c8c1411a1a4bfcca2438f11d14bed8d44"
+    },
+    "assets/textures/effects/soul_fire_1/frame_22.png": {
+      "size": 232,
+      "sha256": "1ae226ff85f2c72845e7efd9c00045f66d8321202c8a02f81efb04d75e6056f1"
+    },
+    "assets/textures/effects/soul_fire_1/frame_23.png": {
+      "size": 240,
+      "sha256": "10b40c1b0ebaa5b9c721c79423bc102bff99cb55d5179bb553d4ac3dc5a65601"
+    },
+    "assets/textures/effects/soul_fire_1/frame_24.png": {
+      "size": 233,
+      "sha256": "f3d6459d3828f65715bd73ce36c57185fa39132599a2022ed8ac8542d5889934"
+    },
+    "assets/textures/effects/soul_fire_1/frame_25.png": {
+      "size": 240,
+      "sha256": "7c3c4c74a1317d6a4bfe81dc07ced2357725c5a0b43d092f87c574ff67f7790a"
+    },
+    "assets/textures/effects/soul_fire_1/frame_26.png": {
+      "size": 235,
+      "sha256": "c21a4b11bf3b260a909d4c162b7f076a61e7b05e5e0a0fb2529a8b766620b013"
+    },
+    "assets/textures/effects/soul_fire_1/frame_27.png": {
+      "size": 232,
+      "sha256": "97894fb09833493216734845f6f27b2502e882d431c1db0b650b3a178a663930"
+    },
+    "assets/textures/effects/soul_fire_1/frame_28.png": {
+      "size": 237,
+      "sha256": "a659b01d953d5d6fffa97bfb37f3f331b1f77d0f47363e44bc379b42de7b9de9"
+    },
+    "assets/textures/effects/soul_fire_1/frame_29.png": {
+      "size": 237,
+      "sha256": "aa20550423dd043cca8f92cea0b719b111b746e78643575d8014eb083ca8430f"
+    },
+    "assets/textures/effects/soul_fire_1/frame_30.png": {
+      "size": 232,
+      "sha256": "7dd0ec9ef4502bc76c82643b13416141dc144e074bbc9660baf4b02a2fb3e673"
+    },
+    "assets/textures/effects/soul_fire_1/frame_31.png": {
+      "size": 243,
+      "sha256": "a86004876682e4a37cc1f3986a8d4da597ccd4c6191d8844529468e685855be1"
+    },
+    "assets/textures/entity/boat/oak.png": {
+      "size": 711,
+      "sha256": "3eb99f8249d7cc6816fc91fd2362f8885be51aaf3c5ea8c2fda85f1c1cce737c"
+    },
+    "assets/textures/environment/end_sky.png": {
+      "size": 6696,
+      "sha256": "5ed889fd9a0699858f163cf04e9ec3ba01e95767559cad71e7aacaf2a03fda41"
+    },
+    "assets/textures/gui/advancement_toast.png": {
+      "size": 241,
+      "sha256": "4653e4376d03b5c33f0ba6cbfa4b9cad7f42784a2f71bb719caa60511c0124af"
+    },
+    "assets/textures/gui/armor_slot_boots.png": {
+      "size": 144,
+      "sha256": "21b23c38a718e1710d80b5e4c5f7fe765a8f612b73bdfcb7ca6e2157ffcdb0fc"
+    },
+    "assets/textures/gui/armor_slot_chestplate.png": {
+      "size": 169,
+      "sha256": "fdc4a8780e11ccad6caf2eccfb30209d9aec32ceb0e4baaf3b20ff6da331d217"
+    },
+    "assets/textures/gui/armor_slot_helmet.png": {
+      "size": 155,
+      "sha256": "9d49be34f2f036dc52d18d66dfdbc6ef65944a05acc83379038af7dfdd4cf4b9"
+    },
+    "assets/textures/gui/armor_slot_leggings.png": {
+      "size": 137,
+      "sha256": "9dbe06bf823799757b3d1b2fb69e3701357bf1d42801f1b2be3f26622a01de64"
+    },
+    "assets/textures/gui/chest.png": {
+      "size": 778,
+      "sha256": "09e9e9c5cf88522aba2f5c541da60a1debd47468bbbb9f95b418cf14145a6133"
+    },
+    "assets/textures/gui/crafting_table.png": {
+      "size": 1066,
+      "sha256": "79d347d7623d975e479cbebeb86b4315a02a2665c41040f148963d20f5f7d156"
+    },
+    "assets/textures/gui/credits_vignette.png": {
+      "size": 1275,
+      "sha256": "c2fe20cc7b68cbcb1e04a5eaee6bddf495750e039b775f5221bdd880bf95fafe"
+    },
+    "assets/textures/gui/dragon_victory_icon.png": {
+      "size": 556,
+      "sha256": "528d5a0326945fb05cc712e749e63af770c182bfba5f2675d1b2789ecd6d58cd"
+    },
+    "assets/textures/gui/furnace.png": {
+      "size": 1021,
+      "sha256": "dae06715cda34b51ce8fc48479e889a148e8a2e714ee50d7384ae9f192110df6"
+    },
+    "assets/textures/gui/furnace_burn_progress.png": {
+      "size": 137,
+      "sha256": "100b3dbe49999c1f58ce364b5038bf98f7820255a58d35d2166d6cbc57a8d56c"
+    },
+    "assets/textures/gui/furnace_lit_progress.png": {
+      "size": 205,
+      "sha256": "47ea47f63257367045ed406963e17a96279dd518f91db4da78f16eef74dcaeab"
+    },
+    "assets/textures/gui/inventory.png": {
+      "size": 1182,
+      "sha256": "8edba6c6cade83224b53572c0549a38f50593dfdbd2e6fced6f5d2550056fde0"
+    },
+    "assets/textures/gui/merchant_offer.png": {
+      "size": 180,
+      "sha256": "29498d8f91941fc41d76b9c5aeee1902ca426e9ad67f5b61649d2e1f3094a495"
+    },
+    "assets/textures/gui/merchant_offer_disabled.png": {
+      "size": 180,
+      "sha256": "cd9886d57e32d8265cf7c857a636429666e193099aa0ada78225dbc946a6bcf3"
+    },
+    "assets/textures/gui/merchant_offer_highlighted.png": {
+      "size": 182,
+      "sha256": "6e6bcb4fa88447536f8920db4d447e8552db548a3ab830192088769dd4472dd3"
+    },
+    "assets/textures/gui/merchant_out_of_stock.png": {
+      "size": 198,
+      "sha256": "63afde8b72a2f7410511eed2130f76126cfd4cc8759b71b9f12136dab89ae65c"
+    },
+    "assets/textures/gui/merchant_scrollbar.png": {
+      "size": 149,
+      "sha256": "bf2387e5d0dbd9a4560c7e93f27fe069c057a1c341f234d2d19b137b6c5c3254"
+    },
+    "assets/textures/gui/merchant_scrollbar_disabled.png": {
+      "size": 151,
+      "sha256": "40d148ce8966bb3e85813de610b9c77d62d82fd33363d5531cd78d11be7697e1"
+    },
+    "assets/textures/gui/merchant_trade_arrow.png": {
+      "size": 99,
+      "sha256": "f167bb433eef12016b8a07d683e1a10f076fb98224c5c2b040e89725eb1df23a"
+    },
+    "assets/textures/gui/shulker_box.png": {
+      "size": 980,
+      "sha256": "61b7431df6074b696e2ac758074849a8d2afecd1b19d73824a2506f1b8035494"
+    },
+    "assets/textures/gui/slot.png": {
+      "size": 140,
+      "sha256": "5d9f4615de8df690fcc22000b5089aeb61f8b3447fd787357f25ba3a4a070ec4"
+    },
+    "assets/textures/gui/slot_highlight_back.png": {
+      "size": 143,
+      "sha256": "109474f6d970263850b9801f134a992dabf754d9aa3ae82f536582c1da7a3813"
+    },
+    "assets/textures/gui/slot_highlight_front.png": {
+      "size": 143,
+      "sha256": "24ca13a6981510c8245f8e8556cad1e8600c06d61694d949e3661510a06822ef"
+    },
+    "assets/textures/gui/villager.png": {
+      "size": 1578,
+      "sha256": "b034b757bdfc011ce9619a01868732d6f515352954d47a8560eeff12712d4d87"
+    },
+    "assets/textures/items/apple.png": {
+      "size": 219,
+      "sha256": "7d88cceefe9905a4e4dea8123e3b504f1b36d61ed651be470cb84a62f7fae844"
+    },
+    "assets/textures/items/arrow.png": {
+      "size": 206,
+      "sha256": "1afa7ab14813445821b746736170a4d980b52dbfbd7c93716a17048e37de83fa"
+    },
+    "assets/textures/items/baked_potato.png": {
+      "size": 196,
+      "sha256": "486445202c61b974254a61e3891f3d6991893924b5d9554b446fae1fe90c12e6"
+    },
+    "assets/textures/items/beef.png": {
+      "size": 201,
+      "sha256": "4e21b4debd68d9639b1674b0612413f36654dfb8bbc328c3a3d0b9cf78656c38"
+    },
+    "assets/textures/items/blaze_powder.png": {
+      "size": 184,
+      "sha256": "6d0cdfa0d8deecbd2bfae6e102f9fe4c94c37b909f24c6c6a46dbe8ce262f78b"
+    },
+    "assets/textures/items/blaze_rod.png": {
+      "size": 167,
+      "sha256": "402a25e1ca76364d930aa850881b658a067814a46887ea59cc68551e802068d7"
+    },
+    "assets/textures/items/blaze_spawn_egg.png": {
+      "size": 188,
+      "sha256": "63b3aced64b6263c8d592fc8271c53ac70cab3b34dacb63cc4cf7dcc8b30b221"
+    },
+    "assets/textures/items/boat.png": {
+      "size": 238,
+      "sha256": "f8248fe7a7df7162b96166882664c41316d54f7df8f5038359d7ffa44287a776"
+    },
+    "assets/textures/items/bone.png": {
+      "size": 152,
+      "sha256": "ed9be961a341e54568eb46c1cceaca516e15b8cb45e9dd95f42bf89e6ceafbfc"
+    },
+    "assets/textures/items/book.png": {
+      "size": 236,
+      "sha256": "c91c3eefd5243afee899758158f3b34b9092d57ec548dc3d100bc614aaa414d6"
+    },
+    "assets/textures/items/bow.png": {
+      "size": 234,
+      "sha256": "25ec5aa96f0c531d34d36f81eee0c921be97cb86a80a4e4a2990a9b59122dc41"
+    },
+    "assets/textures/items/bow_pulling_0.png": {
+      "size": 229,
+      "sha256": "83d347793cd2c00ed999946f47761085c5f5e989ab53265da85c97b0c3dc62ab"
+    },
+    "assets/textures/items/bow_pulling_1.png": {
+      "size": 223,
+      "sha256": "fe47e4baf28cd98de7e73f143655d94b6c412b15e4f125f8ed1ffd8385c07c69"
+    },
+    "assets/textures/items/bow_pulling_2.png": {
+      "size": 224,
+      "sha256": "a7f7d432b0c1eb887af5d6e535ed0e61c2c488d7cfc88c5f43807a5ef32efa8e"
+    },
+    "assets/textures/items/bread.png": {
+      "size": 195,
+      "sha256": "24173c1d3cee1447c291b29215550938139b8ecb868c0fece9eb1d7cba5b1ad9"
+    },
+    "assets/textures/items/brick.png": {
+      "size": 177,
+      "sha256": "cf12c387cb9cab2f25c45709b66838597bff85b2f2b50da9e9986ab15e79215f"
+    },
+    "assets/textures/items/bucket.png": {
+      "size": 208,
+      "sha256": "651d725df098dd2c26fa6fa7674b65eb5c020fc56a6f43acc95221ab09dc3670"
+    },
+    "assets/textures/items/carrot.png": {
+      "size": 226,
+      "sha256": "44d016665fa6a635f727c9c2a46cc90aa78cbe1fadf8f2b78eb46a69dcb1bef3"
+    },
+    "assets/textures/items/chainmail_boots.png": {
+      "size": 219,
+      "sha256": "cbfabe8c00154af103977123f62468c35c3e45b291852bb7a8b604a1681a68b7"
+    },
+    "assets/textures/items/chainmail_chestplate.png": {
+      "size": 248,
+      "sha256": "974e46bf0460fe100859f8eb89715239693ba5859d3d302e71a4db63c921f435"
+    },
+    "assets/textures/items/chainmail_helmet.png": {
+      "size": 209,
+      "sha256": "61c42133bcdae293c507c0d3d60540de0af5791d43a3ec1653b052d5a4f300e5"
+    },
+    "assets/textures/items/chainmail_leggings.png": {
+      "size": 223,
+      "sha256": "23d35567849a58e6f40adab2563f321cb20e8997fc68407e30c6c7b80feaa7f2"
+    },
+    "assets/textures/items/charcoal.png": {
+      "size": 211,
+      "sha256": "ba5ed5276193b67bc869499271767b3412213d32a58b613ed7138beaab87af28"
+    },
+    "assets/textures/items/chicken.png": {
+      "size": 198,
+      "sha256": "e37d447d67b6a12db240188297ee1121cd2eb07f795245876d4abc77425b2766"
+    },
+    "assets/textures/items/chorus_fruit.png": {
+      "size": 194,
+      "sha256": "0a4c51a993320f0b65d460be1be030a3c71df334d65198d642687accc8753522"
+    },
+    "assets/textures/items/coal.png": {
+      "size": 217,
+      "sha256": "2c5c51671affaa3e1293769838c4794ec795e2c5e7acf76b70b5e832332ac383"
+    },
+    "assets/textures/items/cooked_beef.png": {
+      "size": 221,
+      "sha256": "48c9376bc2bc7530b85326c4c47ce3194b0d9b7fdffe02c8af334dea75280251"
+    },
+    "assets/textures/items/cooked_chicken.png": {
+      "size": 228,
+      "sha256": "16d526f876f43fc5ef8159034faec097384b922b3268f1787addc3395ecedf13"
+    },
+    "assets/textures/items/cooked_mutton.png": {
+      "size": 218,
+      "sha256": "904eff585d29fbfd27a48ee39724cb7513d8110be0fa9b7cb1c12f621681c813"
+    },
+    "assets/textures/items/cooked_porkchop.png": {
+      "size": 241,
+      "sha256": "88cc12af6072fd4401ea9f99416ecdcfdf8b3b274ea3b4e46bf78a37c02e1fd6"
+    },
+    "assets/textures/items/crossbow.png": {
+      "size": 231,
+      "sha256": "b847f35e76fbb06ea4767969b24e1fb823f8a53a6168fd7d27a02935b107f95e"
+    },
+    "assets/textures/items/diamond.png": {
+      "size": 225,
+      "sha256": "9f064eb08c912f2ef8cc42a27f4d860dbeae89d2f63c256ffe08938a574167e3"
+    },
+    "assets/textures/items/diamond_axe.png": {
+      "size": 254,
+      "sha256": "645151d6cf280bd44bda0f3f011ed797c9a854d3cd879dbdc6cef76f4b87a6cb"
+    },
+    "assets/textures/items/diamond_boots.png": {
+      "size": 196,
+      "sha256": "0cf28819f79ee3000631ca6ef9b7bb95fba3eb7407c0962b8f5bae1733b2ee2d"
+    },
+    "assets/textures/items/diamond_chestplate.png": {
+      "size": 218,
+      "sha256": "1e55d650f3a7807d314902f8f2605986466833ad23693d9203bec278afeb8596"
+    },
+    "assets/textures/items/diamond_helmet.png": {
+      "size": 205,
+      "sha256": "eff4338babfc82bb74bc12c099703e1b970820b377419fb97c65c6078800427d"
+    },
+    "assets/textures/items/diamond_hoe.png": {
+      "size": 233,
+      "sha256": "f4f92ae010f20d9f40d493c0cf6749e89d539951b7cbbe503133e0b971cfba08"
+    },
+    "assets/textures/items/diamond_leggings.png": {
+      "size": 205,
+      "sha256": "9c483119b9363a51e580b69fe91e3a4579391de5e1c1d111b21417a536817efb"
+    },
+    "assets/textures/items/diamond_pickaxe.png": {
+      "size": 232,
+      "sha256": "38e9c4e9146ec03a80749c7a87382d27c056526c7c81bbe35a8094e206082c41"
+    },
+    "assets/textures/items/diamond_shovel.png": {
+      "size": 236,
+      "sha256": "e5f4802905c34179aae4b6d06c04a54ee84ddc0ce140b2844637b028aa779912"
+    },
+    "assets/textures/items/diamond_sword.png": {
+      "size": 249,
+      "sha256": "8e16aaeae2bf6f6c70afb095c5652ee9586685218b36fa135f3ee9f1afc36f4b"
+    },
+    "assets/textures/items/egg.png": {
+      "size": 188,
+      "sha256": "3427a2011d594120fe573c17d2cbb1b7e043098e4a099af5661c181883a6dc89"
+    },
+    "assets/textures/items/elytra.png": {
+      "size": 206,
+      "sha256": "aa23f72577e633ce35c62029dc9e56d1342badd05378298ab04b57eea260f46e"
+    },
+    "assets/textures/items/emerald.png": {
+      "size": 211,
+      "sha256": "fac2819551d04b1c94096ee40086de00fbdcdedaf17e3f28578f6531c755c383"
+    },
+    "assets/textures/items/end_crystal.png": {
+      "size": 225,
+      "sha256": "03b73448cdd9c1a8ca82a996d9fa645fb4fe0f8e663fd48b9715f9cea85786cf"
+    },
+    "assets/textures/items/ender_eye.png": {
+      "size": 200,
+      "sha256": "23b1afb79a7194ab0fa75f4b9a755131ce283a1573f70fab5add3babaa6bc8b3"
+    },
+    "assets/textures/items/ender_pearl.png": {
+      "size": 184,
+      "sha256": "5ef29b0f92268172549720ec2f2aec05759b48f523568edd31bd321aa61dd63a"
+    },
+    "assets/textures/items/feather.png": {
+      "size": 193,
+      "sha256": "c11bf6bbe85971f289f3b7c45b2d9377398cc7fec4fe4f332041ad67d887ae66"
+    },
+    "assets/textures/items/flint.png": {
+      "size": 211,
+      "sha256": "b7433c0b8998ca95dc9b19a2e4d43fbd40e8f2d7f0ba6a61efdb828c9da0add4"
+    },
+    "assets/textures/items/flint_and_steel.png": {
+      "size": 190,
+      "sha256": "7d413805df98867002bf25ca5b72e403337cbc4a17dfb0540a05bf5dbae5b0b3"
+    },
+    "assets/textures/items/gold_ingot.png": {
+      "size": 179,
+      "sha256": "1d173983c76ca7561c136b76d5bbb05132894dea69d14ab1a260569f7d41d34a"
+    },
+    "assets/textures/items/gold_nugget.png": {
+      "size": 176,
+      "sha256": "04d238aeb5ee7ad2e28b8e7210e36271d17674f72cb227a2ba2483026b5a15ff"
+    },
+    "assets/textures/items/golden_axe.png": {
+      "size": 254,
+      "sha256": "3d278d256c34b88205a4ed07c3cd30a25d964215171bc767b4085223955b309d"
+    },
+    "assets/textures/items/golden_boots.png": {
+      "size": 199,
+      "sha256": "cae058beca8ca7e3075b72deb0c636300198b2830e1771135458bc2ec902d758"
+    },
+    "assets/textures/items/golden_chestplate.png": {
+      "size": 221,
+      "sha256": "e1550fef42507ef02b7e3349f4d2a0843cc13e763ab35f0e176312bc0b351d4f"
+    },
+    "assets/textures/items/golden_helmet.png": {
+      "size": 205,
+      "sha256": "a243d93b791f8f044966e49ffb1ff14baadcffa591bdc82fb79a636ef933d171"
+    },
+    "assets/textures/items/golden_leggings.png": {
+      "size": 204,
+      "sha256": "bf3035294d115ede8d5441679b46758908c53b6540b8569e56112369757ae9d2"
+    },
+    "assets/textures/items/golden_sword.png": {
+      "size": 244,
+      "sha256": "81700dcd260ed5b56f42ff2384816f77e5e8d1504e3b7272ddf4cda6126b94a7"
+    },
+    "assets/textures/items/green_dye.png": {
+      "size": 187,
+      "sha256": "e9d130727992d1e7f94a7b23305fc9cf3153ff4d5e16f2b92bc533cc1e4042d0"
+    },
+    "assets/textures/items/gunpowder.png": {
+      "size": 186,
+      "sha256": "69b90dc4c9c4ee934558964b55d6bc5a7d9a4ad759bc20976cd1a255ef8f3bd8"
+    },
+    "assets/textures/items/iron_axe.png": {
+      "size": 253,
+      "sha256": "8eb6f66ee91e781e580b04e4178167e6f4b895c0f3c7878448ed782f8ac7d941"
+    },
+    "assets/textures/items/iron_boots.png": {
+      "size": 196,
+      "sha256": "27f7880a280b0bb089dc231a51969b95be8ffe0a015b313ce77a83e6e6dcfee6"
+    },
+    "assets/textures/items/iron_chestplate.png": {
+      "size": 223,
+      "sha256": "c08271d6fefee27481e1f6aedc04466c7421f58d01341ebe3c5db3fa1de4e955"
+    },
+    "assets/textures/items/iron_helmet.png": {
+      "size": 202,
+      "sha256": "231d823e171a252043f38cd481d84ae9a085ec723b779e75fd1ca9ef3a3bb1b6"
+    },
+    "assets/textures/items/iron_hoe.png": {
+      "size": 233,
+      "sha256": "b0bbf1e9f0f3182698534199a0d3e87199d448b9cce4481baf6c2e24b74a2e95"
+    },
+    "assets/textures/items/iron_ingot.png": {
+      "size": 183,
+      "sha256": "951ee63f28a682d655aa40100e86e199903ccfef84fbc951d6092dd7036ea938"
+    },
+    "assets/textures/items/iron_leggings.png": {
+      "size": 204,
+      "sha256": "817df39781dc2c2192ffe6a89750e37af87d80f8ac742593fa4b8760a7a6dd34"
+    },
+    "assets/textures/items/iron_nugget.png": {
+      "size": 180,
+      "sha256": "5fdd42b27bdbaf162348389d9f3db2ebf4d9e1a54115d9bcb330b127abe3c593"
+    },
+    "assets/textures/items/iron_pickaxe.png": {
+      "size": 228,
+      "sha256": "00bc945ba6421abb54fc2aa92219d48b1859cebfa6c9d117e66c3ff9583f920f"
+    },
+    "assets/textures/items/iron_shovel.png": {
+      "size": 234,
+      "sha256": "0700601e8fcae60c7b86260a7d7a70a622b706e475f1456d106ee429ba84888d"
+    },
+    "assets/textures/items/iron_sword.png": {
+      "size": 244,
+      "sha256": "2a3426d18c259cb7ccab736ff9b48d633f9c39e0801c1a8c8ec1d75e6205a877"
+    },
+    "assets/textures/items/item_frame.png": {
+      "size": 201,
+      "sha256": "ba7413538383397134cc59d45de97cc95997863d8c568424718c9eaf9a7d8d8f"
+    },
+    "assets/textures/items/lava_bucket.png": {
+      "size": 210,
+      "sha256": "7ed20d5fb8ce1f39a1bdd8bb4e2b8089fa7f170339552273058aa89832c5d2e2"
+    },
+    "assets/textures/items/leather.png": {
+      "size": 216,
+      "sha256": "8a2b59461158a24ef2ab4ea117f4383f9dfb30b15e7dd494d5d4ae8336779d5b"
+    },
+    "assets/textures/items/leather_boots.png": {
+      "size": 196,
+      "sha256": "04f525424409478c29c993b3c87808472900a62bb7022a01cca4ecf1e485e7bd"
+    },
+    "assets/textures/items/leather_chestplate.png": {
+      "size": 226,
+      "sha256": "20cf7245a478ccd9183996b3f38a82dc7f4b10bd4137ebfd26c4366406431664"
+    },
+    "assets/textures/items/leather_helmet.png": {
+      "size": 208,
+      "sha256": "bc10895cbd53036900f11e3d540665d45dea297ebd39ea36e6ea81133cd7d53c"
+    },
+    "assets/textures/items/leather_leggings.png": {
+      "size": 201,
+      "sha256": "e9ae1fc0cace383156df0e4fa7e87f3c6f6864710365b4b7eaf09ad8b474c0d5"
+    },
+    "assets/textures/items/magma_cream.png": {
+      "size": 206,
+      "sha256": "e15b8c507441d600e29bcd0304c66d863de1094407004c9274417b3d1c211ec0"
+    },
+    "assets/textures/items/milk_bucket.png": {
+      "size": 208,
+      "sha256": "69f2380aae84e890316f37399122f39bd00fb333bad3a8e41ccd6504f1cb2cb4"
+    },
+    "assets/textures/items/mutton.png": {
+      "size": 199,
+      "sha256": "ff2fc2f4aa7c0065247d6ded2c67465dc4070e01efea5df1d5b23fa72960de6c"
+    },
+    "assets/textures/items/nether_brick.png": {
+      "size": 181,
+      "sha256": "ba97313b48ba7391c1087200a4239168ee68d7f38bfffb8000537edd69a08bf0"
+    },
+    "assets/textures/items/nether_star.png": {
+      "size": 220,
+      "sha256": "c45474fca46ea355a746f49a8c1862b5698552bb70a3aa3f865dc0a03ae6528d"
+    },
+    "assets/textures/items/oak_door.png": {
+      "size": 155,
+      "sha256": "6d669faf93991b6bbcfcf4c20c61acf9e3e8bb7a5a3922bb37b8d99354d31828"
+    },
+    "assets/textures/items/paper.png": {
+      "size": 215,
+      "sha256": "db9bb0fbe4ce8a9fe472bd3eec0fe4a791a427cf99d02b33a999bffa36fbb467"
+    },
+    "assets/textures/items/popped_chorus_fruit.png": {
+      "size": 188,
+      "sha256": "91c377ef255571698f359331982f62d197b6780a3f98141fc9209539010bcf57"
+    },
+    "assets/textures/items/poppy.png": {
+      "size": 230,
+      "sha256": "8c6969ba9c8e587f8cc983602dd8327522f6a8201c3eca024072eb01ab20c179"
+    },
+    "assets/textures/items/porkchop.png": {
+      "size": 219,
+      "sha256": "b867a42435344f83748bd27386a68c79de5b332c1611aae11a0608150666a90e"
+    },
+    "assets/textures/items/potato.png": {
+      "size": 193,
+      "sha256": "8ba3966e7aab5bf8b3afc49efe1b6550bf40f719ee57364fc3bacfb6dd23c2ce"
+    },
+    "assets/textures/items/raw_gold.png": {
+      "size": 220,
+      "sha256": "c642819f653b4a1fa1a70453fb03be734d7d5039fb1f1b7b3c163d1e218892f1"
+    },
+    "assets/textures/items/raw_iron.png": {
+      "size": 215,
+      "sha256": "35d03a9d025eac4052c0e168538cd04ee1b794d47b57cac73162688726114280"
+    },
+    "assets/textures/items/rotten_flesh.png": {
+      "size": 201,
+      "sha256": "b541a3bf644ea8344f4a2c4947914665368aedd9d1bf07d58a29e0c7f24d9633"
+    },
+    "assets/textures/items/shears.png": {
+      "size": 222,
+      "sha256": "0c91d1ee72015651703c639b03d6c5b69ebf4657b70d8e0bc627da086e2e7d36"
+    },
+    "assets/textures/items/shulker_shell.png": {
+      "size": 226,
+      "sha256": "954c5c95fe455a839f92c49bcfd37411f051b0662e257b2e902f733d474b4449"
+    },
+    "assets/textures/items/silverfish_spawn_egg.png": {
+      "size": 188,
+      "sha256": "e41ca9879be93cd4464aa3d2585e36397029fb140d5bddca7109a69c4a6de94d"
+    },
+    "assets/textures/items/spider_eye.png": {
+      "size": 200,
+      "sha256": "f9639f3cc516cd7cee25153187c8af9153682499b659f2f5ebf8b63dd76bd1c9"
+    },
+    "assets/textures/items/stick.png": {
+      "size": 166,
+      "sha256": "158a5aa2916688ff9e2485fee758d83261ec022edbda443bcc8cbca2b4fe3aa7"
+    },
+    "assets/textures/items/stone_axe.png": {
+      "size": 253,
+      "sha256": "c149bd14898a9fbfadcba3f3f9d9d70bb52afdb148aee7418f00dae5d21014f4"
+    },
+    "assets/textures/items/stone_hoe.png": {
+      "size": 234,
+      "sha256": "0ac0f880e13d7166a4a52a36280cd0ded495603a0c7c47592fd6aeeb6b7d63ae"
+    },
+    "assets/textures/items/stone_pickaxe.png": {
+      "size": 232,
+      "sha256": "27600fd1bb753cec849c6a19b14dfd239c609cc5397aacc01b0db4674c7cdee9"
+    },
+    "assets/textures/items/stone_shovel.png": {
+      "size": 235,
+      "sha256": "a660c7047d09eb0392ffc93269468db04549c67ef961afa5b1a7e3180ba1644e"
+    },
+    "assets/textures/items/stone_sword.png": {
+      "size": 239,
+      "sha256": "c942859fd4752d40114693e64c435a8e60d0c4e73042233c3ae55cfbb8e0ecb1"
+    },
+    "assets/textures/items/string.png": {
+      "size": 181,
+      "sha256": "a4e4b7f42af398cac7985dbd0f8319b120000aa5d416583b2a5b032d548d2938"
+    },
+    "assets/textures/items/tnt.png": {
+      "size": 226,
+      "sha256": "34284f7f4d7e810374813c4e9368b8bbc7e603a688d4bc901af6fd52b9d06b75"
+    },
+    "assets/textures/items/water_bucket.png": {
+      "size": 208,
+      "sha256": "82d59d9e91eb3fc6e169038e9a4932b5e458c60e0d5c99ab61c8c6ce165861ca"
+    },
+    "assets/textures/items/wheat.png": {
+      "size": 191,
+      "sha256": "4ca4640d318d6b38bd0f41c6d05fa7341bbf8e6d61e2bd532010e504691245b5"
+    },
+    "assets/textures/items/wither_skeleton_skull.png": {
+      "size": 179,
+      "sha256": "31b11330e3896756a933791da73e53cc975954053ff994c6dc2c4e918c369417"
+    },
+    "assets/textures/items/wooden_axe.png": {
+      "size": 253,
+      "sha256": "9f3e2c4e53f77030bf140e4976a086f2cfce0a2efeccf562fe5e8493a859ed18"
+    },
+    "assets/textures/items/wooden_hoe.png": {
+      "size": 236,
+      "sha256": "3dc74fc842038f317caf1bec8d8270d2ec13c0fdc4cbf34f491fa257052a0f34"
+    },
+    "assets/textures/items/wooden_pickaxe.png": {
+      "size": 233,
+      "sha256": "4d856a2ce2772397c8587bdd039c129ce7196715caa5b638f09d3704ff7ddf45"
+    },
+    "assets/textures/items/wooden_shovel.png": {
+      "size": 237,
+      "sha256": "5b32189430ff5d89f9b2e488d6009a928fa0cb59c601f44d5d4a9de448162d03"
+    },
+    "assets/textures/items/wooden_sword.png": {
+      "size": 238,
+      "sha256": "64c896561f9c3e80d74a2f32b8e4eb6f73c1194d90c3c74dcc64c7a876ec2322"
+    },
+    "assets/textures/mobs/blaze.png": {
+      "size": 590,
+      "sha256": "bde9b17ba06863f6b1053fcd2dfe4d5914cfac28228626fefd274ec04467fe71"
+    },
+    "assets/textures/mobs/cat.png": {
+      "size": 506,
+      "sha256": "25a8fb2822c6d0a6409ab016ac4a3253d42ebc0176b99f9ac3de070febd9ab57"
+    },
+    "assets/textures/mobs/chicken.png": {
+      "size": 504,
+      "sha256": "6a6b614d97dc5a7a4452bc682de2d8ceb839218e7913411e3c2747d1597ed373"
+    },
+    "assets/textures/mobs/cow.png": {
+      "size": 526,
+      "sha256": "15a6e589bb9ac09e6977b28cbeb305b0ea9ab236ad808cfe1ba03604bb6bd018"
+    },
+    "assets/textures/mobs/creeper.png": {
+      "size": 656,
+      "sha256": "e6e8fecc04cc33255216fc26440f054f25b44f2062289ff94a85f4a529cd5901"
+    },
+    "assets/textures/mobs/ender_dragon.png": {
+      "size": 697,
+      "sha256": "25c40e733aa57ac16e01b3b8a671942018a07a918311a8d6d2bc4397244a074a"
+    },
+    "assets/textures/mobs/enderman.png": {
+      "size": 592,
+      "sha256": "12dd6f374cf4765e0ca465be789a0b95e416ada44d3220e6243c9a55d5e0ef38"
+    },
+    "assets/textures/mobs/hoglin.png": {
+      "size": 554,
+      "sha256": "ee57fe02ce5949967019d0632906fbeb3d8468d3231125712c98a46766a05f40"
+    },
+    "assets/textures/mobs/iron_golem.png": {
+      "size": 606,
+      "sha256": "d92961b3d952ef2777f3aa2cb1dc00f5c548ff62782611f2aa8c90b12c10de48"
+    },
+    "assets/textures/mobs/magma_cube.png": {
+      "size": 474,
+      "sha256": "d325277c499122d62a646398cdfaa59a865bb17fcd288e0155c5221c8681f50c"
+    },
+    "assets/textures/mobs/manifest.json": {
+      "size": 1492,
+      "sha256": "63e35682fb94bf168bc6467c453b69d594d3692217eab1be69add0d5a057f5e8"
+    },
+    "assets/textures/mobs/pig.png": {
+      "size": 499,
+      "sha256": "cc668c35a643549753416d4d82824cb91f9fa8f46304a2ad3c14ae3410cc0990"
+    },
+    "assets/textures/mobs/piglin.png": {
+      "size": 614,
+      "sha256": "39e209c811556ddfe2c435a03263820296982dc352694c00afaf33c00c96ddca"
+    },
+    "assets/textures/mobs/piglin_brute.png": {
+      "size": 628,
+      "sha256": "e1ec847fa76a27cc3e721895ae466f673d4f0d9ca72140f46a64c10660e1fe03"
+    },
+    "assets/textures/mobs/sheep.png": {
+      "size": 527,
+      "sha256": "2be9a982c9cfa2754edd481349225d9a5c5cdb212d32d4b8b9cf45f47c08e9be"
+    },
+    "assets/textures/mobs/shulker.png": {
+      "size": 420,
+      "sha256": "411bea62e29c2344c6650b782dac5ba38f32aaf5f59372e8d98916ee177dd364"
+    },
+    "assets/textures/mobs/silverfish.png": {
+      "size": 457,
+      "sha256": "1f3596886858283424573db26e0c7494b94e25c461d0b987da8828854018ad2a"
+    },
+    "assets/textures/mobs/skeleton.png": {
+      "size": 560,
+      "sha256": "9e3f28bacbec70d1cedb297440a3e8897daf155132708f264aa124824e046b24"
+    },
+    "assets/textures/mobs/spider.png": {
+      "size": 530,
+      "sha256": "fa0100f122acacbab331d0336fdb1066f2421c04c3881ca10001bb60611674b7"
+    },
+    "assets/textures/mobs/strider.png": {
+      "size": 611,
+      "sha256": "0125891c3dbf128324e80724dfa183ce404167bbd2b8fa50c5f09ac395b3a828"
+    },
+    "assets/textures/mobs/villager.png": {
+      "size": 573,
+      "sha256": "8b9d40313aa906fbb5ee03f790600890b2e7482fb0487f291b5e0190eb7ba06b"
+    },
+    "assets/textures/mobs/wither.png": {
+      "size": 492,
+      "sha256": "5d19ba65355ecb5f463fcb667fa1c8f0d6558eb97ba6160f9cee0852aff148ac"
+    },
+    "assets/textures/mobs/wither_skeleton.png": {
+      "size": 627,
+      "sha256": "577c30c6d3150f7022fcce3b8a66ec39465b2b7e45901c6b747d0ed266c44c21"
+    },
+    "assets/textures/mobs/wolf.png": {
+      "size": 521,
+      "sha256": "c6d461267f5e1622e3608dbeba76c2092a789bdf287a64bc87a9b3cfe294900c"
+    },
+    "assets/textures/mobs/wolf_angry.png": {
+      "size": 520,
+      "sha256": "52051bac433e52dc68a32a3578d8a0e6c18282fa783689027cb85616071479af"
+    },
+    "assets/textures/mobs/zoglin.png": {
+      "size": 505,
+      "sha256": "99ecda6ff077fb435a949995fbbdeeb8939a1a55d39b25f63259b20b3e76b4f3"
+    },
+    "assets/textures/mobs/zombie.png": {
+      "size": 576,
+      "sha256": "f0d6eef93ead3d41af7fea30750913c0cc0b39be561eda26a76918ca849f85cd"
+    },
+    "assets/textures/mobs/zombified_piglin.png": {
+      "size": 610,
+      "sha256": "4a335a7883c04ded5d5c6cb09a7c9ed4659a01c1084e13d6d37098a938a30aa4"
+    },
+    "assets/textures/objects/elytra.png": {
+      "size": 335,
+      "sha256": "cdc2b061ba53d5472588f2444b816c521a5b6cdca4f72fc17313024f59ca8318"
+    },
+    "assets/textures/objects/end_crystal.png": {
+      "size": 668,
+      "sha256": "06b6219c352529685804b07ac176d1353223e19309c042d156ddc9d3680e94cc"
+    },
+    "assets/textures/objects/end_crystal_beam.png": {
+      "size": 505,
+      "sha256": "d855569296b014558dd2dffce0a5ca0073a00b9325c1060e36e6bcbe95d75f5a"
+    },
+    "assets/textures/objects/end_gateway_beam.png": {
+      "size": 209,
+      "sha256": "ac334a487dc9f4a1e46532a0f1081af7dc7111465f003239300732fc3b93fcad"
+    },
+    "assets/textures/objects/end_portal.png": {
+      "size": 3384,
+      "sha256": "9cd43a8deebd38cb2ebf5d82029e1d7edba80d38593104bef25de95a0cbcba10"
+    },
+    "assets/textures/player/hand.png": {
+      "size": 883,
+      "sha256": "eabad66dd29a742e5712b30104e9003c2c33f7e9fe9a7f4bf803eab37f222a5e"
+    },
+    "assets/textures/projectiles/arrow.png": {
+      "size": 137,
+      "sha256": "ef11337717c156665d8eb62213ee60ded5e961bf5a12e9ad6c4fffba47ddf224"
+    },
+    "assets/textures/projectiles/shulker_bullet.png": {
+      "size": 279,
+      "sha256": "2256c5a7aba5979c3cf0b160882b8506afe6d5333ef529198aa1fb20af62689b"
+    },
+    "assets/textures/tiles/basalt_side.png": {
+      "size": 293,
+      "sha256": "8b6c3f17f885a93b0fefa16775e6341598f01eaed3bb540d757a7d3ec75f1046"
+    },
+    "assets/textures/tiles/basalt_top.png": {
+      "size": 300,
+      "sha256": "4ba165386921f96b8099b35b0f4e2451193db1548d579e07a35d707ac679c5cd"
+    },
+    "assets/textures/tiles/bed_down.png": {
+      "size": 185,
+      "sha256": "2cb06dbcaafd3b4ea414b404ae640e715455f8ef9f2ebfd2213ad66d852d7660"
+    },
+    "assets/textures/tiles/bed_head_north.png": {
+      "size": 187,
+      "sha256": "d5cf637adc547296b0ef1aa836ae9e0b803da8872ef61e1db096214ab98a6e97"
+    },
+    "assets/textures/tiles/bedrock.png": {
+      "size": 271,
+      "sha256": "5325f44bda3b1c7f8f60066c6e466224fe618289886b5ff56be6b4de409abd18"
+    },
+    "assets/textures/tiles/birch_planks.png": {
+      "size": 203,
+      "sha256": "0fb6ca839c3a221490933c9998a42bbddecbcdccef0f2624fe1ac8b056892ac2"
+    },
+    "assets/textures/tiles/black_wool.png": {
+      "size": 162,
+      "sha256": "34d83ed244a903c8b80f35fea78ba12db6d6ee975b0c6c8ea8c24f3b77368659"
+    },
+    "assets/textures/tiles/blackstone_side.png": {
+      "size": 296,
+      "sha256": "70543b3c8e8fe53f58a8437551dcb84423d8304296c01672136076eef11b6761"
+    },
+    "assets/textures/tiles/blackstone_top.png": {
+      "size": 284,
+      "sha256": "57f4144734bd59ef462a59161df3c389be61cd1332a8e757f59c0a3eb077b0c7"
+    },
+    "assets/textures/tiles/blue_wool.png": {
+      "size": 158,
+      "sha256": "00d39e026e237330deb2f00322bb04bc039cc1ccdc8815f8f159983b00dbad37"
+    },
+    "assets/textures/tiles/bookshelf.png": {
+      "size": 284,
+      "sha256": "c59a66792a6318fd1392aab28913e3738d730ff7f14533f3e093393afd58ca24"
+    },
+    "assets/textures/tiles/brewing_stand.png": {
+      "size": 247,
+      "sha256": "39e5c7bf7bcc1786f66d860de14e252fb2247f4f90f10e138c52ce67ccef794b"
+    },
+    "assets/textures/tiles/brewing_stand_base.png": {
+      "size": 226,
+      "sha256": "64f1e44ee48a186eb2312265dfe36a4c2671314a4ab7e02095812af26ea75b02"
+    },
+    "assets/textures/tiles/brick.png": {
+      "size": 192,
+      "sha256": "505b6e0efb6dbbdbf8683bfcd9ab83365180334702e47ed79bffd49ecf092528"
+    },
+    "assets/textures/tiles/cactus_bottom.png": {
+      "size": 231,
+      "sha256": "1ecc3aea34cff2e5c78527e6b0a022a9984347c5cd2d0afe59b5dd6ba447dee9"
+    },
+    "assets/textures/tiles/cactus_side.png": {
+      "size": 153,
+      "sha256": "f7a5984f03e98cfb7677d430f4a79f793cf6c8a42c320aef9767f023fd2f0de2"
+    },
+    "assets/textures/tiles/cactus_top.png": {
+      "size": 231,
+      "sha256": "1ecc3aea34cff2e5c78527e6b0a022a9984347c5cd2d0afe59b5dd6ba447dee9"
+    },
+    "assets/textures/tiles/chest_front.png": {
+      "size": 326,
+      "sha256": "c7f28fb309252aba7ed27208dca3952c067513f9c85a0b78bd60d9202bde57b1"
+    },
+    "assets/textures/tiles/chest_side.png": {
+      "size": 291,
+      "sha256": "ba0c373db02dadf4e9f820a6be9291c778c7a782570e70277e65ade7d1857535"
+    },
+    "assets/textures/tiles/chest_top.png": {
+      "size": 252,
+      "sha256": "a5154d7f2e4bee7ecf557db00d99d83bea7d97fe436d01cadcdbfbab6436ef5f"
+    },
+    "assets/textures/tiles/chorus_flower.png": {
+      "size": 370,
+      "sha256": "00e43c4d0242d8d18075d7295147b02be34b13a56a669263be9b403bd2823a8d"
+    },
+    "assets/textures/tiles/chorus_plant.png": {
+      "size": 276,
+      "sha256": "266e4c0761576c9994a3d6d981ca6899e9968d62f73a98b071eeaf9b0b0cdf78"
+    },
+    "assets/textures/tiles/clay.png": {
+      "size": 345,
+      "sha256": "6728d34c8f50dc6f60f0ef4b5eee158f530b4715c547e605d9947547f226148a"
+    },
+    "assets/textures/tiles/coal_ore.png": {
+      "size": 376,
+      "sha256": "f8f955a845b1cd65e6fc5f1d2ad67791e2d238b9aa69c44f25d32b119a09401e"
+    },
+    "assets/textures/tiles/cobblestone.png": {
+      "size": 342,
+      "sha256": "b24316e79214e236619cbf3989422a5c6439a1538cafc632e1247364b281a65b"
+    },
+    "assets/textures/tiles/cobweb.png": {
+      "size": 270,
+      "sha256": "8f21cfbe3a6731d634bf8a9bcd2bc0adfb9b2301a50c71ce97a1d5642ad3e522"
+    },
+    "assets/textures/tiles/cracked_stone_bricks.png": {
+      "size": 258,
+      "sha256": "42bb40eb4c9737e39687ee752138e62210c66cd989f7284c834133a1b0735d38"
+    },
+    "assets/textures/tiles/crafting_side.png": {
+      "size": 222,
+      "sha256": "dcf8b7120f92d4607238af3ce4a31e361321e0e7d52a8b29ea72ffd63037ba06"
+    },
+    "assets/textures/tiles/crafting_top.png": {
+      "size": 256,
+      "sha256": "f4f469022d9e7f11a6528681ceda1edca6290e2908f2b18701d825303bd3dbc0"
+    },
+    "assets/textures/tiles/crimson_nylium_side.png": {
+      "size": 325,
+      "sha256": "9cb8ce249fbab12c2e83f62124c511be003817a442fafe0b6be5aed42f342626"
+    },
+    "assets/textures/tiles/crimson_nylium_top.png": {
+      "size": 368,
+      "sha256": "0eab3310cc5541c7180c399c0a21ad1c451a20ab79df558bcb824d1c6d13a61e"
+    },
+    "assets/textures/tiles/crimson_planks.png": {
+      "size": 256,
+      "sha256": "17b5d432a01bd8a34e31f081500c12a6066175018d9f0f6075f4e0ad9d4a9be0"
+    },
+    "assets/textures/tiles/crimson_stem_side.png": {
+      "size": 294,
+      "sha256": "2588a38b0d6f7dd2b4f2e69ea1afcb02a2495919358239dbae4f76ccec9e2aed"
+    },
+    "assets/textures/tiles/crimson_stem_top.png": {
+      "size": 287,
+      "sha256": "d6e71f96fab4280db78756d507c4b3641739969d5fa292de40a78995c39e8b03"
+    },
+    "assets/textures/tiles/dark_leaves.png": {
+      "size": 369,
+      "sha256": "cdc33fd0b67ad0c00bcf8d82c6b4c962c9848741954a663e71914463fdaed6e9"
+    },
+    "assets/textures/tiles/dark_log_side.png": {
+      "size": 262,
+      "sha256": "cf03c74252bcaf9cbbea3ced142ce6d3a57456b22a77831449eeab696ed2fc34"
+    },
+    "assets/textures/tiles/dark_log_top.png": {
+      "size": 247,
+      "sha256": "c79a481878b8741b32435a72599f4e4eecee6b4ab504d9e9b3ce1d84b7308c92"
+    },
+    "assets/textures/tiles/dark_planks.png": {
+      "size": 207,
+      "sha256": "657a566a8f68e5227b60a0e51d117e96e971a3289922d5acdb06db42d77fdfff"
+    },
+    "assets/textures/tiles/diamond_block.png": {
+      "size": 186,
+      "sha256": "01def6c0d79a45548a4b9a0aad1909c3beca2f75a05e278608a85d8b64a6c888"
+    },
+    "assets/textures/tiles/diamond_ore.png": {
+      "size": 417,
+      "sha256": "1d7efe769208d9cae189090186bcd3b5cb86dda22c18db6bea49156648b52bf8"
+    },
+    "assets/textures/tiles/dirt.png": {
+      "size": 348,
+      "sha256": "e57b95ae3798af5e904ef2aca840523a7771ccb7225d9da3ec3655ce3d315a9c"
+    },
+    "assets/textures/tiles/dragon_egg.png": {
+      "size": 339,
+      "sha256": "c00419fd2941a7b2d4036fcc6c8bdbed9946028f9ce59206a5ff20cba698a80b"
+    },
+    "assets/textures/tiles/emerald_block.png": {
+      "size": 186,
+      "sha256": "b4497d8e7401485cace809349f82a639a7e8511a35beecaf70bd650ecf3f88e1"
+    },
+    "assets/textures/tiles/emerald_ore.png": {
+      "size": 398,
+      "sha256": "8545518c838442314ba187ff84060c34461320b327a7d5e9fc59443b94e3a8a5"
+    },
+    "assets/textures/tiles/end_city_decor_00.png": {
+      "size": 336,
+      "sha256": "777d1cdb10c94c693d6baa44a5b0c9e0b8484b2cb19eae1f5c23b22edfd8a09d"
+    },
+    "assets/textures/tiles/end_city_decor_01.png": {
+      "size": 280,
+      "sha256": "ceddb142b22c81b954fffacf7ab872b8d6d8f22eaf774cbdc5d1137e955145bd"
+    },
+    "assets/textures/tiles/end_city_decor_02.png": {
+      "size": 317,
+      "sha256": "f13530f1ab895cf3fbe30df4b9d50b45bdedc38edec07849920c5c6a5de53a84"
+    },
+    "assets/textures/tiles/end_city_decor_03.png": {
+      "size": 315,
+      "sha256": "c19cfff1d4cefb9eb948c693b4c4b4fc0012fe9e6dcd6a7c4e3b6c0fa5c0f9b9"
+    },
+    "assets/textures/tiles/end_city_decor_04.png": {
+      "size": 334,
+      "sha256": "84ce6ee4088562b18abd4bae420ee7969d0ae0c9413aef993df4bd4b66fe1bd3"
+    },
+    "assets/textures/tiles/end_city_decor_05.png": {
+      "size": 329,
+      "sha256": "6a3e82b6bc1b4b108e9da642c4d6616ac888afe043d34abb548aafc19de0d7a6"
+    },
+    "assets/textures/tiles/end_city_decor_06.png": {
+      "size": 327,
+      "sha256": "55eabb8a60ed27fac8639a0f7fa6d49c48c4fe946db9145238521cdc5b728649"
+    },
+    "assets/textures/tiles/end_city_decor_07.png": {
+      "size": 339,
+      "sha256": "f482aebd55fe6fe9cbbc0e453ef408fda4139c3b18b0160e431bcb053fbd5ee1"
+    },
+    "assets/textures/tiles/end_city_decor_08.png": {
+      "size": 337,
+      "sha256": "5477046580114e9a33dd8ae31db55da5b9b45d54b2c6fdb4477bfb991c5f3691"
+    },
+    "assets/textures/tiles/end_city_decor_09.png": {
+      "size": 330,
+      "sha256": "b3b9f2d3db36d43046ee3d1f2ecece9d9c5eaa11399ac967156f7b498794a925"
+    },
+    "assets/textures/tiles/end_city_decor_10.png": {
+      "size": 343,
+      "sha256": "dbe0d6abe9df7284cf3bb23361a56ee8a57e88b652400b6ba9ef8a9dd3fce733"
+    },
+    "assets/textures/tiles/end_city_decor_11.png": {
+      "size": 337,
+      "sha256": "fc1ac8e4969b5ec9f0077ed2f9e62003699fc7909bb7a19eae2085484d3ff901"
+    },
+    "assets/textures/tiles/end_city_decor_12.png": {
+      "size": 323,
+      "sha256": "b571fa86a92c2ad6cf54b6e039fc8ec498a9dc6b6122f3232ca10e132453beb5"
+    },
+    "assets/textures/tiles/end_city_decor_13.png": {
+      "size": 337,
+      "sha256": "2910a33a48d3eabfa31506ffa2be5b5d33ee9e3ed506520d5d820aa6c0c6198f"
+    },
+    "assets/textures/tiles/end_city_decor_14.png": {
+      "size": 320,
+      "sha256": "a230784164311634172f7560f375a302085a0923448413d118691ec283ed8460"
+    },
+    "assets/textures/tiles/end_city_decor_15.png": {
+      "size": 324,
+      "sha256": "c4287975ce160316be6fd1dfa7852a9a8cc2f95d1a7acdde12fdf6fbe8160134"
+    },
+    "assets/textures/tiles/end_city_decor_16.png": {
+      "size": 312,
+      "sha256": "df4861c8a52c9836bcc1240798f2bbd63220c60ae7614c27cc243e66978b58b0"
+    },
+    "assets/textures/tiles/end_city_decor_17.png": {
+      "size": 330,
+      "sha256": "e1a4f90d71c93477fd3409558344026c22686595cc460b30f4816ca013b1c550"
+    },
+    "assets/textures/tiles/end_city_decor_18.png": {
+      "size": 320,
+      "sha256": "1f19772ba2cb42d0cb1d9acad3bd58be175029539bc752954d4272580858935f"
+    },
+    "assets/textures/tiles/end_city_decor_19.png": {
+      "size": 325,
+      "sha256": "7753cf380f3f59e74111f1523ca81ad795bea63c285c6dab8bfd19042053b17c"
+    },
+    "assets/textures/tiles/end_portal_frame_eye.png": {
+      "size": 315,
+      "sha256": "03ae322631ecc4e2565edb2c9f5381c467e8ec0efc77e152878334033de5b7db"
+    },
+    "assets/textures/tiles/end_portal_frame_side.png": {
+      "size": 327,
+      "sha256": "408e76204d815a32dc3572ef14047b3c0bf7345d1d1eb0a81b1d994dc5ed3087"
+    },
+    "assets/textures/tiles/end_portal_frame_top.png": {
+      "size": 280,
+      "sha256": "5818270f461c417ffd0243a38823cb47826429097d2ddf1091fc55f83dde1ec2"
+    },
+    "assets/textures/tiles/end_rod.png": {
+      "size": 340,
+      "sha256": "b3890769ef7da2423a4a6939d0b6f1fbdb6322bfb9d4e32971e18b4bad2d1ec9"
+    },
+    "assets/textures/tiles/end_stone.png": {
+      "size": 312,
+      "sha256": "0be5f6abbe4d7415658d1903d5d22aa8f8c2df7cda21a5618d69aab9ba62ab41"
+    },
+    "assets/textures/tiles/end_stone_bricks.png": {
+      "size": 252,
+      "sha256": "18d502d957f553e6d675e3cc3ad2030107052302426d41d04cf829401b514335"
+    },
+    "assets/textures/tiles/farmland.png": {
+      "size": 316,
+      "sha256": "e3b34e49edf2eaec809e0bf635e901c090cc9fb4bc7ac308f33c93ca08c6b087"
+    },
+    "assets/textures/tiles/furnace_front.png": {
+      "size": 233,
+      "sha256": "3785ffae0ed0c37f3feab740a634c2b24021aed8f1b833edb2d1deee84786d94"
+    },
+    "assets/textures/tiles/furnace_side.png": {
+      "size": 232,
+      "sha256": "c2a2f969dbcec8ee5dadd4ef1a1ef8e9346ce706d875e00c1af0bc0a7bf5edc9"
+    },
+    "assets/textures/tiles/furnace_top.png": {
+      "size": 223,
+      "sha256": "2cdbdaf5870eddc2854a98bf2d62486da578c96e28a08759cb0d44744db17ca0"
+    },
+    "assets/textures/tiles/gilded_blackstone.png": {
+      "size": 403,
+      "sha256": "654810956269d612b5c7e7fe1a4961b3d9039e8bfcd07e9a8f16a577a2435435"
+    },
+    "assets/textures/tiles/glass.png": {
+      "size": 153,
+      "sha256": "c2d47d3d85ef8aec3fb7cb33c099760d033f22c390dc72c437838cdaa355cc73"
+    },
+    "assets/textures/tiles/glass_pane_top.png": {
+      "size": 160,
+      "sha256": "7057a4f4374a61567425c0c75e9b3a61abe7a75ab1838c6067665a5396e16fdc"
+    },
+    "assets/textures/tiles/glowstone.png": {
+      "size": 298,
+      "sha256": "aa12f6ee49df6c1679baf88658e5a45adadfaea8a9d9b8116e23efec03ac0bb0"
+    },
+    "assets/textures/tiles/gold_block.png": {
+      "size": 186,
+      "sha256": "190213b258eb43c47b6800dac817c7127fb394943ae523e1f904e624d82d1280"
+    },
+    "assets/textures/tiles/gold_ore.png": {
+      "size": 414,
+      "sha256": "1090d66c2413049d5ebfa6b1789f2246d9d63200c699c5b18dffc74729f3eaae"
+    },
+    "assets/textures/tiles/grass_side.png": {
+      "size": 420,
+      "sha256": "68a0847a937942b1e8ca17f9ff8faae2fa52487d0666dee38cafe2f4249619ea"
+    },
+    "assets/textures/tiles/grass_top.png": {
+      "size": 380,
+      "sha256": "a10f9f109f3f90e18099b22f2801177bc35c5ac612bc48db80fe826e6ef2c657"
+    },
+    "assets/textures/tiles/gravel.png": {
+      "size": 324,
+      "sha256": "3b0dcc95d998f4a0f0556d0ed50d908b3e34fa7bd460138a77513dd84f129f40"
+    },
+    "assets/textures/tiles/green_wool.png": {
+      "size": 158,
+      "sha256": "3b4efb4e0bfdf786f36f091f221a771c3668462b16a8932a5a05694c1629020f"
+    },
+    "assets/textures/tiles/grindstone_pivot.png": {
+      "size": 180,
+      "sha256": "b71fd5ff33b307bd986b44e59486ef1b8e4fb63dec250b14be77792bd968512d"
+    },
+    "assets/textures/tiles/grindstone_round.png": {
+      "size": 254,
+      "sha256": "37fa4b7ef7348080535e2e9b47ea645dfbfd0917d0a95d50d69a176fb39a5c1f"
+    },
+    "assets/textures/tiles/grindstone_side.png": {
+      "size": 262,
+      "sha256": "367cd317b642d323e8b189e95603824cdc89e9280d59f1564734d84fdfeb4a41"
+    },
+    "assets/textures/tiles/hay_side.png": {
+      "size": 214,
+      "sha256": "efc1f24e00602ae7cfcb8e109c245d31a1026288d324346845ce764c80fb8f03"
+    },
+    "assets/textures/tiles/hay_top.png": {
+      "size": 256,
+      "sha256": "e0ef10a2ec05a2502d9263dd94d44f50212dbef9f3a0e8d8f1fc0056e82f3ffd"
+    },
+    "assets/textures/tiles/iron_bars.png": {
+      "size": 191,
+      "sha256": "79cab1242272c0fc29c85ae9493fc296e1ea5d3df8aaea38a00be6b3b2adb1ef"
+    },
+    "assets/textures/tiles/iron_block.png": {
+      "size": 186,
+      "sha256": "2287dc79ba50ae37f77748209b068adf143f458f2924c09b635d042a3a1ee63a"
+    },
+    "assets/textures/tiles/iron_ore.png": {
+      "size": 399,
+      "sha256": "1ea39c831ddaffbe2b6090b62f83cfeb24f988192002547806b47245e2a4d28a"
+    },
+    "assets/textures/tiles/item_frame.png": {
+      "size": 133,
+      "sha256": "b711bd0c4947a896d3984cd8829aa2a5f1a1540284127ca8a37da068922bc4e1"
+    },
+    "assets/textures/tiles/jack_o_lantern.png": {
+      "size": 242,
+      "sha256": "4bef520b6447bdfb7a83cd7dad0cb8e4a24728faf3eefbfc03d949cf054e1318"
+    },
+    "assets/textures/tiles/ladder.png": {
+      "size": 134,
+      "sha256": "97be3ccbb2a4b9f8a8c8e7cc486eb8d044f09b57e56c501d71e63137080ccb33"
+    },
+    "assets/textures/tiles/lamp.png": {
+      "size": 245,
+      "sha256": "aecb4d9d13ef3416765a377d76a67ecd7e7c4cfd3a08f715e7a64a5cab6ae41d"
+    },
+    "assets/textures/tiles/lantern.png": {
+      "size": 245,
+      "sha256": "aecb4d9d13ef3416765a377d76a67ecd7e7c4cfd3a08f715e7a64a5cab6ae41d"
+    },
+    "assets/textures/tiles/lava.png": {
+      "size": 282,
+      "sha256": "a1c7f7aa344acb5fde1ee2c1b8b8bcbb3145a398915b9aeb7af15a49ad098483"
+    },
+    "assets/textures/tiles/leaves.png": {
+      "size": 358,
+      "sha256": "6c6b206bec2cf231b4a077d9de97907300240ed67088ef5cb74749ce1622b9af"
+    },
+    "assets/textures/tiles/lectern_base.png": {
+      "size": 261,
+      "sha256": "f4836970fad3c7053fb14bdde070cecd567f8ab543d71b89f3f86d42916c9dad"
+    },
+    "assets/textures/tiles/lectern_front.png": {
+      "size": 244,
+      "sha256": "3277cd974877bd9c06a24aa3717bf4b4a40df2a05af3da2f38285bffa08f2969"
+    },
+    "assets/textures/tiles/lectern_sides.png": {
+      "size": 253,
+      "sha256": "8ab0639d4d620e06101e45c09455806f1dad8a37fde8b2d2a8e4982577dbcfaf"
+    },
+    "assets/textures/tiles/lectern_top.png": {
+      "size": 252,
+      "sha256": "b8b22b354c6e6d4507c13e09adaf04fc800717c704acc930b842a8b378543f95"
+    },
+    "assets/textures/tiles/log_side.png": {
+      "size": 277,
+      "sha256": "6b6eaf41df8174923c2a7ac8b3dc622a3e883339262d5c449b7f2975e590a32e"
+    },
+    "assets/textures/tiles/log_top.png": {
+      "size": 257,
+      "sha256": "3ee378e7617928d983da2ba3b15890169c05dcafebfe90fb9dbb8524d0ad90c4"
+    },
+    "assets/textures/tiles/magenta_stained_glass.png": {
+      "size": 171,
+      "sha256": "a095412e7a00a703f5f3ddad4bd8fce9c4318f45b11d4b234c965cbbb574dd08"
+    },
+    "assets/textures/tiles/magma.png": {
+      "size": 384,
+      "sha256": "e56f9e0e98a15383044792de043c85ffa0359aad479d61e0e1b802a7ad140641"
+    },
+    "assets/textures/tiles/mossy_cobble.png": {
+      "size": 503,
+      "sha256": "72bd725e2be39012b9e2d2c0d0ebbc83998aa368ddfe8f9b558eb04f0a59fd9c"
+    },
+    "assets/textures/tiles/mossy_stone_bricks.png": {
+      "size": 434,
+      "sha256": "c51e62fa5aedb796a77abb25b80a5715725830168ea32f6ca9a5ba7891dcb85c"
+    },
+    "assets/textures/tiles/nether_bricks.png": {
+      "size": 269,
+      "sha256": "be23ba1dab61240141fa78cd914fa58f221a5eb611b1ca46e5033daeac811e6a"
+    },
+    "assets/textures/tiles/nether_gold_ore.png": {
+      "size": 395,
+      "sha256": "485b08eefa1f98c277724db13d79630bbff4178e6fd52d1b048de27458e5e053"
+    },
+    "assets/textures/tiles/nether_portal.png": {
+      "size": 272,
+      "sha256": "5290bc0d96a8ba0428709dbbdca78e5b872a2ec33ab232c611c2c8425a64c191"
+    },
+    "assets/textures/tiles/nether_wart_block.png": {
+      "size": 383,
+      "sha256": "7339503d52919028a7a7f367ea5ad9e4d859c12ed9b3bcb832b17fa757e7ad3b"
+    },
+    "assets/textures/tiles/netherrack.png": {
+      "size": 297,
+      "sha256": "1d3996396729fe623433a85086c8ba779a8d9a572a5c19525df1bd6ebeaf3e11"
+    },
+    "assets/textures/tiles/oak_door_bottom.png": {
+      "size": 220,
+      "sha256": "5b4ec03d8feedb2738a220efcaa9f3694649f68524cc06082a1192bd39fd333e"
+    },
+    "assets/textures/tiles/oak_door_top.png": {
+      "size": 275,
+      "sha256": "572b65fc8598447292329074084a516bc8272ceba978972a8d05eb7601575a0f"
+    },
+    "assets/textures/tiles/obsidian.png": {
+      "size": 286,
+      "sha256": "517500329b50e591026edad640db2b3250bfa95a1eeea900f1691d51ecf821dd"
+    },
+    "assets/textures/tiles/packed_mud.png": {
+      "size": 333,
+      "sha256": "e5fd86afe9dcd4d0d3fb5cc6372798007bc8a97b68b49cbd8632a7c68ea8bd30"
+    },
+    "assets/textures/tiles/path.png": {
+      "size": 339,
+      "sha256": "dae1583d32efabfba7cc9f3ffc0c6735502c573d01d55f580bd08a1dca9ed540"
+    },
+    "assets/textures/tiles/planks.png": {
+      "size": 193,
+      "sha256": "278017dd25dd719f27d538d29f95ad42fe60c1b7e6cb0992828ff77fc518c230"
+    },
+    "assets/textures/tiles/polished_blackstone_bricks.png": {
+      "size": 244,
+      "sha256": "be2ad5c9808961a0077e356bff716691e116aaad4c0b63e645f56fdc5be91ac1"
+    },
+    "assets/textures/tiles/poppy.png": {
+      "size": 237,
+      "sha256": "beeb2ccc49cc357b3e8e38e34d58bf6656c9429ab31bee0d03dffa605e0d8196"
+    },
+    "assets/textures/tiles/pumpkin_side.png": {
+      "size": 111,
+      "sha256": "ef2e746bfe6a12346c6a85fd94e4e0f6e2465e8afbe779c137c6864194f60e35"
+    },
+    "assets/textures/tiles/pumpkin_top.png": {
+      "size": 177,
+      "sha256": "768cbd0e8c7910dd806c04d56163a1f77d27f4ec13ba609248a557bb7070f6c4"
+    },
+    "assets/textures/tiles/purpur_block.png": {
+      "size": 286,
+      "sha256": "6f13e2adb5b00d8b988730d178c079001fe3f2b52e0f0af000cdb6e35b4df3a0"
+    },
+    "assets/textures/tiles/purpur_pillar_side.png": {
+      "size": 264,
+      "sha256": "4a3d682406e4a31f19a3c2bd326eef097b77608ca4effee50469f93f462715e6"
+    },
+    "assets/textures/tiles/purpur_pillar_top.png": {
+      "size": 227,
+      "sha256": "3e3d64b835238cd4bce64240ddb8e9ca39da44886197b3cefcb061bba283ae7e"
+    },
+    "assets/textures/tiles/quartz_block_side.png": {
+      "size": 256,
+      "sha256": "605b511ef37d41a426a6b99c51da89dc9d505984e9b279abf633443c55ffcac9"
+    },
+    "assets/textures/tiles/quartz_block_top.png": {
+      "size": 244,
+      "sha256": "25b4c53e5f7b051aa465bf2cd6e8a2602f6623585634db417b9bdadf723ce4b0"
+    },
+    "assets/textures/tiles/rail.png": {
+      "size": 142,
+      "sha256": "76ddf97751e434fb298bca01a560ea81e1f4df21286a110a8908365ada6dd57e"
+    },
+    "assets/textures/tiles/red_bed_foot_east.png": {
+      "size": 156,
+      "sha256": "2c272604f030ae4450005e21c4fc1a996230883e56f6df2d96d9b4b745d332a5"
+    },
+    "assets/textures/tiles/red_bed_foot_leg_0_down.png": {
+      "size": 193,
+      "sha256": "d4d1132538db138167dbd0964ac672015b3c259ecb1ebcb6b1493e2f3374fb78"
+    },
+    "assets/textures/tiles/red_bed_foot_leg_0_east.png": {
+      "size": 178,
+      "sha256": "819cc87e190d8ae742cdb649b81f436b83e174fb9a6c4916dc5e0faffd3d28a3"
+    },
+    "assets/textures/tiles/red_bed_foot_leg_0_north.png": {
+      "size": 184,
+      "sha256": "d661f8338008a0fda9d683502ef5bcfb17a29ca76a371e45106f8cfd353b3da5"
+    },
+    "assets/textures/tiles/red_bed_foot_leg_0_south.png": {
+      "size": 191,
+      "sha256": "7bb7ac48e7e6870cb60f7825c80f7c3a885703f22ddd3b769dac318f36ea0f5d"
+    },
+    "assets/textures/tiles/red_bed_foot_leg_0_west.png": {
+      "size": 178,
+      "sha256": "fa24284f2b89d3598be62f650a6b1094f2443f1fe668e028e42b0e4e9d4bcf50"
+    },
+    "assets/textures/tiles/red_bed_foot_leg_1_down.png": {
+      "size": 184,
+      "sha256": "f389e8b4550d687160778a217792044bf80e87382f191c682f4e20ea8f6c5605"
+    },
+    "assets/textures/tiles/red_bed_foot_leg_1_east.png": {
+      "size": 174,
+      "sha256": "d68d234c48ccccd2fb64dd9536fa659b215e08b165839380c7eac09dc406c0a6"
+    },
+    "assets/textures/tiles/red_bed_foot_leg_1_north.png": {
+      "size": 180,
+      "sha256": "fd6f0b0b3da9ba93a21894747a0c75aab42d1b6eff070965328ae99dd6e786b7"
+    },
+    "assets/textures/tiles/red_bed_foot_leg_1_south.png": {
+      "size": 191,
+      "sha256": "c085bcd4e4002a802ce61c16fb8e9c88fbaed59faae10f713fa204dfe0f12bc4"
+    },
+    "assets/textures/tiles/red_bed_foot_leg_1_west.png": {
+      "size": 176,
+      "sha256": "bba7d5f65efcc27a22c22788226f29b0945712569fd423ee3bea1d2cabae20f0"
+    },
+    "assets/textures/tiles/red_bed_foot_south.png": {
+      "size": 156,
+      "sha256": "2c272604f030ae4450005e21c4fc1a996230883e56f6df2d96d9b4b745d332a5"
+    },
+    "assets/textures/tiles/red_bed_foot_up.png": {
+      "size": 155,
+      "sha256": "dcc568007d126acdc908de305925e84e993391b933e733a0dc55b76d4d968418"
+    },
+    "assets/textures/tiles/red_bed_foot_west.png": {
+      "size": 156,
+      "sha256": "2c272604f030ae4450005e21c4fc1a996230883e56f6df2d96d9b4b745d332a5"
+    },
+    "assets/textures/tiles/red_bed_head_east.png": {
+      "size": 156,
+      "sha256": "2c272604f030ae4450005e21c4fc1a996230883e56f6df2d96d9b4b745d332a5"
+    },
+    "assets/textures/tiles/red_bed_head_leg_0_down.png": {
+      "size": 191,
+      "sha256": "ed5d0d8f134b16dbbfb44748b73fce429e768046e99983107f56e10a6d134a40"
+    },
+    "assets/textures/tiles/red_bed_head_leg_0_east.png": {
+      "size": 186,
+      "sha256": "dc74918b8b658cc32110b986d50c318a7d560666e01ef57953680a9aacf1380f"
+    },
+    "assets/textures/tiles/red_bed_head_leg_0_north.png": {
+      "size": 191,
+      "sha256": "1fdc80806950a78bbd554f2530a9f311bf4a3b943dd3e8550a8e2dff4065c9df"
+    },
+    "assets/textures/tiles/red_bed_head_leg_0_south.png": {
+      "size": 189,
+      "sha256": "ba519824b2477a10a8eab8fed4d4c0b7c5c5b03d66cec84ef72bab7cee5cdcf4"
+    },
+    "assets/textures/tiles/red_bed_head_leg_0_west.png": {
+      "size": 181,
+      "sha256": "685b820607e1c1323eae0a67c7b2e51e75812579df5a9085a8ce592c87ca2d6a"
+    },
+    "assets/textures/tiles/red_bed_head_leg_1_down.png": {
+      "size": 182,
+      "sha256": "eed2cd044882177d444900004dfc06757e3b255d9cd8f71d6125e29c7365b2f2"
+    },
+    "assets/textures/tiles/red_bed_head_leg_1_east.png": {
+      "size": 185,
+      "sha256": "899112cde20f800ae02fe7bad18d5680935e210f4264c4b99253d94d1c96ca2b"
+    },
+    "assets/textures/tiles/red_bed_head_leg_1_north.png": {
+      "size": 178,
+      "sha256": "5d4941b6678d6eab86f61aecbb72c0fd08693462190c3425c0796ec8336d11f8"
+    },
+    "assets/textures/tiles/red_bed_head_leg_1_south.png": {
+      "size": 175,
+      "sha256": "cc10dcd2a03c5a15f373f6af692954026453e58852b9a25e53fceb6f8376d3b7"
+    },
+    "assets/textures/tiles/red_bed_head_leg_1_west.png": {
+      "size": 180,
+      "sha256": "c2f68757402d7c0fe94af2f7fd2848d9857567b638f08d7e61fb904596cb5b1c"
+    },
+    "assets/textures/tiles/red_bed_head_up.png": {
+      "size": 212,
+      "sha256": "f3e1d75892e7e4d84a6ff7ac295f9d1dda4b4f45d4d5fac9d4ca1e3d5f428df4"
+    },
+    "assets/textures/tiles/red_bed_head_west.png": {
+      "size": 156,
+      "sha256": "2c272604f030ae4450005e21c4fc1a996230883e56f6df2d96d9b4b745d332a5"
+    },
+    "assets/textures/tiles/red_wool.png": {
+      "size": 157,
+      "sha256": "94328ee8e043a17bc3c1f25c299ee737562f68a5a531f418850b4ed6cd121aab"
+    },
+    "assets/textures/tiles/sand.png": {
+      "size": 315,
+      "sha256": "d1023923438dbdadafe3c6984ed673d357e9e4faffc507dd6c6497f4e41d60c4"
+    },
+    "assets/textures/tiles/sandstone.png": {
+      "size": 287,
+      "sha256": "f68ed0ddd6a7c06951e59d4d5a29c796aa58f883d91fd76fb55bd48a862b4d3d"
+    },
+    "assets/textures/tiles/sandstone_bricks.png": {
+      "size": 191,
+      "sha256": "334a80f175150dde5be3f8191e2d81e0f670da22940a494a975d292dbf70bbd6"
+    },
+    "assets/textures/tiles/shroomlight.png": {
+      "size": 314,
+      "sha256": "d2c2abaa93f0be8185c7f609855e7ee2bb5c1378d4c837a9428923a2b153daac"
+    },
+    "assets/textures/tiles/shulker_box_bottom.png": {
+      "size": 247,
+      "sha256": "be5fcb507677b7516e956c7047985a722bc4740017469c94b1d9754c393760c2"
+    },
+    "assets/textures/tiles/shulker_box_east.png": {
+      "size": 305,
+      "sha256": "482fcfff2a29051914d74ad35d77266585e5da738a427fdd66720c829350a1b7"
+    },
+    "assets/textures/tiles/shulker_box_north.png": {
+      "size": 307,
+      "sha256": "246bf0bd01fd71819c0407a9337f2f9f919bd69a36329562f385d6fd9ede41ce"
+    },
+    "assets/textures/tiles/shulker_box_side.png": {
+      "size": 306,
+      "sha256": "4e3e9f08bd0c431a9f156472deeb7bb109eee49992b37a00777dce6d56f65473"
+    },
+    "assets/textures/tiles/shulker_box_south.png": {
+      "size": 320,
+      "sha256": "1e895e00bb6b1c139744caf8cb190bc023bd4e8d313c8561ba6cc4aff41f5ef7"
+    },
+    "assets/textures/tiles/shulker_box_top.png": {
+      "size": 264,
+      "sha256": "c80a4131d88dfe025c10599053dc779a894f8186c8e7a6a55434c78cafa69930"
+    },
+    "assets/textures/tiles/smooth_stone.png": {
+      "size": 319,
+      "sha256": "0265afbff1be92fee00688186a6a5cba5f3f36711b855fbd595c48846292e5d6"
+    },
+    "assets/textures/tiles/snow.png": {
+      "size": 316,
+      "sha256": "12e649e31e20c1e9580d4e8d047eb7e2253459e4f07756d7d1936b9f71588e82"
+    },
+    "assets/textures/tiles/soul_sand.png": {
+      "size": 258,
+      "sha256": "f8a865e6cc381421d56d13ac55bd202dc23f484f3a4d4e84e6e29dd4e7d38107"
+    },
+    "assets/textures/tiles/soul_soil.png": {
+      "size": 310,
+      "sha256": "daa4b4a5891e146a29f668a197cf418ea017a4a1d0771771a3650aa59982fa0d"
+    },
+    "assets/textures/tiles/spawner.png": {
+      "size": 199,
+      "sha256": "8d0b9831ff04ca3ffa75d80e881c99cf8ef046ff8f45f82dab361d9cd7454ddb"
+    },
+    "assets/textures/tiles/spruce_leaves.png": {
+      "size": 359,
+      "sha256": "18b92ea474b9cd1e8eaf4d0b4da1849ab3e0bf48c00b243f0ad1c07082a54183"
+    },
+    "assets/textures/tiles/spruce_log_side.png": {
+      "size": 264,
+      "sha256": "6b90b1659dab8cebc5f86602754dd0b7ddfd843250bfd8c8a41f6fb286dbebe8"
+    },
+    "assets/textures/tiles/spruce_log_top.png": {
+      "size": 247,
+      "sha256": "edc6b4344b5b253737777fd9e8ac6172c697f9ea6e7ec84befcf23349c19a687"
+    },
+    "assets/textures/tiles/spruce_planks.png": {
+      "size": 193,
+      "sha256": "2363334a0f5f1197076dca81739791ea2664dbc6fbee063d658631c7b85689b0"
+    },
+    "assets/textures/tiles/stone.png": {
+      "size": 336,
+      "sha256": "b5a497df4a80242b2d0c693b7c58b5a9299e4d896ffc30c7ddcf6976ffd8b8ba"
+    },
+    "assets/textures/tiles/stone_bricks.png": {
+      "size": 180,
+      "sha256": "b7b75f333f2c4b49326badb854fe2a14763e419664dfb423f451ab97f4e83536"
+    },
+    "assets/textures/tiles/terracotta.png": {
+      "size": 297,
+      "sha256": "d41fb382b212d29ce2bc87a9688c1396cfb233af2b9be04ac1358dfe95653a03"
+    },
+    "assets/textures/tiles/tnt_bottom.png": {
+      "size": 177,
+      "sha256": "e1c090901dc7d1c0b2f289d51553820a332601f2f0be18a276ddad9e6d712cef"
+    },
+    "assets/textures/tiles/tnt_side.png": {
+      "size": 209,
+      "sha256": "ca4ac3ef1529ad06f45e427ef8f56804154b9b8009605d1a230cc04557c632dc"
+    },
+    "assets/textures/tiles/tnt_top.png": {
+      "size": 221,
+      "sha256": "fb45a8a5d2cad6132ed42de1709101eaf609efd61e9b63fe096a43cdff042e35"
+    },
+    "assets/textures/tiles/torch.png": {
+      "size": 112,
+      "sha256": "8f2aa1a92af110d6e8a73d6bbf8eae4c8bbb08459cdc5ed54982140bc6add292"
+    },
+    "assets/textures/tiles/warped_nylium_side.png": {
+      "size": 352,
+      "sha256": "afce4dd0d438219449a6b2610ece3a7d299113a931fb69a517a0fbac8f620959"
+    },
+    "assets/textures/tiles/warped_nylium_top.png": {
+      "size": 333,
+      "sha256": "6d37d9a2cbf7142ea4a3394b6ecddcc2792d0aca7987919bc6988033cc7b2b70"
+    },
+    "assets/textures/tiles/warped_planks.png": {
+      "size": 291,
+      "sha256": "ebee47319ee45b7df54ecd68b108722d38f55f5626463578fed6720a541c1dbe"
+    },
+    "assets/textures/tiles/warped_stem_side.png": {
+      "size": 305,
+      "sha256": "91a99810e181a65035c662c28fa8e7f2238c588fa4153d2605d27e080e41ef52"
+    },
+    "assets/textures/tiles/warped_stem_top.png": {
+      "size": 263,
+      "sha256": "acbacbc92258cba337f3dc47ad3adabe320fb87eca589100c45daa22719c3e30"
+    },
+    "assets/textures/tiles/warped_wart_block.png": {
+      "size": 329,
+      "sha256": "ee0a91022f632431e833dc51247d28e9f19aa9bd831059bed31ec25563613c7f"
+    },
+    "assets/textures/tiles/water.png": {
+      "size": 312,
+      "sha256": "88955064eeefcd1beaece5afafd6a30f51e244aae1c1582c660090ee6b51adba"
+    },
+    "assets/textures/tiles/white_bed_foot_east.png": {
+      "size": 156,
+      "sha256": "af7637ae7f937b7af53ff0112f0278f5170b70edf6dda45b7ae441dec2fb5b6c"
+    },
+    "assets/textures/tiles/white_bed_foot_leg_0_down.png": {
+      "size": 186,
+      "sha256": "a8a2cb6e127a4dd3553c440ecda749e751e11e07019fb6fb45ab9a66ca165769"
+    },
+    "assets/textures/tiles/white_bed_foot_leg_0_east.png": {
+      "size": 188,
+      "sha256": "0d1083976c20dcb6561c2718528155e0af183145f9980316805a208bb0c0b2e3"
+    },
+    "assets/textures/tiles/white_bed_foot_leg_0_north.png": {
+      "size": 192,
+      "sha256": "694e606bbc125aa36d7723bb74be586bdfcf71a18189961269e4f87df332098a"
+    },
+    "assets/textures/tiles/white_bed_foot_leg_0_south.png": {
+      "size": 176,
+      "sha256": "b2e00beaa0cb950063e141ed862dbd086fa8b24d947db89525810ccd4ee6220c"
+    },
+    "assets/textures/tiles/white_bed_foot_leg_0_west.png": {
+      "size": 170,
+      "sha256": "2394d5b395cc00a1bf2fc6157f143216fac80b5b003113840b84f115b454a799"
+    },
+    "assets/textures/tiles/white_bed_foot_leg_1_down.png": {
+      "size": 162,
+      "sha256": "fc5f44a7b3125de974a552201a1827bd8fd59a3fb22d48393c4c6e9f050bed6d"
+    },
+    "assets/textures/tiles/white_bed_foot_leg_1_east.png": {
+      "size": 191,
+      "sha256": "e396f9b5e2be8aa60fdb320257d2c27cdd87f9f79096834c56c14ad2c3a03270"
+    },
+    "assets/textures/tiles/white_bed_foot_leg_1_north.png": {
+      "size": 180,
+      "sha256": "e2a64e6b68aeaebf3c228181a1edfa1b7ca329f3c936e0698cae12ff96938593"
+    },
+    "assets/textures/tiles/white_bed_foot_leg_1_south.png": {
+      "size": 174,
+      "sha256": "9a434a24e8ff953515cb1339fc747a411b9c911dbd60bf52458e0529119e2bdc"
+    },
+    "assets/textures/tiles/white_bed_foot_leg_1_west.png": {
+      "size": 185,
+      "sha256": "abbacf643cd4b360fa6f68ee06ab2b334630c126df8ab3a060f873f8d4d46553"
+    },
+    "assets/textures/tiles/white_bed_foot_south.png": {
+      "size": 156,
+      "sha256": "af7637ae7f937b7af53ff0112f0278f5170b70edf6dda45b7ae441dec2fb5b6c"
+    },
+    "assets/textures/tiles/white_bed_foot_up.png": {
+      "size": 155,
+      "sha256": "467ec1286c7a19662b3cb17345f9937c4736b999c61963101d0ea1831fe7a425"
+    },
+    "assets/textures/tiles/white_bed_foot_west.png": {
+      "size": 156,
+      "sha256": "af7637ae7f937b7af53ff0112f0278f5170b70edf6dda45b7ae441dec2fb5b6c"
+    },
+    "assets/textures/tiles/white_bed_head_east.png": {
+      "size": 156,
+      "sha256": "af7637ae7f937b7af53ff0112f0278f5170b70edf6dda45b7ae441dec2fb5b6c"
+    },
+    "assets/textures/tiles/white_bed_head_leg_0_down.png": {
+      "size": 188,
+      "sha256": "573a4e2cc35823053acf4d1e54b8deff2990f231624f5e7f55c0a0a8dd1bf624"
+    },
+    "assets/textures/tiles/white_bed_head_leg_0_east.png": {
+      "size": 192,
+      "sha256": "3ba6d013c2a0fdd78a313ecb2797785e3fcc733eb74b672d5fc40243432ea223"
+    },
+    "assets/textures/tiles/white_bed_head_leg_0_north.png": {
+      "size": 192,
+      "sha256": "7c48048b9e3b18dc19be24968b18eddbd2b67c0bd2217715450a47390d11e212"
+    },
+    "assets/textures/tiles/white_bed_head_leg_0_south.png": {
+      "size": 186,
+      "sha256": "77144632038a63b349de40462b51c1b16d5ee1995703a5c7eb77ba9fcf15f1d5"
+    },
+    "assets/textures/tiles/white_bed_head_leg_0_west.png": {
+      "size": 174,
+      "sha256": "719c87e959c6e881e5b49efc2eb659e9ec8cdb5eabd6e93109919cda8dfb0dec"
+    },
+    "assets/textures/tiles/white_bed_head_leg_1_down.png": {
+      "size": 194,
+      "sha256": "04c9604c061ac148a22893bdda1ff12263412dc305228cd9aa3693ea6dcc6c53"
+    },
+    "assets/textures/tiles/white_bed_head_leg_1_east.png": {
+      "size": 185,
+      "sha256": "8922e2174721f1cfedcf7bb176751059cd576d67804bcc15713bea85478bb84f"
+    },
+    "assets/textures/tiles/white_bed_head_leg_1_north.png": {
+      "size": 174,
+      "sha256": "0373a0348455108bf83034745dea316053b9440a2a3fd2f45cc94aaa2c15015c"
+    },
+    "assets/textures/tiles/white_bed_head_leg_1_south.png": {
+      "size": 185,
+      "sha256": "f6be974186f738d5b14e0d202a3cf01bb83341e3019d2fd052bbe3b124ba3b7d"
+    },
+    "assets/textures/tiles/white_bed_head_leg_1_west.png": {
+      "size": 184,
+      "sha256": "aacaad31e6ed03bec1da2ed286086d77e64614f01c77ba0f33edec4e6d419ac3"
+    },
+    "assets/textures/tiles/white_bed_head_up.png": {
+      "size": 208,
+      "sha256": "10330f7cfb71dc4b54ee7bd07bb9e8af8d9bff14a55af82257b0710960823f44"
+    },
+    "assets/textures/tiles/white_bed_head_west.png": {
+      "size": 156,
+      "sha256": "af7637ae7f937b7af53ff0112f0278f5170b70edf6dda45b7ae441dec2fb5b6c"
+    },
+    "assets/textures/tiles/wither_skeleton_skull_back.png": {
+      "size": 263,
+      "sha256": "52a619a4b2aa8e0262593b25f2d320aec59ba8ca214d0a4e01872e695eba8645"
+    },
+    "assets/textures/tiles/wither_skeleton_skull_front.png": {
+      "size": 275,
+      "sha256": "7e412e9a02a2e03962631702706c1caa91f748e03b44435e3a2e33df5224d90d"
+    },
+    "assets/textures/tiles/wither_skeleton_skull_side.png": {
+      "size": 257,
+      "sha256": "d3b158419a67fb299509f621936432a9633f079dc2de77db4f0441fbe6cb71c3"
+    },
+    "assets/textures/tiles/wither_skeleton_skull_top.png": {
+      "size": 255,
+      "sha256": "8aad8026c0f69a8686c719f30e7af7092aa0521bef08a871f07df35011b04a19"
+    },
+    "assets/textures/tiles/wool.png": {
+      "size": 156,
+      "sha256": "28604712b4d9a45acb2d0c2acb483d274675866ec6479f999d8322734ee3d4d9"
+    },
+    "assets/textures/tiles/yellow_bed_foot_east.png": {
+      "size": 160,
+      "sha256": "92a7f3a90c90412879f7c0c7876cd5ae78f3b04b233ba8ec5ea47e0c0984cc63"
+    },
+    "assets/textures/tiles/yellow_bed_foot_leg_0_down.png": {
+      "size": 180,
+      "sha256": "42dceb01ac1b69d28ad905641307e6f725219215c5d06269c9b6f8699e1f4b68"
+    },
+    "assets/textures/tiles/yellow_bed_foot_leg_0_east.png": {
+      "size": 172,
+      "sha256": "b334aebe250700c1daa6dc85c463932c1ec18365265879e427cea743252bc386"
+    },
+    "assets/textures/tiles/yellow_bed_foot_leg_0_north.png": {
+      "size": 180,
+      "sha256": "976174600ba9611cd75e0b4986f78f52783fd164d81525644688d3f5bfb20508"
+    },
+    "assets/textures/tiles/yellow_bed_foot_leg_0_south.png": {
+      "size": 185,
+      "sha256": "fa44644c02c3d93d700c8fc33afdaec35f99d6d724e3af068aab675621a4db4e"
+    },
+    "assets/textures/tiles/yellow_bed_foot_leg_0_west.png": {
+      "size": 175,
+      "sha256": "964a6fcb319bb47e58e422652f9a935f9dbe3f4b32d88405b235a58da43fa773"
+    },
+    "assets/textures/tiles/yellow_bed_foot_leg_1_down.png": {
+      "size": 191,
+      "sha256": "88ec5b96136cbdf73562ab79e000a3a59d1eddbe1b3b120acd724b72a740a0c7"
+    },
+    "assets/textures/tiles/yellow_bed_foot_leg_1_east.png": {
+      "size": 185,
+      "sha256": "3f02138ba87d28e607b3183a3b9ed44ac6fc0c1f873f59d483f374fdf5f8eada"
+    },
+    "assets/textures/tiles/yellow_bed_foot_leg_1_north.png": {
+      "size": 176,
+      "sha256": "9db96250aeaae3366caeaef7bdb1086efe37667abce02f64701c477fe8ac0389"
+    },
+    "assets/textures/tiles/yellow_bed_foot_leg_1_south.png": {
+      "size": 199,
+      "sha256": "030d0673b7a48ff12bf1310f70397f1a1a7f5b587ed8146f37eb184351e2bcdd"
+    },
+    "assets/textures/tiles/yellow_bed_foot_leg_1_west.png": {
+      "size": 180,
+      "sha256": "6d3b6d552f017f56f741a3146a29e93eb199838a6886b70ca27031648887961a"
+    },
+    "assets/textures/tiles/yellow_bed_foot_south.png": {
+      "size": 160,
+      "sha256": "92a7f3a90c90412879f7c0c7876cd5ae78f3b04b233ba8ec5ea47e0c0984cc63"
+    },
+    "assets/textures/tiles/yellow_bed_foot_up.png": {
+      "size": 162,
+      "sha256": "44a75c3ddbdaea91153148fbf344703e0cd1f80cc36c70100e2138b3e7e23687"
+    },
+    "assets/textures/tiles/yellow_bed_foot_west.png": {
+      "size": 160,
+      "sha256": "92a7f3a90c90412879f7c0c7876cd5ae78f3b04b233ba8ec5ea47e0c0984cc63"
+    },
+    "assets/textures/tiles/yellow_bed_head_east.png": {
+      "size": 160,
+      "sha256": "92a7f3a90c90412879f7c0c7876cd5ae78f3b04b233ba8ec5ea47e0c0984cc63"
+    },
+    "assets/textures/tiles/yellow_bed_head_leg_0_down.png": {
+      "size": 178,
+      "sha256": "6fc009667c0a399b08dfa407e2c8066aaf62c6da79e531ea5e4daf7e65a390a1"
+    },
+    "assets/textures/tiles/yellow_bed_head_leg_0_east.png": {
+      "size": 185,
+      "sha256": "eb990d882a36885e7f18c9b358b9bff7f150b517478cda99b050b9579106cf20"
+    },
+    "assets/textures/tiles/yellow_bed_head_leg_0_north.png": {
+      "size": 188,
+      "sha256": "bfb4ebceb8e2a468d46fb6f34beaff4d219ff5beb24fd4240ba47e41e7467f1c"
+    },
+    "assets/textures/tiles/yellow_bed_head_leg_0_south.png": {
+      "size": 187,
+      "sha256": "7fe4bb24d7f79e044bb9f9940bb0a036c1c55db6cfec86d4868eadc2eb382dc3"
+    },
+    "assets/textures/tiles/yellow_bed_head_leg_0_west.png": {
+      "size": 181,
+      "sha256": "0e0df2764b2ccbc397b0be93d3ee79968499b2245953ca1adf735ebdadc9ef5d"
+    },
+    "assets/textures/tiles/yellow_bed_head_leg_1_down.png": {
+      "size": 177,
+      "sha256": "ad211e3b3e4a47b2d11eddbe62b942468950f6e7c378d9b6417dea1cdd4c1853"
+    },
+    "assets/textures/tiles/yellow_bed_head_leg_1_east.png": {
+      "size": 191,
+      "sha256": "013888d9ba591cc5407010a1d19b92c57b77e2cbbbe9948ee0f237b4b959ab26"
+    },
+    "assets/textures/tiles/yellow_bed_head_leg_1_north.png": {
+      "size": 188,
+      "sha256": "cde31de0edbafef81ed44d269ce133068ed5c76e923d57af93f43343e1d7ec31"
+    },
+    "assets/textures/tiles/yellow_bed_head_leg_1_south.png": {
+      "size": 198,
+      "sha256": "b218331768bef70339113ffd9f78419ee99c4e4804e5e75dafe823751a499a46"
+    },
+    "assets/textures/tiles/yellow_bed_head_leg_1_west.png": {
+      "size": 187,
+      "sha256": "595cef66f23939c92f0e133eecf1ae6232d7d5f10df2e766aec7af85da8bbe58"
+    },
+    "assets/textures/tiles/yellow_bed_head_up.png": {
+      "size": 219,
+      "sha256": "3e65775a3eef6bde2ea2aaaca46fecd17c38ec86df165f1e19aa968aca81b442"
+    },
+    "assets/textures/tiles/yellow_bed_head_west.png": {
+      "size": 160,
+      "sha256": "92a7f3a90c90412879f7c0c7876cd5ae78f3b04b233ba8ec5ea47e0c0984cc63"
+    },
+    "assets/textures/ui/armor_empty.png": {
+      "size": 147,
+      "sha256": "415758917b25744f56b2d774a78ebf2ce0d973fbf4428b5ece775c42322ce07b"
+    },
+    "assets/textures/ui/armor_full.png": {
+      "size": 164,
+      "sha256": "416889ba99a975f5250f08459c7c10122d11ed958e74d6c9af65e0f46762931b"
+    },
+    "assets/textures/ui/armor_half.png": {
+      "size": 180,
+      "sha256": "7667aa3b33278392b237450f710f94565a7d4f0df7615ad7e927e3d44c0e4e1f"
+    },
+    "assets/textures/ui/end_city_banner_icon.png": {
+      "size": 482,
+      "sha256": "38232498502019c68b40f8e7b128c6ed0bad59f721783bba207d6dc797f72aed"
+    },
+    "assets/textures/ui/heart_empty.png": {
+      "size": 148,
+      "sha256": "3e15b336d9b21ad158f163afafd2ba6da0b4c71ed288f4aef78de9b9bc9c5004"
+    },
+    "assets/textures/ui/heart_full.png": {
+      "size": 180,
+      "sha256": "8bb725b3d93099b6a4373e0d1da475903257dd626dde90b1d4fb449cb0eef6d1"
+    },
+    "assets/textures/ui/heart_half.png": {
+      "size": 192,
+      "sha256": "838b222b0a337bc1b2081259d8adfc92ca6f84141f077e6a7ce302f01e98403d"
+    },
+    "assets/textures/ui/rpi_crosshair.png": {
+      "size": 182,
+      "sha256": "b03f96b22de43fd935d86875962906b9b47ec177c8c9890fdabb077d927e5e00"
+    },
+    "assets/textures/villagers/armorer.png": {
+      "size": 686,
+      "sha256": "acef123a2827f9a8548b6a547d028eb3ff5048abcb38192aa5847dd044800f01"
+    },
+    "assets/textures/villagers/butcher.png": {
+      "size": 688,
+      "sha256": "d3b46052c31f33b2f66d5f540a5a25814fb19e3db86977a39abb55c2c027ee38"
+    },
+    "assets/textures/villagers/cartographer.png": {
+      "size": 695,
+      "sha256": "0cf5de0cf95735387239eb2c350fc13bee7d0d1498876ce809f84093199622ba"
+    },
+    "assets/textures/villagers/cleric.png": {
+      "size": 686,
+      "sha256": "724fb11123e911569eaf0bae2a29174a221839faa3a9818d3d00f92f3a211e11"
+    },
+    "assets/textures/villagers/farmer.png": {
+      "size": 690,
+      "sha256": "756bf9769574f00fcc2c8c82b91aebf49ac5ac1c0ced404de9cdfded0092228a"
+    },
+    "assets/textures/villagers/fisherman.png": {
+      "size": 691,
+      "sha256": "b9099dacbd6ba83662834eb5213fccf5bcf95dcff285fa131a77a058f32f7fd0"
+    },
+    "assets/textures/villagers/fletcher.png": {
+      "size": 688,
+      "sha256": "15878725ed087462c6da118c3abe8f365a8a241bc6c5c254f2428c7ed808f30b"
+    },
+    "assets/textures/villagers/leatherworker.png": {
+      "size": 690,
+      "sha256": "d935ad678d15a3c49cf58dca916479e87c31ad53bbcdd7ae7ae45bafe2953297"
+    },
+    "assets/textures/villagers/librarian.png": {
+      "size": 690,
+      "sha256": "9258daab293de4bcb22f179fd592009f791e4d4afc4bbafdae0887d67bebd7a8"
+    },
+    "assets/textures/villagers/mason.png": {
+      "size": 685,
+      "sha256": "249011e7102e31b7470ff4ad4463d3e931e97defa4dfb5560d01c5331c82ef54"
+    },
+    "assets/textures/villagers/nitwit.png": {
+      "size": 687,
+      "sha256": "745a220c2c92548fcba96e292a6584eae51e394cf3a80fea58268cd3d87fe4a7"
+    },
+    "assets/textures/villagers/shepherd.png": {
+      "size": 688,
+      "sha256": "dc3f901a0190c15d3c19697b2d5539160b0fdf702ef566dfd93fb959313dee31"
+    },
+    "assets/textures/villagers/toolsmith.png": {
+      "size": 682,
+      "sha256": "21f143645a96156b18b6f643fba2c479f4699147e59cf1413fdeb82c7fc8cb0b"
+    },
+    "assets/textures/villagers/weaponsmith.png": {
+      "size": 693,
+      "sha256": "2771e090d2248f965b7706dd6d5266712ebba78e8ecc4dcee929fcc936c91857"
+    },
+    "atlas.py": {
+      "size": 1070,
+      "sha256": "d1fdeecd78ca22b0358284ad9a01ba4375d436849c7e065ce61f0b0444ad477f"
+    },
+    "atmosphere.py": {
+      "size": 20530,
+      "sha256": "a2cc2f845aa02944bb574f0db2684d9a7f04e7da76d5f6e9ac8aa74218d007c4"
+    },
+    "audio_manager.py": {
+      "size": 32042,
+      "sha256": "d81af0ce0415061592cc4be32af6e2994d59237c32bdce99bf3feec71f6c8575"
+    },
+    "bed_explosions.py": {
+      "size": 5528,
+      "sha256": "8c16b3618e6cbcd70537a67597aab4fe2dbce2d9d58bb026bcafc085265bd532"
+    },
+    "bed_model.py": {
+      "size": 1388,
+      "sha256": "3b185982f19f8f5341ef185b8e679af1fa665888bd8eff1f906d3c57152d2c18"
+    },
+    "block_lighting.py": {
+      "size": 19773,
+      "sha256": "d667e724600d38fca1eb23e7230e6f0bdd663dc0b64b4c2348259bae1d87fd7b"
+    },
+    "block_types.py": {
+      "size": 51538,
+      "sha256": "55bd31e8922348ac90cbd7aa34d815467a71186f423c9da069c214594f311913"
+    },
+    "boat_passengers.py": {
+      "size": 17012,
+      "sha256": "8f427423f77a342da289d21c3d6b4158a0bdd8836ffd7b20d81951f208bcc85f"
+    },
+    "boat_physics.py": {
+      "size": 25125,
+      "sha256": "53cbfd1b618382e076c4de50113e8fdd25e3160b803a491b4c5971b156de0bcb"
+    },
+    "boat_visuals.py": {
+      "size": 4924,
+      "sha256": "15aca4282b0b70193e3c3357d57ea8960d05e7b9c9191465b539ac633c062fcc"
+    },
+    "boats.py": {
+      "size": 13219,
+      "sha256": "6bfcc67ed38ae3022b67c0cc54d597c45eb7cf88985c703fe3ef5bf6424245fe"
+    },
+    "burning_visuals.py": {
+      "size": 14454,
+      "sha256": "b5dd3357dcdd165cd10d8571f34ed09aa2ba017caa3f72451d51d19e10229d3a"
+    },
+    "chorus_support.py": {
+      "size": 9278,
+      "sha256": "b6ad8ab63bb1f94bde7b84fa0690aca9a66908077f4be1bdfe15776f6e7467bc"
+    },
+    "chorus_teleport.py": {
+      "size": 4332,
+      "sha256": "8dbce3fee95a91741229754f1f8f1e60564dddb6e0843e3f1636e172464f7239"
+    },
+    "chunk.py": {
+      "size": 6180,
+      "sha256": "f417e5542b2ba37b500fadae20397e85298118301d2b3e0829168e010af6a5c2"
+    },
+    "chunk_renderer.py": {
+      "size": 26538,
+      "sha256": "f908ad346906a7a16a345fb00897cb2c325ef4672c15adbf9892394bdeee75e2"
+    },
+    "creature_shapes.py": {
+      "size": 6924,
+      "sha256": "05a2f0ab999f79089090732e8147a7b7d34892d9dda242f0404302a8729a0701"
+    },
+    "door_visuals.py": {
+      "size": 18625,
+      "sha256": "f8be47041d5995ea4e7b54a2f493cc6b16fbeb34acc5bd1522124290d66df950"
+    },
+    "dragon_death_visuals.py": {
+      "size": 4137,
+      "sha256": "f1692abaa679d1ec6f3a1d47dcd936fe39fe686aab5524fed67455456dee1c67"
+    },
+    "end.py": {
+      "size": 20315,
+      "sha256": "0b90f8209c4039c32c4dff174e2ff5b25262269d3732da23b0027d0ca2d29145"
+    },
+    "end_block_models.py": {
+      "size": 6235,
+      "sha256": "7ccfde37af539009bf46a27765186209479195dba3422418fa410e74284c7931"
+    },
+    "end_boss.py": {
+      "size": 33767,
+      "sha256": "2cbe220d30ac4917eb208239eb437be437a2dab8ac929b262a9c47c5c962fb98"
+    },
+    "end_city_block_models.py": {
+      "size": 1793,
+      "sha256": "f329d0475f844c1508b3039e42156bd0f355859197f5c535ef2e69559b744457"
+    },
+    "end_city_decor_models.py": {
+      "size": 1821,
+      "sha256": "625e10031251b183eba3ec7c80e4b3602605917fcb29a5293de6dfb605fc654a"
+    },
+    "end_city_save_compat.py": {
+      "size": 8813,
+      "sha256": "d5e343c4c27ee80fb6d2b9b7f14bdb3a9e9fbd9e15779d97473fe22881ced664"
+    },
+    "end_credits.py": {
+      "size": 6626,
+      "sha256": "d16a0833927a8ce53f7c391ab2bc1e0f7fbb75c6c4ce2cd7451fa8b4ea8972ca"
+    },
+    "end_crystal_targeting.py": {
+      "size": 3859,
+      "sha256": "114f2219910370ef0d367325d1c7c538c58144cf0adb24be3d25d83ebbbcd619"
+    },
+    "end_mob_combat.py": {
+      "size": 14029,
+      "sha256": "5078cc23d1eed5a1da47340237150469e1a745a656ac2f0c2628279bb48282ce"
+    },
+    "end_object_visuals.py": {
+      "size": 12877,
+      "sha256": "9032aa572c96294bab6feb635d5affcbee3baa9d79ceba28ec48899a31cf0b0f"
+    },
+    "end_portals.py": {
+      "size": 2626,
+      "sha256": "1e78da625447323425c35960a05dfdc0e50b3bb9a5cbc14616f20fc38d9bc6b3"
+    },
+    "end_progress.py": {
+      "size": 5976,
+      "sha256": "67dae2c6b724769f6af85e27ab279aa7dffe395f94bc9756479f33d381c39452"
+    },
+    "end_structures.py": {
+      "size": 8191,
+      "sha256": "4abc655591ef0a8e502fb86b39e51130c603568e1b160a0660a3d75af4dc1903"
+    },
+    "end_victory.py": {
+      "size": 7797,
+      "sha256": "d925450a0ee19f9f0f8936a509265c9630e09184f85ea2bf3d410a82f66c4c71"
+    },
+    "enderman_blocks.py": {
+      "size": 17056,
+      "sha256": "b3be96b63c5625a526d87651a1d7024d1c63011ddc4b8821f9a0883703258ccf"
+    },
+    "explosive_visuals.py": {
+      "size": 18776,
+      "sha256": "39620334b69d5fb9092fcdf05d0fa2439a11e95c25b6fdaf4a7a0e56e74d3363"
+    },
+    "explosives.py": {
+      "size": 48832,
+      "sha256": "2126b27bbe057e32184adc4a43fd0a680e5a943c2a4815abf22c7d6162dd5ffe"
+    },
+    "face_material_map.py": {
+      "size": 5855,
+      "sha256": "d768ec46c68127c6fd5defcfc856c20b617f978a5c45f569009791882f2b2277"
+    },
+    "falling_block_visuals.py": {
+      "size": 2627,
+      "sha256": "677e380e585fbf285d6cc90b637092b7fca51d85d4f0776dc0540b9f6256a115"
+    },
+    "falling_blocks.py": {
+      "size": 14504,
+      "sha256": "c0674510e1ab2e3d3291463fa8708dc8ad2644c0f2f3b5bff49c76b59e086693"
+    },
+    "first_person_viewmodel.py": {
+      "size": 20425,
+      "sha256": "fe6b309e727b6641d9bf15ecc3dfd486997e8871cbbd249e0b84b526975ee43f"
+    },
+    "furnace.py": {
+      "size": 6301,
+      "sha256": "a986fa8c4388da8ee02093da41a9cbc93d38b723a1f25009f75dd902186dd6d5"
+    },
+    "gear_meshes.py": {
+      "size": 3254,
+      "sha256": "df67e4c8075f64bb23f19c56666a46632c8fe0aa5b439013b5817b6ca9f71b22"
+    },
+    "glass_pane_model.py": {
+      "size": 2958,
+      "sha256": "b075d32b986cfea528bfe2d404e503f1a5f5311913a2e4c92b27fb95acaea82b"
+    },
+    "greedy_mesher.py": {
+      "size": 74543,
+      "sha256": "a66107d2f89f28df76af4f0f7ea1f482c056f8a6d69d056031f9d056ae54db0d"
+    },
+    "interaction.py": {
+      "size": 233005,
+      "sha256": "2077f29bc67a50788898a7f939ed0291cc1d2e16a474ed8faf7b5e27d0185152"
+    },
+    "ios_cursor_diagnostics.py": {
+      "size": 9053,
+      "sha256": "d928a44f73b7361f478509126d443f33fd2be4b5ec8c37497af48649b49bc8ec"
+    },
+    "ios_diagnostics.json": {
+      "size": 53,
+      "sha256": "281740084aba645ab7c4fb97399103adddc45fb0c0bb8e1b721d4f73a9074925"
+    },
+    "ios_hashlib.py": {
+      "size": 7420,
+      "sha256": "92d02f34015468638d101c0ca4cfe4db3328d49d9c3df6d2023c95e5ac046ae2"
+    },
+    "ios_render_diagnostics.py": {
+      "size": 9047,
+      "sha256": "6af4a7dfab16575b70b407e04857ff2c8c467ffc8cc375d827b1f3df07245933"
+    },
+    "ios_runtime.py": {
+      "size": 24055,
+      "sha256": "1c51cd0986384ab275e992d9dcf491f40b0b0de06cbab4ee865dc3d3f49708f5"
+    },
+    "ios_shaders.py": {
+      "size": 4231,
+      "sha256": "e3685e3febb0163b78bace498c731b36eba77c85543478f8a97dc3dc7143c755"
+    },
+    "item_frames.py": {
+      "size": 5293,
+      "sha256": "b2ab328f952c6c45cc32a9bb2b7d637f7e37d24f1e13f254f267b1766019fb65"
+    },
+    "item_visuals.py": {
+      "size": 8201,
+      "sha256": "6110196e1ee718643d35d9d2f54aad76865dd444a8eb9c23d159e71327c26e79"
+    },
+    "leaf_decay.py": {
+      "size": 13441,
+      "sha256": "4f7191a4846d5147bc10d57a2289bc2998762a6140407155f421be33cd65bfb9"
+    },
+    "lod.py": {
+      "size": 2832,
+      "sha256": "df02b87361c46aeb44a09fe0cf840c4049ec76f3af923661c50175d51c6ffed7"
+    },
+    "loot.py": {
+      "size": 90904,
+      "sha256": "9b3c43d5f7b5a6f6e98024501e67f310ebd786d02f33f93ba5d7a07cadff7484"
+    },
+    "main.py": {
+      "size": 14104,
+      "sha256": "3cc5168517849b72aca8cb85f83653d74703e605f9ed81cf40830521f1ce22a1"
+    },
+    "minecraft_mob_models.py": {
+      "size": 5627,
+      "sha256": "bb09f6438ab67c0a85097819d26b8a051536adc269794c4828d8609d5b2d90c7"
+    },
+    "mineshafts.py": {
+      "size": 4787,
+      "sha256": "d488826bc0511428686f9f5429ad33dde9ac9e2b5e42d158ea6f32b11d7977bf"
+    },
+    "mob_blueprints.py": {
+      "size": 7385,
+      "sha256": "31dc4fe6fc38eff7081eec7307612bb30373f4ada32d6327bc046fcd3166cb51"
+    },
+    "mob_equipment.py": {
+      "size": 12907,
+      "sha256": "761b091db39a2344e4a528515f7150dbb94c38dfbb3d20485e26a33c66ddc65d"
+    },
+    "mob_seat_pose.py": {
+      "size": 2736,
+      "sha256": "e3eca44c7229c797f2c292ec30bcbefcdda340f3dd695f3827378e2f0211259c"
+    },
+    "mob_visuals.py": {
+      "size": 10736,
+      "sha256": "2958ca04a87f2ca1350df5d06879244340507e61179382035324dce7f633241b"
+    },
+    "mobs.py": {
+      "size": 255422,
+      "sha256": "ae22764108ebab8cb8fe64d8867b2c4d94a29770f8328eb5ed6d7cfb4bb76a83"
+    },
+    "mouse_capture.py": {
+      "size": 8548,
+      "sha256": "592f14cf0dee558cb9034b33b81173fc9953e4818de037d13f31ecf53356b6af"
+    },
+    "nether.py": {
+      "size": 49690,
+      "sha256": "1759f881dce461ad22035a1aba2aca1aa840d2012d9a5f0956d43a0f6f775b79"
+    },
+    "piglin_barter.py": {
+      "size": 6072,
+      "sha256": "dedfd0aff7473b4e3257855854b6b17023ab18da3f81aac82a17b059dff39eb1"
+    },
+    "player_armor_visuals.py": {
+      "size": 7421,
+      "sha256": "1d5dbfe16e244a67796a5e72a2fb8cf1de64bbe8325e3617457b3e422d62a2d3"
+    },
+    "player_collision.py": {
+      "size": 2144,
+      "sha256": "4a7f4d42db84ae051f7549c9c10a718d91f37efb68ad2e884129f3f6640ebe62"
+    },
+    "player_controller.py": {
+      "size": 65309,
+      "sha256": "75638a356b0f4603eff5af86804a4dc33cd0f736cae9152d1eff9e6cc441b2b7"
+    },
+    "player_projectiles.py": {
+      "size": 6704,
+      "sha256": "25552adebe1be00a6be6ec93fb83cd54a6bdbac501ac75f1e46ae2fe352c6a58"
+    },
+    "player_session.py": {
+      "size": 4772,
+      "sha256": "90b41bf3282930fdf41b7f73a05f19d81a5b60aa046417b76f29e8cead17b5ef"
+    },
+    "render_shaders.py": {
+      "size": 33759,
+      "sha256": "bb82749c6b3fe633921a94da5cd231b0c5442beadd503fe86295b89e7d1c8017"
+    },
+    "requirements.txt": {
+      "size": 27,
+      "sha256": "3e25ee444fce1d8776434e50e4441813c09dfdf5724f86139cd5b75d0efcca5d"
+    },
+    "rivers.py": {
+      "size": 11486,
+      "sha256": "ad4b9f028539e8ce20b031d97b1c28573bc36d6fbfe924c5bf79623dc8dfdf1e"
+    },
+    "savegame.py": {
+      "size": 50396,
+      "sha256": "25b4ce9cc92f7a23dc010e3bf3691cb14e189248572a121592e95e8d3a455bba"
+    },
+    "settings.py": {
+      "size": 35048,
+      "sha256": "a1ee7ce3b9160e260d8b521e33e815cfe5b8ba42a2a3dd192e523dae391b28f7"
+    },
+    "stations.py": {
+      "size": 19492,
+      "sha256": "0aef613dd30058e29b035089d583893eaf0212d1473fbd615fef70ba43157946"
+    },
+    "strongholds.py": {
+      "size": 7664,
+      "sha256": "80fe69b152116391ac7c43ee4a2002ee793adae6c1f1afbdf0e8620e5394d5c5"
+    },
+    "terrain.py": {
+      "size": 95849,
+      "sha256": "cfd8c8e57a86c7540d2698a6442d63fb186d8808cdb2e365d5d477ffa6dd1e54"
+    },
+    "ui.py": {
+      "size": 158692,
+      "sha256": "082ee81dec38feb491c4da368d56b7f27c7894778b298d071907562bd584f204"
+    },
+    "village_templates.py": {
+      "size": 2892,
+      "sha256": "004b4bce2024f8e18b74e81ac8201cecf80d4e10d0850f42b9101ecd4304b72a"
+    },
+    "villager_reputation.py": {
+      "size": 6458,
+      "sha256": "aa3974b1a080f2d43be2e88366d2bd3b90faf4b88e49346c074fbe514200d2e9"
+    },
+    "villagers.py": {
+      "size": 64133,
+      "sha256": "7294642f37bb1c561333a3f094a8dacaa4045d0521e520d0a42c295cc1f22099"
+    },
+    "voxel_raycast.py": {
+      "size": 3575,
+      "sha256": "288417f5979b458685a12e0191d9b68d5e19a2c47c4459787c84bb7ca305b747"
+    },
+    "water_surface.py": {
+      "size": 5938,
+      "sha256": "81396219f6cec048d0607fdd3dd14bf603501c6e9e56f4ccd6c4e0ed38bf0362"
+    },
+    "wither_ritual.py": {
+      "size": 1603,
+      "sha256": "5b3d6e29fa9157ba04702366a733034138524f65512cf5a836d13f608e9b9872"
+    },
+    "world.py": {
+      "size": 171654,
+      "sha256": "f155dd4b6691c928148a00c4f861e61ed8adce9a2e49adc7f75b8f3221382eaa"
+    },
+    "world_fire.py": {
+      "size": 26300,
+      "sha256": "faa269c860b8cbabd9c6fca6c44e5bf20cedc08b38221c281bc37df136289bf7"
+    },
+    "world_fire_visuals.py": {
+      "size": 11146,
+      "sha256": "3c349b0139ff1a0ee58cdad6e9809d55adfb5fb1475c13d37bd2795e065b533d"
+    },
+    "world_objects.py": {
+      "size": 16650,
+      "sha256": "c596b4e9b04ff56f9b89f0a507f1b17cbe17ac99d84940af21a4acf3cbd2fc2a"
+    }
+  },
+  "source_seed": 73421
+}

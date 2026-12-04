@@ -1,0 +1,10 @@
+{
+  "edition": "original",
+  "language": "en",
+  "resources": [
+    "end.txt",
+    "credits.json",
+    "postcredits.txt",
+    "dragon_victory.json"
+  ]
+}

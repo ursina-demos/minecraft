@@ -1,0 +1,86 @@
+{
+  "render_mode": "original-atlas",
+  "mobs": {
+    "blaze": {
+      "file": "blaze.png"
+    },
+    "cat": {
+      "file": "cat.png"
+    },
+    "chicken": {
+      "file": "chicken.png"
+    },
+    "cow": {
+      "file": "cow.png"
+    },
+    "creeper": {
+      "file": "creeper.png"
+    },
+    "ender_dragon": {
+      "file": "ender_dragon.png"
+    },
+    "enderman": {
+      "file": "enderman.png"
+    },
+    "hoglin": {
+      "file": "hoglin.png"
+    },
+    "iron_golem": {
+      "file": "iron_golem.png"
+    },
+    "magma_cube": {
+      "file": "magma_cube.png"
+    },
+    "pig": {
+      "file": "pig.png"
+    },
+    "piglin": {
+      "file": "piglin.png"
+    },
+    "piglin_brute": {
+      "file": "piglin_brute.png"
+    },
+    "sheep": {
+      "file": "sheep.png"
+    },
+    "shulker": {
+      "file": "shulker.png"
+    },
+    "silverfish": {
+      "file": "silverfish.png"
+    },
+    "skeleton": {
+      "file": "skeleton.png"
+    },
+    "spider": {
+      "file": "spider.png"
+    },
+    "strider": {
+      "file": "strider.png"
+    },
+    "villager": {
+      "file": "villager.png"
+    },
+    "wither": {
+      "file": "wither.png"
+    },
+    "wither_skeleton": {
+      "file": "wither_skeleton.png"
+    },
+    "wolf": {
+      "file": "wolf.png"
+    },
+    "wolf_angry": {
+      "file": "wolf_angry.png"
+    },
+    "zoglin": {
+      "file": "zoglin.png"
+    },
+    "zombie": {
+      "file": "zombie.png"
+    },
+    "zombified_piglin": {
+      "file": "zombified_piglin.png"
+    }
+  }
+}

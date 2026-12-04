@@ -1,0 +1,22 @@
+[
+  {
+    "heading": "Voxel Clone",
+    "lines": [
+      "An Ursina Demos project"
+    ]
+  },
+  {
+    "heading": "Built with",
+    "lines": [
+      "Ursina",
+      "Panda3D",
+      "Python"
+    ]
+  },
+  {
+    "heading": "Field notes",
+    "lines": [
+      "Art, sound and island designs created for this edition."
+    ]
+  }
+]

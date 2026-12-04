@@ -1,0 +1,422 @@
+"""Reusable animated fire visuals for mobs and the first-person camera.
+
+The gameplay systems remain authoritative for whether an actor is burning.
+This module only owns a small Entity hierarchy and a deterministic animation
+clock, making it safe to drive from both the real Ursina runtime and the
+project's graphics-free runtime stub.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass
+import math
+from pathlib import Path
+from typing import Final
+
+from ursina import Entity, Texture, camera, color, destroy as destroy_entity
+
+
+DEFAULT_FIRE_FRAMES_PER_SECOND: Final[float] = 20.0
+DEFAULT_FALLBACK_CYCLE_SECONDS: Final[float] = 0.8
+
+# Textures are shared by every mob fire effect instead of being loaded once per
+# entity.  Missing files are deliberately not cached, so a later asset rebuild
+# can become visible without restarting an editor session.
+_TEXTURE_CACHE: dict[str, object] = {}
+
+
+def _as_frame_tuple(value: object) -> tuple[object, ...]:
+    if value is None:
+        return ()
+    if isinstance(value, (str, bytes, Path, Texture)):
+        return (value,)
+    if isinstance(value, Iterable):
+        return tuple(frame for frame in value if frame is not None)
+    return (value,)
+
+
+def resolve_fire_texture_paths(
+    texture_paths: Mapping[str, object] | Iterable[object] | object | None = None,
+    *,
+    settings_module: object | None = None,
+) -> dict[str, tuple[object, ...]]:
+    """Return normalized animation layers in stable render order.
+
+    ``settings.FIRE_TEXTURE_PATHS`` is the preferred public integration name.
+    ``FIRE_ANIMATION_TEXTURE_PATHS`` remains supported for the current asset
+    builder, allowing this helper to land without forcing a settings migration.
+    Passing an explicit empty mapping deliberately requests primitive fallback
+    visuals instead of consulting settings.
+    """
+
+    configured = texture_paths
+    if configured is None:
+        try:
+            if settings_module is None:
+                import settings as settings_module  # type: ignore[no-redef]
+            configured = getattr(settings_module, "FIRE_TEXTURE_PATHS", None)
+            if configured is None:
+                configured = getattr(
+                    settings_module,
+                    "FIRE_ANIMATION_TEXTURE_PATHS",
+                    {},
+                )
+        except Exception:
+            configured = {}
+
+    if isinstance(configured, Mapping):
+        items = list(configured.items())
+        preferred_order = {"fire_0": 0, "fire_1": 1}
+        items.sort(
+            key=lambda item: (
+                preferred_order.get(str(item[0]), 2),
+                str(item[0]),
+            )
+        )
+        return {
+            str(layer): frames
+            for layer, value in items
+            if (frames := _as_frame_tuple(value))
+        }
+
+    frames = _as_frame_tuple(configured)
+    return {"fire_0": frames} if frames else {}
+
+
+def _load_texture(source: object) -> object | None:
+    if isinstance(source, Texture):
+        return source
+    try:
+        path = Path(source)  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        # A caller may supply an already-loaded engine-specific texture object.
+        return source
+    if not path.is_file():
+        return None
+    cache_key = str(path.resolve())
+    cached = _TEXTURE_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
+    try:
+        loaded = Texture(str(path), filtering="nearest")
+    except Exception:
+        return None
+    _TEXTURE_CACHE[cache_key] = loaded
+    return loaded
+
+
+def _loaded_fire_layers(
+    texture_paths: Mapping[str, object] | Iterable[object] | object | None,
+) -> tuple[tuple[object, ...], ...]:
+    resolved = resolve_fire_texture_paths(texture_paths)
+    layers: list[tuple[object, ...]] = []
+    for sources in resolved.values():
+        frames = tuple(
+            loaded
+            for source in sources
+            if (loaded := _load_texture(source)) is not None
+        )
+        if frames:
+            layers.append(frames)
+    return tuple(layers)
+
+
+@dataclass(slots=True)
+class _Panel:
+    entity: Entity
+    layer_index: int
+    phase_offset: float
+    base_position: tuple[float, float, float]
+    base_scale: tuple[float, float, float]
+    last_frame: int = -1
+
+
+class _AnimatedFireVisual:
+    """Shared clock and render-state handling for world and screen fire."""
+
+    def __init__(
+        self,
+        *,
+        parent: Entity,
+        name: str,
+        texture_paths: Mapping[str, object] | Iterable[object] | object | None,
+        frames_per_second: float,
+        enabled: bool,
+    ) -> None:
+        rate = float(frames_per_second)
+        if not math.isfinite(rate) or rate <= 0.0:
+            raise ValueError("Fire animation frame rate must be positive and finite")
+        self.frames_per_second = rate
+        self._layers = _loaded_fire_layers(texture_paths)
+        self._frame_count = max((len(layer) for layer in self._layers), default=0)
+        self._cycle_seconds = (
+            self._frame_count / self.frames_per_second
+            if self._frame_count
+            else DEFAULT_FALLBACK_CYCLE_SECONDS
+        )
+        self.phase = 0.0
+        self.root = Entity(
+            parent=parent,
+            name=name,
+            model=None,
+            collider=None,
+            enabled=bool(enabled),
+        )
+        self.panels: list[_Panel] = []
+        self._disposed = False
+
+    @property
+    def enabled(self) -> bool:
+        return bool(self.root.enabled) and not self._disposed
+
+    @property
+    def using_textures(self) -> bool:
+        return bool(self._layers)
+
+    @property
+    def frame_count(self) -> int:
+        return self._frame_count
+
+    def _make_panel(
+        self,
+        *,
+        name: str,
+        layer_index: int,
+        phase_offset: float,
+        position: tuple[float, float, float],
+        rotation: tuple[float, float, float],
+        scale: tuple[float, float, float],
+        fallback_model: str = "quad",
+        always_on_top: bool = False,
+    ) -> Entity:
+        textured = bool(self._layers)
+        requested_model = "quad" if textured else fallback_model
+        kwargs = dict(
+            parent=self.root,
+            name=name,
+            model=requested_model,
+            texture=None,
+            collider=None,
+            position=position,
+            rotation=rotation,
+            scale=scale,
+            color=(
+                color.rgba32(255, 255, 255, 224)
+                if textured
+                else color.rgba32(255, 96, 18, 126)
+            ),
+            double_sided=True,
+            unlit=True,
+            always_on_top=always_on_top,
+        )
+        try:
+            entity = Entity(**kwargs)
+        except Exception:
+            # Minimal/headless Entity implementations may not provide a quad.
+            kwargs["model"] = "cube"
+            kwargs["texture"] = None
+            entity = Entity(**kwargs)
+        try:
+            entity.set_transparency(True)
+        except Exception:
+            pass
+        try:
+            entity.double_sided = True
+            entity.unlit = True
+            entity.always_on_top = always_on_top
+        except Exception:
+            pass
+        panel = _Panel(
+            entity=entity,
+            layer_index=int(layer_index),
+            phase_offset=float(phase_offset) % 1.0,
+            base_position=tuple(map(float, position)),
+            base_scale=tuple(map(float, scale)),
+        )
+        self.panels.append(panel)
+        return entity
+
+    def set_phase(self, phase: float) -> float:
+        raw_phase = float(phase)
+        if not math.isfinite(raw_phase):
+            raise ValueError("Fire animation phase must be finite")
+        self.phase = raw_phase % 1.0
+        self._apply_phase()
+        return self.phase
+
+    def set_enabled(self, enabled: bool, *, reset_phase: bool = False) -> None:
+        if self._disposed:
+            return
+        if reset_phase:
+            self.set_phase(0.0)
+        self.root.enabled = bool(enabled)
+        if enabled:
+            self._apply_phase(force_texture=True)
+
+    def enable(self, *, reset_phase: bool = False) -> None:
+        self.set_enabled(True, reset_phase=reset_phase)
+
+    def disable(self, *, reset_phase: bool = False) -> None:
+        self.set_enabled(False, reset_phase=reset_phase)
+
+    def update(self, delta_seconds: float) -> float:
+        raw_delta = float(delta_seconds)
+        if not math.isfinite(raw_delta):
+            raise ValueError("Fire animation delta must be finite")
+        if self.enabled and raw_delta > 0.0:
+            self.set_phase(self.phase + raw_delta / self._cycle_seconds)
+        return self.phase
+
+    update_phase = update
+
+    def _apply_phase(self, *, force_texture: bool = False) -> None:
+        for panel_index, panel in enumerate(self.panels):
+            local_phase = (self.phase + panel.phase_offset) % 1.0
+            if self._layers:
+                layer = self._layers[panel.layer_index % len(self._layers)]
+                frame_index = min(len(layer) - 1, int(local_phase * len(layer)))
+                if force_texture or frame_index != panel.last_frame:
+                    panel.entity.texture = layer[frame_index]
+                    panel.last_frame = frame_index
+
+            # A subtle independent pulse keeps fallback primitives visibly
+            # animated and prevents textured crossed planes moving in lockstep.
+            wave = math.sin(math.tau * local_phase + panel_index * 0.71)
+            width, height, depth = panel.base_scale
+            panel.entity.scale = (
+                width * (1.0 + 0.035 * wave),
+                height * (1.0 + 0.055 * wave),
+                depth,
+            )
+            x, y, z = panel.base_position
+            panel.entity.position = (x, y + height * 0.018 * wave, z)
+
+    def dispose(self) -> None:
+        if self._disposed:
+            return
+        self.root.enabled = False
+        for panel in self.panels:
+            try:
+                destroy_entity(panel.entity)
+            except Exception:
+                pass
+        try:
+            destroy_entity(self.root)
+        except Exception:
+            pass
+        self.panels.clear()
+        self._disposed = True
+
+
+class MobBurningVisual(_AnimatedFireVisual):
+    """Animated crossed flame planes attached to a mob Entity."""
+
+    def __init__(
+        self,
+        parent: Entity,
+        *,
+        texture_paths: Mapping[str, object] | Iterable[object] | object | None = None,
+        height: float = 1.8,
+        width: float = 0.82,
+        frames_per_second: float = DEFAULT_FIRE_FRAMES_PER_SECOND,
+        enabled: bool = False,
+    ) -> None:
+        visual_height = float(height)
+        visual_width = float(width)
+        if (
+            not math.isfinite(visual_height)
+            or not math.isfinite(visual_width)
+            or visual_height <= 0.0
+            or visual_width <= 0.0
+        ):
+            raise ValueError("Mob fire width and height must be positive and finite")
+        super().__init__(
+            parent=parent,
+            name="mob_burning_visual",
+            texture_paths=texture_paths,
+            frames_per_second=frames_per_second,
+            enabled=enabled,
+        )
+
+        if self.using_textures:
+            visible_layers = min(2, len(self._layers))
+            for layer_index in range(visible_layers):
+                layer_scale = 1.0 - 0.13 * layer_index
+                for cross_index, yaw in enumerate((45.0, -45.0)):
+                    self._make_panel(
+                        name=f"mob_fire_{layer_index}_{cross_index}",
+                        layer_index=layer_index,
+                        phase_offset=layer_index * 0.17 + cross_index * 0.035,
+                        position=(0.0, visual_height * (0.50 + layer_index * 0.045), 0.0),
+                        rotation=(0.0, yaw, 0.0),
+                        scale=(
+                            visual_width * layer_scale,
+                            visual_height * layer_scale,
+                            1.0,
+                        ),
+                    )
+        else:
+            # One translucent primitive is the robust fallback when fire atlas
+            # frames have not yet been built or a minimal renderer lacks quads.
+            self._make_panel(
+                name="mob_fire_fallback",
+                layer_index=0,
+                phase_offset=0.0,
+                position=(0.0, visual_height * 0.48, 0.0),
+                rotation=(0.0, 0.0, 0.0),
+                scale=(visual_width * 0.72, visual_height * 0.82, visual_width * 0.72),
+                fallback_model="cube",
+            )
+        self._apply_phase(force_texture=True)
+
+
+class ScreenFireOverlay(_AnimatedFireVisual):
+    """Lightweight animated first-person fire at the bottom of ``camera.ui``."""
+
+    def __init__(
+        self,
+        *,
+        parent: Entity | None = None,
+        texture_paths: Mapping[str, object] | Iterable[object] | object | None = None,
+        frames_per_second: float = DEFAULT_FIRE_FRAMES_PER_SECOND,
+        enabled: bool = False,
+    ) -> None:
+        ui_parent = camera.ui if parent is None else parent
+        super().__init__(
+            parent=ui_parent,
+            name="player_screen_fire_overlay",
+            texture_paths=texture_paths,
+            frames_per_second=frames_per_second,
+            enabled=enabled,
+        )
+        layer_count = max(1, min(2, len(self._layers)))
+        for index, x in enumerate((-0.285, 0.285)):
+            layer_index = index % layer_count
+            self._make_panel(
+                name=f"screen_fire_{index}",
+                layer_index=layer_index,
+                phase_offset=index * 0.21,
+                position=(x, -0.39, 0.02 + index * 0.001),
+                rotation=(0.0, 0.0, -7.0 if index == 0 else 7.0),
+                scale=(0.64, 0.72, 1.0),
+                fallback_model="quad",
+                always_on_top=True,
+            )
+        self._apply_phase(force_texture=True)
+
+
+# Short aliases make both likely integration call sites self-documenting.
+BurningVisual = MobBurningVisual
+PlayerFireOverlay = ScreenFireOverlay
+
+
+__all__ = (
+    "BurningVisual",
+    "DEFAULT_FALLBACK_CYCLE_SECONDS",
+    "DEFAULT_FIRE_FRAMES_PER_SECOND",
+    "MobBurningVisual",
+    "PlayerFireOverlay",
+    "ScreenFireOverlay",
+    "resolve_fire_texture_paths",
+)

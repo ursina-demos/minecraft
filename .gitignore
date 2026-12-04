@@ -1,0 +1,17 @@
+.DS_Store
+_site/
+Build/
+.build/
+DerivedData/
+xcuserdata/
+__pycache__/
+*.mobileprovision
+*.p12
+*.xcuserstate
+VoxelCloneSaves/
+*.vxe
+*.vxf
+*.vxs
+*.vxp
+VoxelCloneDiagnostics.json
+/docs/downloads/*.ipa
