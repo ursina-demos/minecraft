@@ -2,7 +2,7 @@
 
 Explore villages, craft a boat and travel through the Nether in search of the Ender Dragon. This survival game uses Ursina and a shared game world implementation for iPhone, iPad and the web. The public edition uses original placeholder textures, creature and boat models, music, sound effects and ending text.
 
-[Play in your browser](https://ursina-demos.github.io/minecraft/play/) · [Try Elytra flight](https://ursina-demos.github.io/minecraft/test.html) · [Download the unsigned iOS app](https://ursina-demos.github.io/minecraft/downloads/VoxelCloneIOS-UNSIGNED-arm64.ipa) · [Get the full project source from the release](https://github.com/ursina-demos/minecraft/releases/tag/v1.1-elytra)
+[Play in your browser](https://ursina-demos.github.io/minecraft/play/) · [Try Elytra flight](https://ursina-demos.github.io/minecraft/test.html) · [Download the unsigned iOS app](https://ursina-demos.github.io/minecraft/downloads/VoxelCloneIOS-UNSIGNED-arm64.ipa) · [Get the full project source from the release](https://github.com/ursina-demos/minecraft/releases/tag/v1.1.1-portrait)
 
 The browser saves your world on the device and browser you use to play. The arm64 IPA runs on iPhone and iPad with iOS or iPadOS 17 or later. To install it, sign it with your Apple development certificate and a matching provisioning profile.
 
@@ -32,7 +32,7 @@ To run the website locally, run the following commands from the extracted projec
 
 ```sh
 mkdir -p docs/downloads
-curl -fL https://github.com/ursina-demos/minecraft/releases/download/v1.1-elytra/VoxelCloneIOS-UNSIGNED-arm64.ipa \
+curl -fL https://github.com/ursina-demos/minecraft/releases/download/v1.1.1-portrait/VoxelCloneIOS-UNSIGNED-arm64.ipa \
   -o docs/downloads/VoxelCloneIOS-UNSIGNED-arm64.ipa
 python3 scripts/build_pages.py _site
 python3 -m http.server 8080 --bind 127.0.0.1 --directory _site
