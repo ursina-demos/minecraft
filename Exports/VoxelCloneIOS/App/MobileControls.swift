@@ -606,6 +606,11 @@ enum MobileControls {
                     #voxel-ios-controls .voxel-actions { grid-template-columns: repeat(3, 46px); gap: 5px; }
                     #voxel-ios-controls .voxel-slot { min-width: 29px; width: 29px; }
                 }
+                @media (orientation: portrait) {
+                    #voxel-ios-controls .voxel-hotbar { bottom: var(--voxel-safe-bottom); }
+                    #voxel-ios-controls .voxel-joystick,
+                    #voxel-ios-controls .voxel-actions { bottom: calc(var(--voxel-safe-bottom) + 56px); }
+                }
             `;
             (document.head || document.documentElement).appendChild(style);
             root = document.createElement("div");
